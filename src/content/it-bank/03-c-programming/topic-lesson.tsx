@@ -36,14 +36,24 @@ export function TopicLesson(props: TopicLessonProps) {
           <>
             <Definition term={props.title}>{props.definition}</Definition>
             <div className="space-y-3">{props.concept}</div>
-            <ComparisonTable caption={`${props.title}: exam comparison`} headers={props.headers} rows={props.rows} />
+            <ComparisonTable
+              caption={`${props.title}: exam comparison`}
+              headers={props.headers}
+              rows={props.rows}
+            />
             <ExamTip>{props.tip}</ExamTip>
           </>
         ),
-        visualize: <LazyVisualizer title={props.diagramTitle} steps={props.diagram} />,
+        visualize: (
+          <LazyVisualizer title={props.diagramTitle} steps={props.diagram} />
+        ),
         workedExamples: (
           <>
-            <WorkedExample problem={props.problem} steps={props.steps} answer={props.answer} />
+            <WorkedExample
+              problem={props.problem}
+              steps={props.steps}
+              answer={props.answer}
+            />
             <CodeBlock code={props.code} language={props.codeLanguage ?? "c"} />
           </>
         ),

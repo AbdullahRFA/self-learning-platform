@@ -37,11 +37,18 @@ export const written = [
     modelAnswer:
       "AccountNo+ contains all attributes, so AccountNo is a candidate key (no proper non-empty subset exists). Repeated branch phone and customer name cause update, insertion, and deletion anomalies. Decompose into Account(AccountNo, Branch, CustomerID, Balance), Branch(Branch, BranchPhone), and Customer(CustomerID, CustomerName). Each FD is represented in one relation, so dependencies are preserved. The decomposition is lossless because Branch and Customer are determinants in their component relations and AccountNo identifies Account; joining the component relations reconstructs each original account tuple without spurious tuples.",
     rubric: [
-      { criterion: "Compute AccountNo closure and establish minimal candidate key", points: 2 },
+      {
+        criterion:
+          "Compute AccountNo closure and establish minimal candidate key",
+        points: 2,
+      },
       { criterion: "Explain redundancy and at least two anomalies", points: 2 },
       { criterion: "Give all three correct relations and keys", points: 3 },
       { criterion: "State dependency preservation with reason", points: 1 },
-      { criterion: "State losslessness with valid determinant/join reasoning", points: 2 },
+      {
+        criterion: "State losslessness with valid determinant/join reasoning",
+        points: 2,
+      },
     ],
   },
   {
@@ -67,7 +74,10 @@ export const written = [
     modelAnswer:
       "(a) SELECT DISTINCT salary FROM employee ORDER BY salary DESC LIMIT 1 OFFSET 1; (b) SELECT department_id, MAX(salary), AVG(salary) FROM employee GROUP BY department_id; (c) SELECT e.name, m.name AS manager FROM employee e LEFT JOIN employee m ON e.manager_id=m.employee_id. HAVING filters groups after aggregation, while WHERE filters input rows. DENSE_RANK gives equal salaries the same rank and leaves no gap after ties.",
     rubric: [
-      { criterion: "Correct distinct second-highest PostgreSQL query", points: 2 },
+      {
+        criterion: "Correct distinct second-highest PostgreSQL query",
+        points: 2,
+      },
       { criterion: "Correct department aggregate query", points: 2 },
       { criterion: "Correct self-join with LEFT JOIN", points: 2 },
       { criterion: "Distinguish HAVING from WHERE", points: 2 },

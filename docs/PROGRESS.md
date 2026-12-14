@@ -18,7 +18,7 @@
 - [x] 16 — [Chapter 05: Data structure and algorithm, part 1](../tasks/16-chapter-05-data-structure-and-algorithm-part-1.md)
 - [x] 17 — [Chapter 05: Data structure and algorithm, part 2](../tasks/17-chapter-05-data-structure-and-algorithm-part-2.md)
 - [x] 18 — [Chapter 06: Database management system, part 1](../tasks/18-chapter-06-database-management-system-part-1.md)
-- [ ] 19 — [Chapter 06: Database management system, part 2](../tasks/19-chapter-06-database-management-system-part-2.md)
+- [x] 19 — [Chapter 06: Database management system, part 2](../tasks/19-chapter-06-database-management-system-part-2.md)
 - [ ] 20 — [Chapter 07: Data communication and networking, part 1](../tasks/20-chapter-07-data-communication-and-networking-part-1.md)
 - [ ] 21 — [Chapter 07: Data communication and networking, part 2](../tasks/21-chapter-07-data-communication-and-networking-part-2.md)
 - [ ] 22 — [Chapter 07: Data communication and networking, part 3](../tasks/22-chapter-07-data-communication-and-networking-part-3.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 18 — Chapter 06: Database management system, part 1 (complete)
-**Next task:** 19 — Chapter 06: Database management system, part 2
+**Current task:** 19 — Chapter 06: Database management system, part 2 (complete)
+**Next task:** 20 — Chapter 07: Data communication and networking, part 1
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -94,3 +94,5 @@ Task 16 adds lessons for sub-topics 5.1–5.5 with four-section study flow, keyb
 Task 17 completes Chapter 05 with lessons for 5.6–5.9 covering graph representations, BFS/DFS and MSTs; searching, hashing and sorting; expression notation, conversion and evaluation; and algorithm design paradigms. Computed visualizer traces use unit-tested BFS, Kruskal, binary search, insertion sort and expression helpers. The chapter now has 45 MCQs (five per sub-topic) and five written questions, including 5-mark and 10-mark questions with point-matched rubrics. `npm run verify` passes on the Task 17 branch.
 
 Task 18 adds Chapter 06 lessons for 6.1–6.8, covering DBMS fundamentals and data models; relationship degree, cardinality and participation; ACID and transaction recovery; file organization and indexes; schema architecture; ER/EER concepts and relational mapping; keys, closure and integrity constraints; and SQL command groups and comparisons. Lessons include four study sections, comparison tables, step visualizers, worked banking examples and practice cards. The incomplete chapter bank has 40 MCQs (five per lesson) and two written questions with point-matched rubrics. The PostgreSQL aggregate example was executed against the sample data and returned branch A with total 300. `npm run verify` passes.
+
+Task 19 completes Chapter 06 with lessons 6.9–6.16 for joins and set operations; normalization through 5NF; SQL predicates and NULL logic; transaction states, serializability, locks and deadlock policies; database security; DFD levels and balancing; cloud database architecture and CAP; and high-frequency SQL analysis. The chapter now exports all 16 lessons with `contentComplete: true`, 80 MCQs (five per topic), and five written questions (three 5-mark and two 10-mark). PostgreSQL sample queries for joins, set operations, predicates, parameterized access, ranking, duplicates, aggregates, and employee-manager joins were executed against a temporary local database. `npm run verify` passes.
