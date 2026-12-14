@@ -14,8 +14,8 @@ const tracks = [
   {
     title: "IT Bank Preparation",
     description: "Study the 30 chapter IT syllabus for Bangladesh Bank and combined bank exams.",
-    href: "/syllabus",
-    label: "View IT syllabus",
+    href: "/it-bank",
+    label: "Explore chapters",
   },
 ];
 
