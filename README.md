@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bank Exam Preparation
 
-## Getting Started
+A learning platform for Bangladesh Bank and Combined Bank exam candidates. IT lessons and practice content are authored in the repository; account and study progress features will be added in later tasks.
 
-First, run the development server:
+## Requirements
+
+- Node.js 26.15.0 (see `.nvmrc`)
+- npm (included with Node.js)
+
+With [nvm](https://github.com/nvm-sh/nvm), install and select the project version with:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+nvm install
+nvm use
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+git clone git@github.com:AbdullahRFA/self-learning-platform.git
+cd self-learning-platform
+npm ci
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000) in a browser. The initial scaffold does not require environment variables. `.env.example` lists the public Supabase and site URL variables that later tasks will use; its values are intentionally empty.
 
-## Learn More
+## Available commands
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local Next.js development server. |
+| `npm run build` | Create a production build using Next.js Webpack. |
+| `npm start` | Serve a previously built application. |
+| `npm run lint` | Run ESLint. |
+| `npm run typecheck` | Generate Next.js route types and run TypeScript checks. |
+| `npm test` | Run Vitest; succeeds when no test files exist yet. |
+| `npm run check:content` | Run the content-check stub; validation will be added with the syllabus registry. |
+| `npm run verify` | Run lint, typecheck, test, content check, and production build in order. |
+| `npm run format` | Format project files with Prettier. |
+| `npm run format:check` | Check formatting with Prettier. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Read [AGENTS.md](AGENTS.md) before making changes. `CLAUDE.md` points to the same instructions.
+- The ordered task checklist is in [docs/PROGRESS.md](docs/PROGRESS.md); project decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
+- Keep local environment files private. Commit only `.env.example`, with empty values.
+- This repository uses Vercel's Git integration for deployment. The production project will be configured in Task 02.
