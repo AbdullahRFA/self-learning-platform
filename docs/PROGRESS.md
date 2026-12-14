@@ -1,7 +1,7 @@
 # Task checklist
 
 - [x] 01 — [Project setup](../tasks/d_01-project-setup.md)
-- [ ] 02 — [First Vercel deployment](../tasks/02-vercel-first-deploy.md)
+- [x] 02 — [First Vercel deployment](../tasks/02-vercel-first-deploy.md)
 - [ ] 03 — [UI foundation](../tasks/03-ui-foundation.md)
 - [ ] 04 — [Database and RLS](../tasks/04-database-and-rls.md)
 - [ ] 05 — [Email authentication](../tasks/05-auth-email.md)
@@ -60,5 +60,7 @@
 - [ ] 58 — [Production launch](../tasks/58-production-launch.md)
 - [ ] 59 — [Optional Docker and Actions](../tasks/59-optional-docker-and-actions.md)
 
-**Current task:** 01 — Project setup (complete)
-**Next task:** 02 — First Vercel deployment
+**Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
+
+**Current task:** 02 — First Vercel deployment (complete)
+**Next task:** 03 — UI foundation

@@ -23,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in a browser. The initial scaffold does not require environment variables. `.env.example` lists the public Supabase and site URL variables that later tasks will use; its values are intentionally empty.
+Open [http://localhost:3000](http://localhost:3000) in a browser. The initial scaffold does not require environment variables. `.env.example` lists the public Supabase and site URL variables; their values are intentionally empty. The site URL helper uses `NEXT_PUBLIC_SITE_URL` when configured, otherwise it uses Vercel's deployment URL or `http://localhost:3000` locally.
 
 ## Available commands
 
@@ -45,4 +45,5 @@ Open [http://localhost:3000](http://localhost:3000) in a browser. The initial sc
 - Read [AGENTS.md](AGENTS.md) before making changes. `CLAUDE.md` points to the same instructions.
 - The ordered task checklist is in [docs/PROGRESS.md](docs/PROGRESS.md); project decisions are in [docs/DECISIONS.md](docs/DECISIONS.md).
 - Keep local environment files private. Commit only `.env.example`, with empty values.
-- This repository uses Vercel's Git integration for deployment. The production project will be configured in Task 02.
+- Production site: [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app).
+- Vercel deploys this repository through its Git integration, with `main` as the production branch.
