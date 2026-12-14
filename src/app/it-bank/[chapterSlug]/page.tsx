@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { getChapter, syllabusRegistry } from "@/content/it-bank/syllabus-registry";
+import { ChapterCompletion } from "@/components/progress/chapter-completion";
 
 type ChapterPageProps = PageProps<"/it-bank/[chapterSlug]">;
 
@@ -44,9 +45,7 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
       <section aria-labelledby="chapter-actions" className="mt-8 rounded-2xl border border-border bg-surface p-5 sm:p-6">
         <h2 className="text-lg font-semibold" id="chapter-actions">Chapter tools</h2>
         <div className="mt-4 flex flex-wrap gap-3">
-          <button className="min-h-11 rounded-xl border border-border px-4 py-2 text-sm font-semibold text-muted" disabled title="Chapter completion tracking is coming in a later update">
-            Mark complete · Coming soon
-          </button>
+          <ChapterCompletion chapterSlug={chapter.slug} />
           <button aria-label="MCQ exam coming soon" className="min-h-11 cursor-not-allowed rounded-xl bg-surface-muted px-4 py-2 text-sm font-semibold text-muted" disabled>
             MCQ exam · Coming soon
           </button>
