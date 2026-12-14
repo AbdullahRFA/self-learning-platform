@@ -2,6 +2,7 @@ export interface SubtopicMetadata {
   number: number;
   title: string;
   slug: string;
+  keywords?: readonly string[];
 }
 
 export interface ChapterMetadata {
@@ -9,6 +10,7 @@ export interface ChapterMetadata {
   title: string;
   slug: string;
   highYield: boolean;
+  keywords?: readonly string[];
   subtopics: readonly SubtopicMetadata[];
 }
 
@@ -145,6 +147,7 @@ export const syllabusRegistry = [
     title: "Data Structure and Algorithm",
     slug: "05-data-structure-and-algorithm",
     highYield: true,
+    keywords: ["DSA", "algorithms", "data structures"],
     subtopics: [
       { number: 1, title: "Data Structure", slug: "5-1-data-structure" },
       { number: 2, title: "Linked List", slug: "5-2-linked-list" },
@@ -154,6 +157,7 @@ export const syllabusRegistry = [
         number: 5,
         title: "Shortest path algorithms",
         slug: "5-5-shortest-path-algorithms",
+        keywords: ["Dijkstra", "Bellman-Ford", "Floyd-Warshall", "graph paths"],
       },
       { number: 6, title: "Graph", slug: "5-6-graph" },
       {
@@ -174,6 +178,7 @@ export const syllabusRegistry = [
     title: "Database Management System / Database Systems",
     slug: "06-database-management-system",
     highYield: true,
+    keywords: ["DBMS", "database systems"],
     subtopics: [
       { number: 1, title: "Database", slug: "6-1-database" },
       {
@@ -192,7 +197,12 @@ export const syllabusRegistry = [
       { number: 7, title: "Key Constraints", slug: "6-7-key-constraints" },
       { number: 8, title: "SQL Commands", slug: "6-8-sql-commands" },
       { number: 9, title: "SQL JOIN", slug: "6-9-sql-join" },
-      { number: 10, title: "Normalization", slug: "6-10-normalization" },
+      {
+        number: 10,
+        title: "Normalization",
+        slug: "6-10-normalization",
+        keywords: ["database normalization", "1NF", "2NF", "3NF", "BCNF"],
+      },
       {
         number: 11,
         title: "SQL Logical Operators",
