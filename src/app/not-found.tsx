@@ -8,7 +8,10 @@ export default function NotFound() {
       <p className="max-w-md text-zinc-600 dark:text-zinc-400">
         The page you requested does not exist.
       </p>
-      <Link className="rounded-md underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4" href="/">
+      <Link
+        className="rounded-md underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+        href="/"
+      >
         Return home
       </Link>
     </main>
