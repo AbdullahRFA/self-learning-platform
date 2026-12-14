@@ -4,7 +4,7 @@
 - [x] 02 — [First Vercel deployment](../tasks/02-vercel-first-deploy.md)
 - [x] 03 — [UI foundation](../tasks/03-ui-foundation.md)
 - [x] 04 — [Database and RLS](../tasks/04-database-and-rls.md)
-- [ ] 05 — [Email authentication](../tasks/05-auth-email.md)
+- [x] 05 — [Email authentication](../tasks/05-auth-email.md) (implementation complete; production SMTP and Supabase URL/template setup pending)
 - [ ] 06 — [Google authentication](../tasks/06-auth-google.md)
 - [ ] 07 — [Syllabus registry](../tasks/07-syllabus-registry.md)
 - [ ] 08 — [Landing and syllabus preview](../tasks/08-landing-and-syllabus-preview.md)
@@ -62,7 +62,9 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 04 — Database and RLS (complete)
-**Next task:** 05 — Email authentication
+**Current task:** 05 — Email authentication (implementation complete; hosted email setup pending)
+**Next task:** 06 — Google authentication (begin after hosted email setup)
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
+
+Task 05 adds server-side email registration, login, sign-out, email confirmation and password recovery with Zod validation and `HttpOnly` auth cookies. `npm run verify` passes locally. Before real users can register, configure custom SMTP, the Site URL and redirect allow list, and the email links in [AUTH-EMAIL-SETUP.md](AUTH-EMAIL-SETUP.md); then verify the deployed flows and cookie flags.
