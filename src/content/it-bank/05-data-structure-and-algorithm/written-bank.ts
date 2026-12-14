@@ -15,4 +15,28 @@ export const written = [
     modelAnswer: "Precondition: all edge weights are non-negative. Initialize A=0 and B,C,D=∞. Settle A, giving B=4,C=1. Settle C, improving B to 3 and setting D=6. Settle B, improving D to 4. Settle D. Final distances are A=0, B=3, C=1, D=4; the shortest route to D is A→C→B→D.",
     rubric: [{ criterion: "States non-negative edge precondition", points: 1 }, { criterion: "Correct initialization and first relaxations", points: 1 }, { criterion: "Correctly settles C and updates B,D", points: 1 }, { criterion: "Correct B relaxation and final distances", points: 1 }, { criterion: "Correct shortest route to D", points: 1 }],
   },
+  {
+    id: "05-wr-03",
+    subtopicSlug: "5-8-expression-parsing",
+    marks: 5 as const,
+    question: "Convert (A+B)*C to postfix notation, then evaluate the postfix expression 5 1 2 + 4 * +. Show the stack operations.",
+    modelAnswer: "For conversion, A and B go to output; + is popped at the closing parenthesis, then * is popped after C, giving AB+C*. For evaluation, push 5, 1, 2; + pops 2 and 1 and pushes 3. Push 4; * pops 4 and 3 and pushes 12. + pops 12 and 5 and pushes 17. The final answer is 17.",
+    rubric: [{ criterion: "Correct postfix form AB+C*", points: 1 }, { criterion: "Correct initial operand pushes and addition", points: 1 }, { criterion: "Correct multiplication with right/left operand order", points: 1 }, { criterion: "Correct final addition", points: 1 }, { criterion: "Correct final stack value 17", points: 1 }],
+  },
+  {
+    id: "05-wr-04",
+    subtopicSlug: "5-6-graph",
+    marks: 10 as const,
+    question: "For the connected undirected weighted graph with edges AB=1, BC=2, AC=3, CD=4 and BD=5: (a) compare adjacency-matrix and adjacency-list space; (b) trace Kruskal's algorithm using DSU and find the MST; (c) state the MST edge-count property and the graph conditions used.",
+    modelAnswer: "An adjacency matrix takes O(V²) space; an adjacency list takes O(V+E). Kruskal sorts the edges as AB(1), BC(2), AC(3), CD(4), BD(5). Accept AB and BC, bringing cost to 3. Reject AC because A and C are already in the same DSU component. Accept CD, giving the spanning tree {AB,BC,CD} with cost 7. Stop after V−1=3 accepted edges. An MST is defined for a connected, undirected, weighted graph; a spanning tree on V vertices has V−1 edges.",
+    rubric: [{ criterion: "Correct matrix space", points: 1 }, { criterion: "Correct list space", points: 1 }, { criterion: "Correct nondecreasing edge order", points: 1 }, { criterion: "Accepts AB and updates cost", points: 1 }, { criterion: "Accepts BC and updates cost", points: 1 }, { criterion: "Rejects AC because DSU detects a cycle", points: 1 }, { criterion: "Accepts CD and identifies all MST edges", points: 1 }, { criterion: "Calculates total cost 7", points: 1 }, { criterion: "States V−1 edges", points: 1 }, { criterion: "States connected, undirected, weighted precondition", points: 1 }],
+  },
+  {
+    id: "05-wr-05",
+    subtopicSlug: "5-9-algorithms",
+    marks: 10 as const,
+    question: "(a) Solve T(n)=2T(n/2)+n using the Master Theorem. (b) State the two DP properties and distinguish 0/1 knapsack from fractional knapsack. (c) Explain how branch and bound can prune a TSP search.",
+    modelAnswer: "For (a), a=2, b=2, f(n)=n and n^(log₂2)=n. The equal case gives Θ(n log n). For (b), DP is applicable when subproblems overlap and optimal substructure holds. In 0/1 knapsack each item is either taken once or omitted; fractional knapsack permits taking part of an item and is optimally solved by sorting value/weight ratios. For (c), branch and bound keeps an incumbent complete tour and computes a valid lower bound for each partial tour; if that bound is at least the incumbent cost, the branch cannot improve the solution and is pruned. Worst-case search may still be exponential.",
+    rubric: [{ criterion: "Identifies a=2, b=2 and f(n)=n", points: 2 }, { criterion: "Compares f(n) with n^log_b(a)=n", points: 1 }, { criterion: "States Θ(n log n)", points: 1 }, { criterion: "Names overlapping subproblems", points: 1 }, { criterion: "Names optimal substructure", points: 1 }, { criterion: "Correctly defines 0/1 item choice", points: 1 }, { criterion: "Correctly distinguishes fractional choice and ratio greedy", points: 1 }, { criterion: "Explains valid TSP lower bound and incumbent pruning", points: 2 }],
+  },
 ];
