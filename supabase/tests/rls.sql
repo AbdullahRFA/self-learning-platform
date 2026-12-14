@@ -14,19 +14,19 @@ values
   ('00000000-0000-4000-8000-000000000041', '01-computer-fundamentals', 'computer-generations'),
   ('00000000-0000-4000-8000-000000000042', '01-computer-fundamentals', 'computer-generations');
 insert into public.mcq_attempts (
-  user_id, track_id, chapter_slug, attempt_number, total_questions,
+  user_id, track_id, chapter_slug, total_questions,
   correct_count, wrong_count, skipped_count, score, max_score,
   time_taken_seconds, answers_snapshot
 )
 values
-  ('00000000-0000-4000-8000-000000000041', 'it-bank', '01-computer-fundamentals', 1, 0, 0, 0, 0, 0, 0, 0, '[]'),
-  ('00000000-0000-4000-8000-000000000042', 'it-bank', '01-computer-fundamentals', 1, 0, 0, 0, 0, 0, 0, 0, '[]');
+  ('00000000-0000-4000-8000-000000000041', 'it-bank', '01-computer-fundamentals', 0, 0, 0, 0, 0, 0, 0, '[]'),
+  ('00000000-0000-4000-8000-000000000042', 'it-bank', '01-computer-fundamentals', 0, 0, 0, 0, 0, 0, 0, '[]');
 insert into public.written_attempts (
-  user_id, track_id, chapter_slug, attempt_number, written_answers, max_score, time_taken_seconds
+  user_id, track_id, chapter_slug, written_answers, max_score, time_taken_seconds
 )
 values
-  ('00000000-0000-4000-8000-000000000041', 'it-bank', '01-computer-fundamentals', 1, '[]', 0, 0),
-  ('00000000-0000-4000-8000-000000000042', 'it-bank', '01-computer-fundamentals', 1, '[]', 0, 0);
+  ('00000000-0000-4000-8000-000000000041', 'it-bank', '01-computer-fundamentals', '[]', 0, 0),
+  ('00000000-0000-4000-8000-000000000042', 'it-bank', '01-computer-fundamentals', '[]', 0, 0);
 
 set local role authenticated;
 set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000041';
@@ -115,3 +115,5 @@ end $$;
 
 reset role;
 rollback;
+
+select 'PASS: both simulated users are isolated from the other user across all five public tables.' as rls_isolation_result;
