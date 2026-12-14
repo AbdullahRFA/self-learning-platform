@@ -2,7 +2,7 @@
 
 - [x] 01 — [Project setup](../tasks/d_01-project-setup.md)
 - [x] 02 — [First Vercel deployment](../tasks/02-vercel-first-deploy.md)
-- [ ] 03 — [UI foundation](../tasks/03-ui-foundation.md)
+- [x] 03 — [UI foundation](../tasks/03-ui-foundation.md)
 - [ ] 04 — [Database and RLS](../tasks/04-database-and-rls.md)
 - [ ] 05 — [Email authentication](../tasks/05-auth-email.md)
 - [ ] 06 — [Google authentication](../tasks/06-auth-google.md)
@@ -62,5 +62,5 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 02 — First Vercel deployment (complete)
-**Next task:** 03 — UI foundation
+**Current task:** 03 — UI foundation (complete)
+**Next task:** 04 — Database and RLS
