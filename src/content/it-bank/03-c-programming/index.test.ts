@@ -35,8 +35,8 @@ describe("C programming content registry", () => {
   });
 
   it("keeps written rubrics equal to their mark totals", () => {
-    expect(written).toHaveLength(4);
-    expect(written.filter((question) => question.marks === 5)).toHaveLength(2);
+    expect(written).toHaveLength(5);
+    expect(written.filter((question) => question.marks === 5)).toHaveLength(3);
     expect(written.filter((question) => question.marks === 10)).toHaveLength(2);
     for (const question of written) {
       expect(

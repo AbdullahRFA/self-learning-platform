@@ -156,4 +156,12 @@ export const written = [
     modelAnswer: "Scan once, retaining largest and second-largest distinct values plus a found flag. For each value: if greater than largest, shift largest into second and update largest; otherwise if strictly below largest and greater than second (or no second yet), update second and set found. For [7,2,9,9,5], largest becomes 9; duplicate 9 is ignored; 7 becomes second; answer 7. If found remains false, report that no distinct second-largest value exists. Handle empty input separately before reading element zero.",
     rubric: [{ criterion: "Correct distinct-value algorithm", points: 4 }, { criterion: "Appropriate initialization and no-result handling", points: 2 }, { criterion: "Correct dry run and result", points: 2 }, { criterion: "Boundary/input note", points: 2 }],
   },
+  {
+    id: "03-wr-05",
+    subtopicSlug: "3-8-parameter-passing",
+    marks: 5 as const,
+    question: "Explain why C uses call by value, then give a function prototype and definition that swaps two caller-owned integers using pointers. Trace the call for values 4 and 9.",
+    modelAnswer: "C passes each argument value, so a scalar parameter is a copy. A pointer argument is also passed by value, but its copied address still designates the caller's object. Prototype: void swap(int *p, int *q); Definition: void swap(int *p, int *q) { int t=*p; *p=*q; *q=t; }. Calling with swap(&a,&b), where a=4 and b=9, leaves a=9 and b=4.",
+    rubric: [{ criterion: "Explain value passing and pointer effect", points: 2 }, { criterion: "Correct prototype and swap body", points: 2 }, { criterion: "Correct trace", points: 1 }],
+  },
 ];
