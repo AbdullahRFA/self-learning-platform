@@ -9,7 +9,7 @@
 - [x] 07 — [Syllabus registry](../tasks/07-syllabus-registry.md)
 - [x] 08 — [Landing and syllabus preview](../tasks/08-landing-and-syllabus-preview.md)
 - [x] 09 — [Dashboard](../tasks/09-dashboard.md)
-- [ ] 10 — [IT Bank navigation](../tasks/10-it-bank-navigation.md)
+- [x] 10 — [IT Bank navigation](../tasks/10-it-bank-navigation.md)
 - [ ] 11 — [Lesson engine](../tasks/11-lesson-engine.md)
 - [ ] 12 — [Progress and streaks](../tasks/12-progress-and-streaks.md)
 - [ ] 13 — [Global search](../tasks/13-global-search.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 09 — Dashboard (complete)
-**Next task:** 10 — IT Bank navigation
+**Current task:** 10 — IT Bank navigation (complete)
+**Next task:** 11 — Lesson engine
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -76,3 +76,5 @@ Task 07 adds the typed IT Bank syllabus registry with all 30 chapters and 169 su
 Task 08 adds a static landing page with the four-step study cycle, IT Bank and General Bank track overview, and sign-up/sign-in calls to action. The public syllabus page lists the registry chapters and expandable sub-topics without exposing lesson content. Both pages include page-specific metadata and Open Graph tags.
 
 Task 09 adds the signed-in dashboard with General Bank and IT Bank preparation cards, plus a General Bank Coming soon overview for its five planned subjects. Dashboard summaries read the authenticated user's profile, IT Bank chapter progress and practice logs through the DAL. Dhaka-date streak handling returns zero when activity is older than yesterday; empty, loading and query-error states are included.
+
+Task 10 adds the signed-in IT Bank chapter grid, chapter overviews, and statically generated lesson routes for all 30 chapters and 169 sub-topics. The routes use registry metadata, show completion and exam controls as coming soon, load optional lesson components through the typed chapter loader map, and provide breadcrumbs and previous/next navigation. The dashboard IT Bank card now opens the chapter grid. Full verification passes; production build output contains 200 concrete IT Bank pages (grid, 30 chapter pages, 169 sub-topic pages) plus framework fallback shells. Guest requests to protected IT Bank routes redirect to sign-in; slug validation calls `notFound()` after access is granted.

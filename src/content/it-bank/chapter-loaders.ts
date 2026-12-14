@@ -1,7 +1,13 @@
+import type { ComponentType } from "react";
+
 import type { ChapterSlug } from "./syllabus-registry";
 
-export type ChapterLoader = () => Promise<unknown>;
+export interface ChapterContent {
+  lessons: Readonly<Record<string, ComponentType>>;
+}
 
-export const chapterLoaders = {
+export type ChapterLoader = () => Promise<ChapterContent>;
+
+export const chapterLoaders: Partial<Record<ChapterSlug, ChapterLoader>> = {
   // Chapter modules are added alongside their lesson content.
-} satisfies Partial<Record<ChapterSlug, ChapterLoader>>;
+};
