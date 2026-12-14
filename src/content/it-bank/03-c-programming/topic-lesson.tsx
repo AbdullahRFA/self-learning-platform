@@ -25,6 +25,7 @@ interface TopicLessonProps {
   code: string;
   cards: readonly { front: string; back: string }[];
   tip: string;
+  codeLanguage?: string;
 }
 
 export function TopicLesson(props: TopicLessonProps) {
@@ -43,7 +44,7 @@ export function TopicLesson(props: TopicLessonProps) {
         workedExamples: (
           <>
             <WorkedExample problem={props.problem} steps={props.steps} answer={props.answer} />
-            <CodeBlock code={props.code} language="c" />
+            <CodeBlock code={props.code} language={props.codeLanguage ?? "c"} />
           </>
         ),
         practice: <Flashcards cards={props.cards} />,
