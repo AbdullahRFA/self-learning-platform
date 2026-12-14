@@ -3,7 +3,7 @@
 - [x] 01 — [Project setup](../tasks/d_01-project-setup.md)
 - [x] 02 — [First Vercel deployment](../tasks/02-vercel-first-deploy.md)
 - [x] 03 — [UI foundation](../tasks/03-ui-foundation.md)
-- [ ] 04 — [Database and RLS](../tasks/04-database-and-rls.md)
+- [x] 04 — [Database and RLS](../tasks/04-database-and-rls.md)
 - [ ] 05 — [Email authentication](../tasks/05-auth-email.md)
 - [ ] 06 — [Google authentication](../tasks/06-auth-google.md)
 - [ ] 07 — [Syllabus registry](../tasks/07-syllabus-registry.md)
@@ -62,5 +62,7 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 03 — UI foundation (complete)
-**Next task:** 04 — Database and RLS
+**Current task:** 04 — Database and RLS (complete)
+**Next task:** 05 — Email authentication
+
+Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
