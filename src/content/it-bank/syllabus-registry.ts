@@ -245,3 +245,46 @@ export const syllabusRegistry = [
 ] as const satisfies readonly ChapterMetadata[];
 
 export type ChapterSlug = (typeof syllabusRegistry)[number]['slug'];
+
+export type SubtopicReference = {
+  chapterSlug: ChapterSlug;
+  subtopic: SubtopicMetadata;
+};
+
+const orderedSubtopics: readonly SubtopicReference[] = syllabusRegistry.flatMap(
+  (chapter) =>
+    chapter.subtopics.map((subtopic) => ({
+      chapterSlug: chapter.slug,
+      subtopic,
+    })),
+);
+
+export function getChapter(slug: string) {
+  return syllabusRegistry.find((chapter) => chapter.slug === slug);
+}
+
+export function getSubtopic(chapterSlug: string, subtopicSlug: string) {
+  return getChapter(chapterSlug)?.subtopics.find(
+    (subtopic) => subtopic.slug === subtopicSlug,
+  );
+}
+
+function getSubtopicIndex(chapterSlug: string, subtopicSlug: string) {
+  return orderedSubtopics.findIndex(
+    (entry) =>
+      entry.chapterSlug === chapterSlug && entry.subtopic.slug === subtopicSlug,
+  );
+}
+
+export function getPreviousSubtopic(
+  chapterSlug: string,
+  subtopicSlug: string,
+) {
+  const index = getSubtopicIndex(chapterSlug, subtopicSlug);
+  return index > 0 ? orderedSubtopics[index - 1] : undefined;
+}
+
+export function getNextSubtopic(chapterSlug: string, subtopicSlug: string) {
+  const index = getSubtopicIndex(chapterSlug, subtopicSlug);
+  return index >= 0 ? orderedSubtopics[index + 1] : undefined;
+}
