@@ -75,4 +75,21 @@ export const mcqs = questions.map(([question, options, correctIndex, explanation
   difficulty: index % 5 === 4 ? "medium" as const : "easy" as const,
 }));
 
-export const written: unknown[] = [];
+export const written = [
+  {
+    id: "03-wr-01",
+    subtopicSlug: "3-1-introduction",
+    marks: 5 as const,
+    question: "Trace the four translation stages of a C source file and explain what printf and scanf return.",
+    modelAnswer: "Preprocessing handles directives and macros; compilation translates the preprocessed C; assembly creates object code; linking combines object files and libraries into an executable. printf returns the number of characters written (negative on output error). scanf returns the number of successful assignments, or EOF if input fails before the first conversion.",
+    rubric: [{ criterion: "Four stages in correct order", points: 3 }, { criterion: "printf return", points: 1 }, { criterion: "scanf return", points: 1 }],
+  },
+  {
+    id: "03-wr-02",
+    subtopicSlug: "3-3-variable",
+    marks: 5 as const,
+    question: "Compare automatic and static local variables by initialization, scope and lifetime, and trace a static counter called twice.",
+    modelAnswer: "An automatic local has block scope, automatic storage duration and an indeterminate initial value when not initialized. A static local also has block scope, but static storage duration and zero initialization; its value persists between calls. A counter incremented on two calls prints 1 then 2.",
+    rubric: [{ criterion: "Automatic variable properties", points: 2 }, { criterion: "Static local properties", points: 2 }, { criterion: "Correct call trace", points: 1 }],
+  },
+];
