@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ThemeToggle } from "./theme-toggle";
 
 const navigation = [
   { href: "/dashboard", label: "Dashboard", icon: "⌂" },
@@ -46,6 +47,7 @@ export function SignedInShell({ children }: { children: ReactNode }) {
             </div>
           </details>
           <span className="hidden text-sm text-muted md:inline">Your learning space</span>
+          <div className="ml-auto"><ThemeToggle /></div>
         </header>
         <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">{children}</main>
       </div>

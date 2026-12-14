@@ -9,7 +9,7 @@ const variants = {
   primary: "bg-accent text-[var(--accent-foreground)] hover:bg-[var(--accent-strong)]",
   secondary: "border border-border bg-surface text-foreground hover:bg-surface-muted",
   ghost: "text-foreground hover:bg-surface-muted",
-  danger: "bg-[var(--danger)] text-white hover:brightness-95",
+  danger: "bg-[var(--danger)] text-[var(--danger-foreground)] hover:brightness-95",
 };
 
 const sizes = {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Button } from "./button";
 
 type DialogProps = {
@@ -19,8 +19,9 @@ export function Dialog({
   children,
 }: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleId = "dialog-title";
-  const descriptionId = description ? "dialog-description" : undefined;
+  const id = useId();
+  const titleId = `${id}-title`;
+  const descriptionId = description ? `${id}-description` : undefined;
 
   useEffect(() => {
     const dialog = dialogRef.current;

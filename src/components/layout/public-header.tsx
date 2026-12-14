@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "./theme-toggle";
 
 const publicLinks = [
   { href: "/syllabus", label: "Syllabus" },
@@ -22,6 +23,7 @@ export function PublicHeader() {
               {link.label}
             </Link>
           ))}
+          <ThemeToggle />
         </nav>
       </div>
       <nav aria-label="Mobile navigation" className="flex gap-2 border-t border-border px-4 py-2 sm:hidden">

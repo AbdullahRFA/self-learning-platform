@@ -15,6 +15,7 @@
   --success: #18794e;
   --warning: #986000;
   --danger: #b42318;
+  --danger-foreground: #ffffff;
   --shadow: 0 16px 40px rgb(18 38 29 / 10%);
 }
 
@@ -33,6 +34,7 @@
   --success: #7dd5a5;
   --warning: #f3c36a;
   --danger: #ff9388;
+  --danger-foreground: #36100d;
   --shadow: 0 18px 45px rgb(0 0 0 / 30%);
 }
 
