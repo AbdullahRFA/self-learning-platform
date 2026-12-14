@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ThemeToggle } from "./theme-toggle";
+import { SearchLauncher } from "@/components/search/search-launcher";
 
 const navigation = [
   { href: "/dashboard", label: "Dashboard", icon: "⌂" },
@@ -19,7 +20,9 @@ function NavigationLinks() {
           href={item.href}
           key={item.href}
         >
-          <span aria-hidden="true" className="w-5 text-center text-base">{item.icon}</span>
+          <span aria-hidden="true" className="w-5 text-center text-base">
+            {item.icon}
+          </span>
           {item.label}
         </Link>
       ))}
@@ -31,7 +34,10 @@ export function SignedInShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="hidden w-64 shrink-0 border-r border-border bg-surface p-5 md:block">
-        <Link className="mb-8 block px-3 text-lg font-bold tracking-tight" href="/dashboard">
+        <Link
+          className="mb-8 block px-3 text-lg font-bold tracking-tight"
+          href="/dashboard"
+        >
           <span className="text-accent">Bank</span>Prep
         </Link>
         <NavigationLinks />
@@ -46,10 +52,17 @@ export function SignedInShell({ children }: { children: ReactNode }) {
               <NavigationLinks />
             </div>
           </details>
-          <span className="hidden text-sm text-muted md:inline">Your learning space</span>
-          <div className="ml-auto"><ThemeToggle /></div>
+          <span className="hidden text-sm text-muted md:inline">
+            Your learning space
+          </span>
+          <div className="ml-auto flex items-center gap-2">
+            <SearchLauncher />
+            <ThemeToggle />
+          </div>
         </header>
-        <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">{children}</main>
+        <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          {children}
+        </main>
       </div>
     </div>
   );

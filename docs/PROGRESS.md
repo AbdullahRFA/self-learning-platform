@@ -12,7 +12,7 @@
 - [x] 10 — [IT Bank navigation](../tasks/10-it-bank-navigation.md)
 - [x] 11 — [Lesson engine](../tasks/11-lesson-engine.md)
 - [x] 12 — [Progress and streaks](../tasks/12-progress-and-streaks.md)
-- [ ] 13 — [Global search](../tasks/13-global-search.md)
+- [x] 13 — [Global search](../tasks/13-global-search.md)
 - [ ] 14 — [Chapter 03: C programming, part 1](../tasks/14-chapter-03-c-programming-part-1.md)
 - [ ] 15 — [Chapter 03: C programming, part 2](../tasks/15-chapter-03-c-programming-part-2.md)
 - [ ] 16 — [Chapter 05: Data structure and algorithm, part 1](../tasks/16-chapter-05-data-structure-and-algorithm-part-1.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 12 — Progress and streaks (complete)
-**Next task:** 13 — Global search
+**Current task:** 13 — Global search (complete)
+**Next task:** 14 — Chapter 03: C programming, part 1
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -82,3 +82,5 @@ Task 10 adds the signed-in IT Bank chapter grid, chapter overviews, and statical
 Task 11 adds the four-section lesson layout, server-rendered KaTeX formulas, code blocks, worked examples and content callouts; a reduced-motion-aware visualizer with lazy-loading support; and interactive flashcard, fill-in-the-blank, self-check MCQ, output-tracing and numeric-step practice components. Finishing a practice set saves one authenticated `practice_logs` row after server-side Zod validation and registry lookup. Chapter banks are server-only, and `check:content` loads chapter modules to validate schemas, stable unique IDs, sub-topic references, rubric totals, and completed-chapter minimums. A test-only fixture covers every lesson and practice component; the copy-ready authoring example is in [CONTENT_GUIDE.md](CONTENT_GUIDE.md). Verification results are recorded with the Task 11 branch commits.
 
 Task 12 adds authenticated chapter completion and last-visited lesson actions, optimistic completion controls on chapter pages, live chapter status on the IT Bank grid, and activity recording after completed practice sets and chapters. Dashboard progress counts, resume links, and a recent activity feed combine practice and completion events. Lessons remain statically generated, with user progress loaded and saved by small client components. Dhaka streak date rules are covered for same-day activity, consecutive days, gaps, and midnight. `npm run verify` passes on the Task 12 branch.
+
+Task 13 adds client-side IT Bank search over registry titles and curated keywords, ranked sub-topic results, chapter filtering, and a keyboard-accessible dialog opened from public and signed-in headers or with Ctrl/Cmd+K. The search dialog and index load in a separate client chunk after opening; no database calls are made. Tests confirm direct results for Normalization and Dijkstra. `npm run verify` passes on the Task 13 branch.
