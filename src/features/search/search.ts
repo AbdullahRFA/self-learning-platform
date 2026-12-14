@@ -25,20 +25,19 @@ export function normalizeSearchText(value: string) {
 
 const chapters: readonly ChapterMetadata[] = syllabusRegistry;
 
-const searchableSubtopics = chapters.flatMap(
-  (chapter) =>
-    chapter.subtopics.map((subtopic) => ({
-      chapterNumber: chapter.number,
-      chapterSlug: chapter.slug,
-      chapterTitle: chapter.title,
-      href: `/it-bank/${chapter.slug}/${subtopic.slug}`,
-      subtopicNumber: subtopic.number,
-      subtopicSlug: subtopic.slug,
-      subtopicTitle: subtopic.title,
-      keywords: subtopic.keywords ?? [],
-      chapterKeywords: chapter.keywords ?? [],
-      score: 0,
-    })),
+const searchableSubtopics = chapters.flatMap((chapter) =>
+  chapter.subtopics.map((subtopic) => ({
+    chapterNumber: chapter.number,
+    chapterSlug: chapter.slug,
+    chapterTitle: chapter.title,
+    href: `/it-bank/${chapter.slug}/${subtopic.slug}`,
+    subtopicNumber: subtopic.number,
+    subtopicSlug: subtopic.slug,
+    subtopicTitle: subtopic.title,
+    keywords: subtopic.keywords ?? [],
+    chapterKeywords: chapter.keywords ?? [],
+    score: 0,
+  })),
 );
 
 function fieldScore(field: string, query: string, isTitle: boolean) {
@@ -74,9 +73,18 @@ export function searchSubtopics(query: string, chapterSlug?: string) {
         ...chapterKeywords.map((value) => ({ value, isTitle: false })),
       ];
       const termScores = terms.map((term) =>
-        Math.max(...fields.map(({ value, isTitle }) => fieldScore(value, term, isTitle))),
+        Math.max(
+          ...fields.map(({ value, isTitle }) =>
+            fieldScore(value, term, isTitle),
+          ),
+        ),
       );
-      return { ...result, score: termScores.every(Boolean) ? termScores.reduce((sum, score) => sum + score, 0) : 0 };
+      return {
+        ...result,
+        score: termScores.every(Boolean)
+          ? termScores.reduce((sum, score) => sum + score, 0)
+          : 0,
+      };
     })
     .filter((result) => result.score > 0)
     .sort(

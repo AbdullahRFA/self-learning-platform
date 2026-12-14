@@ -27,9 +27,11 @@ describe("searchSubtopics", () => {
   });
 
   it("filters results by chapter slug", () => {
-    expect(searchSubtopics("data", "05-data-structure-and-algorithm").every(
-      (result) => result.chapterSlug === "05-data-structure-and-algorithm",
-    )).toBe(true);
+    expect(
+      searchSubtopics("data", "05-data-structure-and-algorithm").every(
+        (result) => result.chapterSlug === "05-data-structure-and-algorithm",
+      ),
+    ).toBe(true);
     expect(searchSubtopics("data", "unknown-chapter")).toEqual([]);
   });
 
