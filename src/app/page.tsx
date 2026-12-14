@@ -15,6 +15,27 @@ export const metadata: Metadata = {
   },
 };
 
+const examTracks = [
+  {
+    label: "IT Bank",
+    title: "Prepare for bank IT roles",
+    description:
+      "Study the technical syllabus for Bangladesh Bank and Combined Bank IT positions, from computer fundamentals to ICT in banking.",
+    detail: "30 chapters · 169 sub-topics",
+    href: "/syllabus",
+    action: "Preview the IT syllabus",
+  },
+  {
+    label: "General Bank",
+    title: "A track for general bank exams",
+    description:
+      "A dedicated preparation track for Combined Bank general candidates is planned. Its syllabus will be added when it is ready.",
+    detail: "Syllabus coming soon",
+    href: "/register",
+    action: "Create an account",
+  },
+];
+
 const masterySteps = [
   {
     number: "01",
@@ -128,6 +149,58 @@ export default function Home() {
         </section>
 
         <section
+          aria-labelledby="exam-tracks-title"
+          className="border-y border-border bg-surface-muted"
+        >
+          <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
+                Choose your focus
+              </p>
+              <h2
+                className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
+                id="exam-tracks-title"
+              >
+                Two tracks, built around your exam
+              </h2>
+              <p className="mt-4 text-lg text-muted">
+                Start with the subjects and exam path that match your goal.
+              </p>
+            </div>
+            <div className="mt-9 grid gap-5 lg:grid-cols-2">
+              {examTracks.map((track) => (
+                <article
+                  className="flex h-full flex-col rounded-3xl border border-border bg-surface p-6 sm:p-8"
+                  key={track.label}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="rounded-full bg-surface-muted px-3 py-1 text-sm font-semibold text-accent">
+                      {track.label}
+                    </span>
+                    <span className="text-sm text-muted">{track.detail}</span>
+                  </div>
+                  <h3 className="mt-6 text-2xl font-semibold tracking-tight">
+                    {track.title}
+                  </h3>
+                  <p className="mt-3 max-w-xl text-base leading-7 text-muted">
+                    {track.description}
+                  </p>
+                  <Link
+                    className="mt-auto inline-flex min-h-11 w-fit items-center pt-7 font-semibold text-accent underline-offset-4 hover:underline"
+                    href={track.href}
+                  >
+                    {track.action}
+                    <span aria-hidden="true" className="ml-2">
+                      →
+                    </span>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
           aria-labelledby="study-path"
           className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
         >
@@ -162,6 +235,43 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section
+          aria-labelledby="start-preparing-title"
+          className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+        >
+          <div className="flex flex-col gap-7 rounded-3xl bg-accent px-6 py-9 text-[var(--accent-foreground)] sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] opacity-80">
+                Your next step
+              </p>
+              <h2
+                className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl"
+                id="start-preparing-title"
+              >
+                Begin with a plan you can follow
+              </h2>
+              <p className="mt-3 text-base leading-7 opacity-90">
+                Create an account to get started, or sign in to continue your
+                preparation.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-surface px-5 py-3 font-semibold text-foreground transition-colors hover:bg-surface-muted"
+                href="/register"
+              >
+                Sign up
+              </Link>
+              <Link
+                className="inline-flex min-h-12 items-center justify-center rounded-xl border border-current px-5 py-3 font-semibold transition-colors hover:bg-white/10"
+                href="/login"
+              >
+                Log in
+              </Link>
+            </div>
+          </div>
         </section>
       </main>
       <PublicFooter />
