@@ -11,5 +11,5 @@ export interface ChapterContent {
 export type ChapterLoader = () => Promise<ChapterContent>;
 
 export const chapterLoaders: Partial<Record<ChapterSlug, ChapterLoader>> = {
-  // Chapter modules are added alongside their lesson content.
+  "03-c-programming": () => import("./03-c-programming"),
 };
