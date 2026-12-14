@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { loginAction } from "@/features/auth/login-actions";
+import { signInWithGoogleAction } from "@/features/auth/google-action";
 import { registerAction } from "@/features/auth/register-action";
 import { requestPasswordResetAction, updatePasswordAction } from "@/features/auth/recovery-actions";
 import type { AuthFormState } from "@/features/auth/schemas";
@@ -45,6 +46,17 @@ export function AuthForm({ mode, next = "/dashboard" }: { mode: AuthMode; next?:
         {config.state.message && <p aria-live="polite" className={`rounded-xl px-3 py-2 text-sm ${config.state.success ? "bg-surface-muted text-foreground" : "text-[var(--danger)]"}`}>{config.state.message}</p>}
         <Button className="w-full" disabled={config.pending} type="submit">{config.pending ? "Please wait…" : config.submit}</Button>
       </form>
+      {(mode === "login" || mode === "register") && <>
+        <div className="my-5 flex items-center gap-3 text-xs text-muted" aria-hidden="true">
+          <span className="h-px flex-1 bg-border" />
+          <span>or</span>
+          <span className="h-px flex-1 bg-border" />
+        </div>
+        <form action={signInWithGoogleAction}>
+          <input type="hidden" name="next" value={mode === "login" ? next : "/dashboard"} />
+          <Button className="w-full" type="submit" variant="secondary">Continue with Google</Button>
+        </form>
+      </>}
       <div className="mt-5 flex flex-wrap justify-between gap-3 text-sm text-muted">
         {mode === "login" && <Link className="underline underline-offset-4 hover:text-foreground" href="/forgot-password">Forgot password?</Link>}
         {(mode === "login" || mode === "forgot") && <Link className="underline underline-offset-4 hover:text-foreground" href="/register">Create an account</Link>}
