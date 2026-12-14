@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "../ui/button";
 
 export function FillInTheBlank({ prompt, answer, hint }: { prompt: string; answer: string; hint?: string }) {
   const [value, setValue] = useState(""); const [checked, setChecked] = useState(false);

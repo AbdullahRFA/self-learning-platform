@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "../ui/button";
 
 export interface SelfCheckQuestion { question: string; options: readonly string[]; correctIndex: number; hint: string; explanation: string }
 

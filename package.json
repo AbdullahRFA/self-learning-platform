@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "check:content": "tsx scripts/check-content.ts",
+    "check:content": "node --import tsx scripts/check-content.ts",
     "verify": "npm run lint && npm run typecheck && npm run test && npm run check:content && npm run build",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

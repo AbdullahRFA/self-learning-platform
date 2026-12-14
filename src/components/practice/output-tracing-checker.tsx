@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "../ui/button";
 
 export function OutputTracingChecker({ prompt, expectedOutput }: { prompt: string; expectedOutput: string }) {
   const [output, setOutput] = useState(""); const [result, setResult] = useState<boolean | null>(null);

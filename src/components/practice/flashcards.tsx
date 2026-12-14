@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "../ui/button";
 
 export function Flashcards({ cards }: { cards: readonly { front: string; back: string }[] }) {
   const [index, setIndex] = useState(0); const [revealed, setRevealed] = useState(false); const card = cards[index];

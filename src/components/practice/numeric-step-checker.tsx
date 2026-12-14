@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "../ui/button";
 
 export function NumericStepChecker({ steps }: { steps: readonly { prompt: string; answer: number; tolerance?: number; hint?: string }[] }) {
   const [values, setValues] = useState<string[]>(steps.map(() => "")); const [checked, setChecked] = useState(false);
