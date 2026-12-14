@@ -10,7 +10,7 @@ export async function registerAction(_previous: AuthFormState, formData: FormDat
     email: readString(formData, "email").trim().toLowerCase(),
     password: readString(formData, "password"),
   });
-  if (!parsed.success) return { message: "Check the information and try again." };
+  if (!parsed.success) return { message: parsed.error.issues[0]?.message ?? "Check the information and try again." };
 
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signUp({

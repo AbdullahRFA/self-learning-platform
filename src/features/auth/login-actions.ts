@@ -13,7 +13,7 @@ export async function loginAction(_previous: AuthFormState, formData: FormData):
     password: readString(formData, "password"),
     next: readString(formData, "next"),
   });
-  if (!parsed.success) return { message: "Check the information and try again." };
+  if (!parsed.success) return { message: parsed.error.issues[0]?.message ?? "Check the information and try again." };
 
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithPassword({ email: parsed.data.email, password: parsed.data.password });

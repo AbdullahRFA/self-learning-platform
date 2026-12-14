@@ -2,6 +2,8 @@ import { AuthForm } from "@/components/auth/auth-form";
 import { AuthPage } from "@/components/auth/auth-page";
 import { safeInternalPath } from "@/lib/auth/safe-redirect";
 
+export const instant = false;
+
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const params = await searchParams;
   return <AuthPage>

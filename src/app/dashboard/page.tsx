@@ -2,6 +2,8 @@ import { signOutAction } from "@/features/auth/login-actions";
 import { Button } from "@/components/ui/button";
 import { requireAuthenticatedUser } from "@/lib/supabase/dal";
 
+export const instant = false;
+
 export default async function DashboardPage() {
   const { claims } = await requireAuthenticatedUser();
   const email = typeof claims?.email === "string" ? claims.email : "your account";
