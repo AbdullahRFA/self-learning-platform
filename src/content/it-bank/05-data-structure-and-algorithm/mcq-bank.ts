@@ -1,4 +1,4 @@
-const topics = ["5-1-data-structure", "5-2-linked-list", "5-3-stack-and-queue", "5-4-tree", "5-5-shortest-path-algorithms"] as const;
+const topics = ["5-1-data-structure", "5-2-linked-list", "5-3-stack-and-queue", "5-4-tree", "5-5-shortest-path-algorithms", "5-6-graph", "5-7-searching-and-sorting-technique", "5-8-expression-parsing", "5-9-algorithms"] as const;
 
 const questions = [
   ["Which is a non-linear data structure?", ["Array", "Queue", "Tree", "Stack"], 2, "A tree organizes elements hierarchically rather than as one sequence."],
@@ -26,6 +26,26 @@ const questions = [
   ["How many relaxation passes are needed by Bellman-Ford before the cycle check?", ["1", "V−1", "V²", "E−1"], 1, "A shortest simple path has at most V−1 edges."],
   ["Floyd-Warshall computes", ["A single-source tree only", "All-pairs shortest paths", "A minimum spanning tree", "A topological order"], 1, "Its dynamic programming recurrence considers every intermediate vertex for all pairs."],
   ["What is Floyd-Warshall's time complexity?", ["O(V+E)", "O(V log V)", "O(V²)", "O(V³)"], 3, "Three nested loops over vertices give O(V³) time."],
+  ["An adjacency matrix for a graph with V vertices uses what asymptotic space?", ["O(V)", "O(E)", "O(V²)", "O(V+E)"], 2, "It stores one entry for every ordered vertex pair."],
+  ["In BFS on an unweighted graph, the first discovered path to a vertex has", ["Maximum total weight", "Minimum number of edges", "Minimum number of vertices in the graph", "No path guarantee"], 1, "BFS processes vertices in nondecreasing edge distance from the source."],
+  ["A topological ordering exists for", ["Every undirected graph", "A directed acyclic graph", "Every weighted graph", "A graph containing a directed cycle"], 1, "A DAG has an ordering in which every directed edge goes forward."],
+  ["Kruskal's algorithm skips an edge when its endpoints", ["Have different weights", "Are in the same DSU component", "Are both leaves", "Are directed"], 1, "Joining vertices already in one component would form a cycle."],
+  ["A spanning tree on 8 vertices contains", ["7 edges", "8 edges", "16 edges", "28 edges"], 0, "Every tree with V vertices has exactly V−1 edges."],
+  ["Binary search is correct when its input range is", ["Sorted under the searched ordering", "A linked list only", "Unweighted", "A prime length"], 0, "Halving discards a range only when ordering is known."],
+  ["A hash table stores 18 keys in 24 slots. Its load factor is", ["3/4", "4/3", "6", "42"], 0, "Load factor α=n/m=18/24=3/4."],
+  ["Which open-addressing method uses a second hash to determine probe spacing?", ["Chaining", "Linear probing", "Double hashing", "Merge probing"], 2, "Double hashing uses h1(k)+i·h2(k) modulo the table size."],
+  ["Which sorting algorithm is stable and has O(n log n) worst-case time?", ["Heap sort", "Merge sort", "Selection sort", "Quicksort with arbitrary pivots"], 1, "Merge sort preserves equal-key order when merging consistently and guarantees O(n log n)."],
+  ["For insertion sort on an already sorted array, the best-case running time is", ["O(1)", "O(log n)", "O(n)", "O(n²)"], 2, "Each item needs only one comparison with the sorted prefix."],
+  ["Counting sort is most suitable when", ["Keys are arbitrary objects with no key function", "Integer keys lie in a reasonably small range", "Only O(1) extra space is allowed", "Input must be compared by a comparator"], 1, "Its O(n+k) time and space depend on the bounded key range k."],
+  ["The postfix form of (A+B)*C is", ["AB+C*", "ABC+*", "+AB*C", "A+BC*"], 0, "Evaluate A+B first, then multiply that result by C."],
+  ["When evaluating postfix A B −, the operation is", ["B−A", "A−B", "A+B", "A×B"], 1, "Pop B as the right operand and A as the left operand."],
+  ["A valid fully evaluated postfix expression leaves how many stack values?", ["Zero", "Exactly one", "At least two", "One per operator"], 1, "The final stack contains the expression's single result."],
+  ["In the usual precedence convention, which operator is right-associative?", ["Addition", "Subtraction", "Exponentiation", "Division"], 2, "Exponentiation is conventionally grouped from the right."],
+  ["In A+B*C, which operation is performed first under standard precedence?", ["A+B", "B*C", "A*C", "No order is defined"], 1, "Multiplication has higher precedence than addition, so B*C groups first."],
+  ["For T(n)=2T(n/2)+n, the Master Theorem gives", ["Θ(n)", "Θ(log n)", "Θ(n log n)", "Θ(n²)"], 2, "Here a=2, b=2 and f(n)=n^log₂2, so the equal case gives Θ(n log n)."],
+  ["Which condition makes dynamic programming especially applicable?", ["Only negative weights", "Overlapping subproblems and optimal substructure", "A guaranteed sorted input", "No repeated subproblems"], 1, "DP reuses solutions to overlapping subproblems and combines optimal substructure."],
+  ["Huffman coding constructs a code in which", ["Every codeword has equal length", "A codeword may be a prefix of another", "No codeword is a prefix of another", "Symbols are encoded by their frequency alone"], 2, "A prefix-free code can be decoded unambiguously without separators."],
+  ["Which method can prune a TSP search using a bound on the best possible remaining tour cost?", ["Linear search", "Branch and bound", "Insertion sort", "BFS shortest path"], 1, "Branch and bound discards partial solutions whose valid bound cannot beat the incumbent."],
 ] as const;
 
 export const mcqs = questions.map(([question, options, correctIndex, explanation], index) => ({
