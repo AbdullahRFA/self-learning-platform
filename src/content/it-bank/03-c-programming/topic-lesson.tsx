@@ -1,15 +1,15 @@
 import type { ReactNode } from "react";
 
-import { LazyVisualizer } from "@/components/animations/lazy-visualizer";
-import { CodeBlock } from "@/components/lesson/code-block";
+import { LazyVisualizer } from "../../../components/animations/lazy-visualizer";
+import { CodeBlock } from "../../../components/lesson/code-block";
 import {
   ComparisonTable,
   Definition,
   ExamTip,
   LessonLayout,
   WorkedExample,
-} from "@/components/lesson/lesson-layout";
-import { Flashcards } from "@/components/practice/flashcards";
+} from "../../../components/lesson/lesson-layout";
+import { Flashcards } from "../../../components/practice/flashcards";
 
 interface TopicLessonProps {
   title: string;
