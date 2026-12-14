@@ -1,5 +1,6 @@
 import { createSupabaseServerClient } from "./server";
 import { syllabusRegistry } from "@/content/it-bank/syllabus-registry";
+import { dhakaDate } from "@/features/progress/streak";
 
 export class UnauthenticatedError extends Error {
   constructor() {
@@ -22,17 +23,6 @@ export async function requireAuthenticatedUser() {
   return { id: subject, claims };
 }
 
-function dhakaDate(date = new Date()) {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Dhaka",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(date);
-  const value = (type: string) => parts.find((part) => part.type === type)?.value;
-  return `${value("year")}-${value("month")}-${value("day")}`;
-}
-
 function isTodayOrYesterday(date: string | null, today: string) {
   if (!date) return false;
   const daysAgo = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${date}T00:00:00Z`)) / 86_400_000;
@@ -42,13 +32,14 @@ function isTodayOrYesterday(date: string | null, today: string) {
 export async function getDashboardSummary() {
   const { id } = await requireAuthenticatedUser();
   const supabase = await createSupabaseServerClient();
-  const [profileResult, progressResult, practiceResult] = await Promise.all([
+  const [profileResult, progressResult, practiceResult, completionResult] = await Promise.all([
     supabase.from("profiles").select("full_name, study_streak, last_active_date").eq("id", id).maybeSingle(),
-    supabase.from("chapter_progress").select("chapter_slug, is_completed, last_visited_subtopic, last_visited_at").eq("user_id", id).eq("track_id", "it-bank"),
+    supabase.from("chapter_progress").select("chapter_slug, is_completed, completed_at, last_visited_subtopic, last_visited_at").eq("user_id", id).eq("track_id", "it-bank"),
     supabase.from("practice_logs").select("id, chapter_slug, questions_attempted, practiced_at").eq("user_id", id).eq("track_id", "it-bank").order("practiced_at", { ascending: false }).limit(5),
+    supabase.from("chapter_progress").select("id, chapter_slug, completed_at").eq("user_id", id).eq("track_id", "it-bank").eq("is_completed", true).not("completed_at", "is", null).order("completed_at", { ascending: false }).limit(5),
   ]);
 
-  if (profileResult.error || progressResult.error || practiceResult.error) {
+  if (profileResult.error || progressResult.error || practiceResult.error || completionResult.error) {
     throw new Error("Dashboard data could not be loaded.");
   }
 
@@ -60,7 +51,23 @@ export async function getDashboardSummary() {
     .sort((left, right) => Date.parse(right.last_visited_at ?? "") - Date.parse(left.last_visited_at ?? ""))[0];
   const resumeChapter = mostRecent ? chapters.get(mostRecent.chapter_slug) : undefined;
   const resumeSubtopic = resumeChapter?.subtopics.find((topic) => topic.slug === mostRecent?.last_visited_subtopic);
-  const today = dhakaDate();
+  const today = dhakaDate(new Date());
+
+  const activity = [
+    ...(practiceResult.data ?? []).flatMap((row) => {
+      const chapter = chapters.get(row.chapter_slug);
+      if (!chapter) return [];
+      return [{ id: `practice-${row.id}`, kind: "practice" as const, chapterTitle: chapter.title, detail: `${row.questions_attempted} questions practiced`, at: row.practiced_at }];
+    }),
+    ...(completionResult.data ?? []).flatMap((row) => {
+      const chapter = chapters.get(row.chapter_slug);
+      if (!chapter || !row.completed_at) return [];
+      return [{ id: `completion-${row.id}`, kind: "completion" as const, chapterTitle: chapter.title, detail: "Chapter completed", at: row.completed_at }];
+    }),
+  ].sort((left, right) => Date.parse(right.at) - Date.parse(left.at)).slice(0, 5).map((row) => ({
+    ...row,
+    displayDate: new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "Asia/Dhaka" }).format(new Date(row.at)),
+  }));
 
   return {
     name: profile?.full_name,
@@ -73,16 +80,6 @@ export async function getDashboardSummary() {
           href: `/it-bank/${resumeChapter.slug}/${resumeSubtopic.slug}`,
         }
       : null,
-    activity: (practiceResult.data ?? []).flatMap((row) => {
-      const chapter = chapters.get(row.chapter_slug);
-      if (!chapter) return [];
-      return [{
-        id: row.id,
-        chapterTitle: chapter.title,
-        questionsAttempted: row.questions_attempted,
-        at: row.practiced_at,
-        displayDate: new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "Asia/Dhaka" }).format(new Date(row.practiced_at)),
-      }];
-    }),
+    activity,
   };
 }

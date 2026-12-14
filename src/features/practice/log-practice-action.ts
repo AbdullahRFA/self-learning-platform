@@ -23,5 +23,7 @@ export async function logPracticeCompletion(input: unknown) {
     duration_seconds: data.durationSeconds,
   });
   if (error) throw new Error("Practice session could not be saved.");
+  const { error: activityError } = await supabase.rpc("record_activity");
+  if (activityError) throw new Error("Study activity could not be recorded.");
   return { saved: true };
 }
