@@ -13,4 +13,6 @@ export type ChapterLoader = () => Promise<ChapterContent>;
 export const chapterLoaders: Partial<Record<ChapterSlug, ChapterLoader>> = {
   "03-c-programming": () => import("./03-c-programming"),
   "05-data-structure-and-algorithm": () => import("./05-data-structure-and-algorithm"),
+  "06-database-management-system": () =>
+    import("./06-database-management-system"),
 };

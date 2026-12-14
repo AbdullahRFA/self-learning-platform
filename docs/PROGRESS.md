@@ -17,7 +17,7 @@
 - [x] 15 — [Chapter 03: C programming, part 2](../tasks/15-chapter-03-c-programming-part-2.md)
 - [x] 16 — [Chapter 05: Data structure and algorithm, part 1](../tasks/16-chapter-05-data-structure-and-algorithm-part-1.md)
 - [x] 17 — [Chapter 05: Data structure and algorithm, part 2](../tasks/17-chapter-05-data-structure-and-algorithm-part-2.md)
-- [ ] 18 — [Chapter 06: Database management system, part 1](../tasks/18-chapter-06-database-management-system-part-1.md)
+- [x] 18 — [Chapter 06: Database management system, part 1](../tasks/18-chapter-06-database-management-system-part-1.md)
 - [ ] 19 — [Chapter 06: Database management system, part 2](../tasks/19-chapter-06-database-management-system-part-2.md)
 - [ ] 20 — [Chapter 07: Data communication and networking, part 1](../tasks/20-chapter-07-data-communication-and-networking-part-1.md)
 - [ ] 21 — [Chapter 07: Data communication and networking, part 2](../tasks/21-chapter-07-data-communication-and-networking-part-2.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 17 — Chapter 05: Data structure and algorithm, part 2 (complete)
-**Next task:** 18 — Chapter 06: Database management system, part 1
+**Current task:** 18 — Chapter 06: Database management system, part 1 (complete)
+**Next task:** 19 — Chapter 06: Database management system, part 2
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -92,3 +92,5 @@ Task 15 completes the remaining six C programming lessons and marks the chapter 
 Task 16 adds lessons for sub-topics 5.1–5.5 with four-section study flow, keyboard-operated step visualizers, worked examples and practice cards. The chapter remains incomplete for Part 2; its bank has 25 MCQs (five per lesson) and two 5-mark written questions with point-matched rubrics. Chapter loader registration and bank/rubric counts are covered by tests. `npm run verify` passes on the Task 16 branch.
 
 Task 17 completes Chapter 05 with lessons for 5.6–5.9 covering graph representations, BFS/DFS and MSTs; searching, hashing and sorting; expression notation, conversion and evaluation; and algorithm design paradigms. Computed visualizer traces use unit-tested BFS, Kruskal, binary search, insertion sort and expression helpers. The chapter now has 45 MCQs (five per sub-topic) and five written questions, including 5-mark and 10-mark questions with point-matched rubrics. `npm run verify` passes on the Task 17 branch.
+
+Task 18 adds Chapter 06 lessons for 6.1–6.8, covering DBMS fundamentals and data models; relationship degree, cardinality and participation; ACID and transaction recovery; file organization and indexes; schema architecture; ER/EER concepts and relational mapping; keys, closure and integrity constraints; and SQL command groups and comparisons. Lessons include four study sections, comparison tables, step visualizers, worked banking examples and practice cards. The incomplete chapter bank has 40 MCQs (five per lesson) and two written questions with point-matched rubrics. The PostgreSQL aggregate example was executed against the sample data and returned branch A with total 300. `npm run verify` passes.
