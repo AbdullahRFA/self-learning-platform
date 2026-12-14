@@ -89,7 +89,7 @@ export default async function DashboardPage() {
               <li key={item.id} className="flex flex-wrap items-center justify-between gap-2 py-4">
                 <div>
                   <p className="font-medium">{item.chapterTitle}</p>
-                  <p className="text-sm text-muted">{item.questionsAttempted} questions practiced</p>
+                  <p className="text-sm text-muted">{item.detail}</p>
                 </div>
                 <time className="text-sm text-muted" dateTime={item.at}>{item.displayDate}</time>
               </li>
