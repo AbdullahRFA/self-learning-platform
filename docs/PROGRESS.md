@@ -13,7 +13,7 @@
 - [x] 11 — [Lesson engine](../tasks/11-lesson-engine.md)
 - [x] 12 — [Progress and streaks](../tasks/12-progress-and-streaks.md)
 - [x] 13 — [Global search](../tasks/13-global-search.md)
-- [ ] 14 — [Chapter 03: C programming, part 1](../tasks/14-chapter-03-c-programming-part-1.md)
+- [x] 14 — [Chapter 03: C programming, part 1](../tasks/14-chapter-03-c-programming-part-1.md)
 - [ ] 15 — [Chapter 03: C programming, part 2](../tasks/15-chapter-03-c-programming-part-2.md)
 - [ ] 16 — [Chapter 05: Data structure and algorithm, part 1](../tasks/16-chapter-05-data-structure-and-algorithm-part-1.md)
 - [ ] 17 — [Chapter 05: Data structure and algorithm, part 2](../tasks/17-chapter-05-data-structure-and-algorithm-part-2.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 13 — Global search (complete)
-**Next task:** 14 — Chapter 03: C programming, part 1
+**Current task:** 14 — Chapter 03: C programming, part 1 (complete)
+**Next task:** 15 — Chapter 03: C programming, part 2
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -84,3 +84,5 @@ Task 11 adds the four-section lesson layout, server-rendered KaTeX formulas, cod
 Task 12 adds authenticated chapter completion and last-visited lesson actions, optimistic completion controls on chapter pages, live chapter status on the IT Bank grid, and activity recording after completed practice sets and chapters. Dashboard progress counts, resume links, and a recent activity feed combine practice and completion events. Lessons remain statically generated, with user progress loaded and saved by small client components. Dhaka streak date rules are covered for same-day activity, consecutive days, gaps, and midnight. `npm run verify` passes on the Task 12 branch.
 
 Task 13 adds client-side IT Bank search over registry titles and curated keywords, ranked sub-topic results, chapter filtering, and a keyboard-accessible dialog opened from public and signed-in headers or with Ctrl/Cmd+K. The search dialog and index load in a separate client chunk after opening; no database calls are made. Tests confirm direct results for Normalization and Dijkstra. `npm run verify` passes on the Task 13 branch.
+
+Task 14 adds the first seven C programming lessons, each with concept, visualizer, worked-example and practice sections. The chapter remains marked incomplete for Part 2. Its question bank contains 35 MCQs (five per new lesson) and two written questions with point-matched rubrics. All lesson C examples compile and run with GCC in C11 mode. Chapter registration and bank counts are covered by tests; `npm run verify` passes on the Task 14 branch.
