@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "check:content": "node scripts/check-content.mjs",
+    "check:content": "node --import tsx scripts/check-content.ts",
     "verify": "npm run lint && npm run typecheck && npm run test && npm run check:content && npm run build",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -17,6 +17,8 @@
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "@types/katex": "^0.16.8",
+    "katex": "^0.19.1",
     "next": "16.5.1",
     "next-themes": "^0.4.6",
     "react": "19.3.1",
@@ -32,6 +34,7 @@
     "eslint-config-next": "16.5.1",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }
