@@ -44,7 +44,7 @@ export function ChapterList({ chapters }: { chapters: readonly ChapterMetadata[]
                 <div className="mt-auto flex items-end justify-between gap-3 pt-4 text-sm text-muted">
                   <span>{chapter.subtopics.length} sub-topics</span>
                   <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${completed ? "bg-accent/10 text-accent" : "bg-surface-muted"}`}>
-                    {loaded ? completed ? "Completed" : "Not started" : "Loading…"}
+                    {!loaded ? "Loading…" : failed ? "Unavailable" : completed ? "Completed" : "Not started"}
                   </span>
                 </div>
               </Link>
