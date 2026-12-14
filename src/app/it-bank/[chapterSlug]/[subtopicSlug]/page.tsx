@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { chapterLoaders } from "@/content/it-bank/chapter-loaders";
+import { ChapterCompletion } from "@/components/progress/chapter-completion";
+import { LastVisited } from "@/components/progress/last-visited";
 import {
   getChapter,
   getNextSubtopic,
@@ -39,6 +41,7 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
 
   const content = await chapterLoaders[chapter.slug]?.();
   const Lesson = content?.lessons[subtopic.slug];
+  const isLastSubtopic = getNextSubtopic(chapter.slug, subtopic.slug) === null;
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-10 sm:px-6 sm:py-12">
@@ -56,6 +59,7 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
         <p className="text-sm font-semibold text-accent">Chapter {chapter.number} · Topic {chapter.number}.{subtopic.number}</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{subtopic.title}</h1>
       </header>
+      <LastVisited chapterSlug={chapter.slug} subtopicSlug={subtopic.slug} />
 
       <article className="min-h-72 py-8">
         {Lesson ? (
@@ -73,6 +77,12 @@ export default async function SubtopicPage({ params }: SubtopicPageProps) {
         previous={getPreviousSubtopic(chapter.slug, subtopic.slug)}
         next={getNextSubtopic(chapter.slug, subtopic.slug)}
       />
+      {isLastSubtopic ? (
+        <section aria-labelledby="chapter-completion-heading" className="mt-6 rounded-2xl border border-border bg-surface p-5 sm:p-6">
+          <h2 className="mb-3 text-lg font-semibold" id="chapter-completion-heading">End of this chapter</h2>
+          <ChapterCompletion chapterSlug={chapter.slug} compact />
+        </section>
+      ) : null}
     </main>
   );
 }
