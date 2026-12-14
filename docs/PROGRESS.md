@@ -1,6 +1,6 @@
 # Task checklist
 
-- [ ] 01 — [Project setup](../tasks/d_01-project-setup.md)
+- [x] 01 — [Project setup](../tasks/d_01-project-setup.md)
 - [ ] 02 — [First Vercel deployment](../tasks/02-vercel-first-deploy.md)
 - [ ] 03 — [UI foundation](../tasks/03-ui-foundation.md)
 - [ ] 04 — [Database and RLS](../tasks/04-database-and-rls.md)
@@ -60,5 +60,5 @@
 - [ ] 58 — [Production launch](../tasks/58-production-launch.md)
 - [ ] 59 — [Optional Docker and Actions](../tasks/59-optional-docker-and-actions.md)
 
-**Current task:** 01 — Project setup (in progress)
+**Current task:** 01 — Project setup (complete)
 **Next task:** 02 — First Vercel deployment
