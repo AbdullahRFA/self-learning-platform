@@ -23,6 +23,7 @@ prompts/
 tasks/
 
 # generated files and caches
+/supabase/.temp/
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
