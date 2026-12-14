@@ -62,5 +62,7 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 03 — UI foundation (complete)
-**Next task:** 04 — Database and RLS
+**Current task:** 04 — Database and RLS (implementation in progress)
+**Next task:** 04 — finish hosted Supabase migrations, generate live database types, and run `supabase/tests/rls.sql` after Supabase CLI access is configured.
+
+Task 04 code is committed on `feature/04-database-and-rls`. The branch passes `npm run verify`. Hosted migration application, project-generated database types, and the RLS script output are pending Supabase CLI authentication and linking.
