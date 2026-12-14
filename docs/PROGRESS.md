@@ -6,7 +6,7 @@
 - [x] 04 — [Database and RLS](../tasks/04-database-and-rls.md)
 - [x] 05 — [Email authentication](../tasks/05-auth-email.md) (implementation complete; production SMTP and Supabase URL/template setup pending)
 - [x] 06 — [Google authentication](../tasks/06-auth-google.md) (implementation complete; Google Cloud and Supabase provider setup, migration application, and end-to-end verification pending)
-- [ ] 07 — [Syllabus registry](../tasks/07-syllabus-registry.md)
+- [x] 07 — [Syllabus registry](../tasks/07-syllabus-registry.md)
 - [ ] 08 — [Landing and syllabus preview](../tasks/08-landing-and-syllabus-preview.md)
 - [ ] 09 — [Dashboard](../tasks/09-dashboard.md)
 - [ ] 10 — [IT Bank navigation](../tasks/10-it-bank-navigation.md)
@@ -62,11 +62,13 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 06 — Google authentication (implementation complete; hosted OAuth setup pending)
-**Next task:** 07 — Syllabus registry (begin after hosted email and Google authentication setup are verified)
+**Current task:** 07 — Syllabus registry (complete)
+**Next task:** 08 — Landing and syllabus preview
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
 Task 05 adds server-side email registration, login, sign-out, email confirmation and password recovery with Zod validation and `HttpOnly` auth cookies. `npm run verify` passes locally. Before real users can register, configure custom SMTP, the Site URL and redirect allow list, and the email links in [AUTH-EMAIL-SETUP.md](AUTH-EMAIL-SETUP.md); then verify the deployed flows and cookie flags.
 
 Task 06 adds Google OAuth initiation and a PKCE callback route, plus profile mapping for Google name and avatar metadata. Before Google sign-in can be tested, configure the Google OAuth client, enable Google in Supabase, add the callback URLs described in [AUTH-EMAIL-SETUP.md](AUTH-EMAIL-SETUP.md), and apply migration `20261214000800_google_profile_metadata.sql` to the hosted database.
+
+Task 07 adds the typed IT Bank syllabus registry with all 30 chapters and 169 sub-topics, slug-based lookup and navigation helpers, an empty typed chapter loader map, heading coverage tests, and automated content validation. The hosted email and Google authentication setup from Tasks 05 and 06 remains pending.
