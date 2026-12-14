@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ThemeToggle } from "./theme-toggle";
+import { SearchLauncher } from "@/components/search/search-launcher";
 
 const publicLinks = [
   { href: "/syllabus", label: "Syllabus" },
@@ -13,7 +14,11 @@ export function PublicHeader() {
         <Link className="shrink-0 text-base font-bold tracking-tight" href="/">
           <span className="text-accent">Bank</span>Prep
         </Link>
-        <nav aria-label="Main navigation" className="flex items-center gap-1 sm:gap-2">
+        <nav
+          aria-label="Main navigation"
+          className="flex items-center gap-1 sm:gap-2"
+        >
+          <SearchLauncher />
           {publicLinks.map((link) => (
             <Link
               className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-surface-muted hover:text-foreground sm:inline-flex"
@@ -26,9 +31,16 @@ export function PublicHeader() {
           <ThemeToggle />
         </nav>
       </div>
-      <nav aria-label="Mobile navigation" className="flex gap-2 border-t border-border px-4 py-2 sm:hidden">
+      <nav
+        aria-label="Mobile navigation"
+        className="flex gap-2 border-t border-border px-4 py-2 sm:hidden"
+      >
         {publicLinks.map((link) => (
-          <Link className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:bg-surface-muted hover:text-foreground" href={link.href} key={link.href}>
+          <Link
+            className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted hover:bg-surface-muted hover:text-foreground"
+            href={link.href}
+            key={link.href}
+          >
             {link.label}
           </Link>
         ))}
