@@ -20,8 +20,8 @@
 - [x] 18 — [Chapter 06: Database management system, part 1](../tasks/18-chapter-06-database-management-system-part-1.md)
 - [x] 19 — [Chapter 06: Database management system, part 2](../tasks/19-chapter-06-database-management-system-part-2.md)
 - [x] 20 — [Chapter 07: Data communication and networking, part 1](../tasks/20-chapter-07-data-communication-and-networking-part-1.md)
-- [ ] 21 — [Chapter 07: Data communication and networking, part 2](../tasks/21-chapter-07-data-communication-and-networking-part-2.md)
-- [ ] 22 — [Chapter 07: Data communication and networking, part 3](../tasks/22-chapter-07-data-communication-and-networking-part-3.md)
+- [x] 21 — [Chapter 07: Data communication and networking, part 2](../tasks/21-chapter-07-data-communication-and-networking-part-2.md)
+- [x] 22 — [Chapter 07: Data communication and networking, part 3](../tasks/22-chapter-07-data-communication-and-networking-part-3.md)
 - [ ] 23 — [Chapter 09: Operating system](../tasks/23-chapter-09-operating-system.md)
 - [ ] 24 — [MCQ exam engine](../tasks/24-mcq-exam-engine.md)
 - [ ] 25 — [Written exam](../tasks/25-written-exam.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 21 — Chapter 07: Data communication and networking, part 2 (complete)
-**Next task:** 22 — Chapter 07: Data communication and networking, part 3
+**Current task:** 22 — Chapter 07: Data communication and networking, part 3 (complete)
+**Next task:** 23 — Chapter 09: Operating system
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -100,3 +100,5 @@ Task 19 completes Chapter 06 with lessons 6.9–6.16 for joins and set operation
 Task 20 adds Chapter 07 lessons for topics 7.1–7.7, each with concept comparisons, a step visualizer, a worked example and practice cards. The line-coding lesson includes an interactive waveform drawer for NRZ-L, NRZ-I, Manchester and AMI; unit tests cover its signal-level encoding. The incomplete chapter bank has 35 MCQs (five per lesson) and two written questions with point-matched rubrics. Chapter registration and counts are tested. `npm run verify` passes on the Task 20 branch.
 
 Task 21 adds Chapter 07 lessons for topics 7.8–7.13: switching, topology, network scope and architectures, network hardware, OSI/TCP-IP models, and congestion control. Each lesson uses the shared four-section layout with step diagrams, worked examples, comparisons, and practice cards. The combined bank now has 65 MCQs (five per available lesson) and four written questions with point-matched rubrics; the chapter remains incomplete for Part 3. TCP congestion-control notes distinguish classic Reno from deployed alternatives and follow current IETF guidance. Chapter lesson registration, bank counts, and rubric totals are tested.
+
+Task 22 completes Chapter 07 with lessons 7.14–7.19, including an interactive IPv4 subnet calculator with binary output and tested subnet, CRC, and Hamming logic. The complete chapter has 19 registered lessons, 95 MCQs (five per sub-topic), and six written questions including four 5-mark and two 10-mark questions. Ports and protocol behavior were checked against IANA and IETF references. `npm run verify` passes on the Task 22 branch; the branch is ready to merge.
