@@ -6,6 +6,14 @@ import type { ChapterSlug } from "./syllabus-registry";
 
 export interface ChapterContent {
   lessons: Readonly<Record<string, ComponentType>>;
+  written?: readonly {
+    id: string;
+    subtopicSlug: string;
+    marks: number;
+    question: string;
+    modelAnswer: string;
+    rubric: readonly { criterion: string; points: number }[];
+  }[];
   mcqs?: readonly {
     id: string;
     subtopicSlug: string;

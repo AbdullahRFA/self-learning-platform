@@ -24,7 +24,7 @@
 - [x] 22 — [Chapter 07: Data communication and networking, part 3](../tasks/22-chapter-07-data-communication-and-networking-part-3.md)
 - [x] 23 — [Chapter 09: Operating system](../tasks/23-chapter-09-operating-system.md)
 - [x] 24 — [MCQ exam engine](../tasks/24-mcq-exam-engine.md)
-- [ ] 25 — [Written exam](../tasks/25-written-exam.md)
+- [x] 25 — [Written exam](../tasks/25-written-exam.md)
 - [ ] 26 — [Analytics and history](../tasks/26-analytics-and-history.md)
 - [ ] 27 — [Profile settings](../tasks/27-profile-settings.md)
 - [ ] 28 — [Mistake notebook](../tasks/28-mistake-notebook.md)
@@ -106,3 +106,5 @@ Task 22 completes Chapter 07 with lessons 7.14–7.19, including an interactive 
 Task 23 adds all eight Chapter 09 lessons with exam comparisons, worked calculations, practice cards, and keyboard-stepped visual explanations. The complete chapter has 40 MCQs (five per sub-topic) and six written questions with point-matched rubrics. Unit-tested helpers cover FCFS/SJF/SRTF/priority/Round Robin schedules, Banker’s safety, FIFO/OPT/LRU page replacement, paging address translation, and all six disk scheduling policies. `npm run verify` passes on the Task 23 branch.
 
 Task 24 adds the authenticated chapter MCQ exam route with configurable question count, timed or untimed mode, optional -0.25 negative marking, question and option shuffling, answer navigation, session-only progress recovery, submit confirmation and timer-based auto-submit. Client exam data omits answer keys and explanations; the authenticated Server Action loads the source bank, scores the attempt, stores the shown option order and review snapshot, records activity, and checks a per-attempt submission ID before retrying. Results include score, answered-question accuracy, time taken, explanations, and chapter attempt history. Dashboard recent activity now includes MCQ attempts. Scoring tests cover negative scores, all skipped, and zero-question attempts. `npm run verify` passes on the Task 24 branch.
+
+Task 25 adds the authenticated written exam route with text, code, and KaTeX math editing, rubric self-grading, and unlimited retakes. Files upload directly from the browser through a sessionless Supabase client using a server-issued signed URL; the server validates size, allowed MIME and extension, file signature, owner/question path, and uploaded object metadata before saving. Model answers and rubrics are returned only after `written_attempts` is saved. Attempt history and detail pages issue short-lived file access through an authenticated route, and written attempts appear in dashboard recent activity. Validation tests cover the 5 MB boundary, wrong types/signatures, and cross-user/path tampering. `npm run verify` passes on the Task 25 branch.
