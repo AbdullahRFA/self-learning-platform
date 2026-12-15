@@ -40,7 +40,11 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
   const [error, setError] = useState("");
   const submitRef = useRef<(automatic?: boolean) => Promise<void>>(async () => undefined);
   const autoSubmitted = useRef(false);
+  const submitting = useRef(false);
+  const [attemptHistory, setAttemptHistory] = useState(history);
   const storageKey = `mcq-progress:${chapterSlug}`;
+
+  useEffect(() => { submitRef.current = submit; });
 
   useEffect(() => {
     if (!active || review) return;
@@ -58,7 +62,7 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
   useEffect(() => {
     if (!active || review) return;
     sessionStorage.setItem(storageKey, JSON.stringify({ answers, items, seconds, timed, negative, submissionId }));
-  }, [active, answers, items, review, seconds, storageKey]);
+  }, [active, answers, items, review, seconds, storageKey, submissionId, timed, negative]);
 
   useEffect(() => {
     if (!active || review) return;
@@ -96,19 +100,26 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
   }
 
   async function submit(automatic = false) {
-    if (busy || review || !items.length) return;
+    if (submitting.current || review || !items.length) return;
     if (!automatic && !window.confirm("Submit this exam now? You can review your answers after submission.")) return;
+    submitting.current = true;
     setBusy(true);
     setError("");
-    const response = await submitMcqAttempt({ chapterSlug, submissionId, questionIds: items.map((item) => item.id), answers, shownOptions, negativeMark: negative ? 0.25 : 0, timeLimitSeconds: timed ? 1800 : null, timeTakenSeconds: seconds });
-    setBusy(false);
-    if ("error" in response) { setError(response.error); return; }
-    const reviewItems = response.review as ReviewItem[];
-    setReview(reviewItems);
-    setResult({ score: response.score, correct: response.correct, wrong: response.wrong, skipped: response.skipped, attemptNumber: response.attemptNumber });
-    sessionStorage.removeItem(storageKey);
+    try {
+      const response = await submitMcqAttempt({ chapterSlug, submissionId, questionIds: items.map((item) => item.id), answers, shownOptions, negativeMark: negative ? 0.25 : 0, timeLimitSeconds: timed ? 1800 : null, timeTakenSeconds: seconds });
+      if ("error" in response) { setError(response.error); return; }
+      const reviewItems = response.review as ReviewItem[];
+      setReview(reviewItems);
+      setResult({ score: response.score, correct: response.correct, wrong: response.wrong, skipped: response.skipped, attemptNumber: response.attemptNumber });
+      setAttemptHistory((previous) => [{ id: response.attemptId, attempt_number: response.attemptNumber, score: response.score, max_score: reviewItems.length, created_at: new Date().toISOString() }, ...previous].slice(0, 10));
+      sessionStorage.removeItem(storageKey);
+    } catch {
+      setError("Your attempt could not be submitted. Your answers are saved for this session; try again.");
+    } finally {
+      submitting.current = false;
+      setBusy(false);
+    }
   }
-  submitRef.current = submit;
   if (!questions.length) return <p className="mt-8 rounded-xl border border-border bg-surface p-5 text-muted">Coming soon — this chapter’s MCQ exam is being prepared.</p>;
 
   return <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_17rem]" onClickCapture={(event) => {
@@ -146,6 +157,6 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
         <button className="mt-5 min-h-11 rounded-xl bg-accent px-5 py-2 font-semibold text-white" onClick={startExam}>Start exam</button>
       </>}
     </section>
-    <aside className="h-fit rounded-2xl border border-border bg-surface p-5"><h2 className="font-bold">Question navigator</h2>{active && !review ? <div className="mt-4 grid grid-cols-5 gap-2">{items.map((item, index) => <button aria-label={`Question ${index + 1}${answers[item.id] == null ? ", unanswered" : ", answered"}`} className={`min-h-10 rounded-lg border border-border ${current === index ? "bg-accent text-white" : answers[item.id] == null ? "bg-background" : "bg-accent/15"}`} key={item.id} onClick={() => setCurrent(index)}>{index + 1}</button>)}</div> : null}<h3 className="mt-6 font-semibold">Attempt history</h3>{history.length ? <ul className="mt-2 space-y-2 text-sm">{history.map((attempt) => <li key={attempt.id}>Attempt {attempt.attempt_number}: {attempt.score}/{attempt.max_score}</li>)}</ul> : <p className="mt-2 text-sm text-muted">No attempts yet.</p>}<Link className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline" href={`/it-bank/${chapterSlug}`}>Back to {chapterTitle}</Link></aside>
+    <aside className="h-fit rounded-2xl border border-border bg-surface p-5"><h2 className="font-bold">Question navigator</h2>{active && !review ? <div className="mt-4 grid grid-cols-5 gap-2">{items.map((item, index) => <button aria-label={`Question ${index + 1}${answers[item.id] == null ? ", unanswered" : ", answered"}`} className={`min-h-10 rounded-lg border border-border ${current === index ? "bg-accent text-white" : answers[item.id] == null ? "bg-background" : "bg-accent/15"}`} key={item.id} onClick={() => setCurrent(index)}>{index + 1}</button>)}</div> : null}<h3 className="mt-6 font-semibold">Attempt history</h3>{attemptHistory.length ? <ul className="mt-2 space-y-2 text-sm">{attemptHistory.map((attempt) => <li key={attempt.id}>Attempt {attempt.attempt_number}: {attempt.score}/{attempt.max_score}</li>)}</ul> : <p className="mt-2 text-sm text-muted">No attempts yet.</p>}<Link className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline" href={`/it-bank/${chapterSlug}`}>Back to {chapterTitle}</Link></aside>
   </div>;
 }

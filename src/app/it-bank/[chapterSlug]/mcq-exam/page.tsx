@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { McqExam, type PublicMcq } from "@/components/exam/mcq-exam";
 import { chapterLoaders } from "@/content/it-bank/chapter-loaders";
@@ -16,7 +17,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: chapter ? `MCQ exam · ${chapter.title} | IT Bank` : "MCQ exam not found" };
 }
 
-export default async function McqExamPage({ params }: Props) {
+export default function McqExamPage({ params }: Props) {
+  return <Suspense fallback={<main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-12"><p role="status">Loading exam…</p></main>}><ExamContent params={params} /></Suspense>;
+}
+
+async function ExamContent({ params }: Pick<Props, "params">) {
   const { chapterSlug } = await params;
   const chapter = getChapter(chapterSlug);
   if (!chapter) notFound();
