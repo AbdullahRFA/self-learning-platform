@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 20 — Chapter 07: Data communication and networking, part 1 (complete)
-**Next task:** 21 — Chapter 07: Data communication and networking, part 2
+**Current task:** 21 — Chapter 07: Data communication and networking, part 2 (complete)
+**Next task:** 22 — Chapter 07: Data communication and networking, part 3
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -98,3 +98,5 @@ Task 18 adds Chapter 06 lessons for 6.1–6.8, covering DBMS fundamentals and da
 Task 19 completes Chapter 06 with lessons 6.9–6.16 for joins and set operations; normalization through 5NF; SQL predicates and NULL logic; transaction states, serializability, locks and deadlock policies; database security; DFD levels and balancing; cloud database architecture and CAP; and high-frequency SQL analysis. The chapter now exports all 16 lessons with `contentComplete: true`, 80 MCQs (five per topic), and five written questions (three 5-mark and two 10-mark). PostgreSQL sample queries for joins, set operations, predicates, parameterized access, ranking, duplicates, aggregates, and employee-manager joins were executed against a temporary local database. `npm run verify` passes.
 
 Task 20 adds Chapter 07 lessons for topics 7.1–7.7, each with concept comparisons, a step visualizer, a worked example and practice cards. The line-coding lesson includes an interactive waveform drawer for NRZ-L, NRZ-I, Manchester and AMI; unit tests cover its signal-level encoding. The incomplete chapter bank has 35 MCQs (five per lesson) and two written questions with point-matched rubrics. Chapter registration and counts are tested. `npm run verify` passes on the Task 20 branch.
+
+Task 21 adds Chapter 07 lessons for topics 7.8–7.13: switching, topology, network scope and architectures, network hardware, OSI/TCP-IP models, and congestion control. Each lesson uses the shared four-section layout with step diagrams, worked examples, comparisons, and practice cards. The combined bank now has 65 MCQs (five per available lesson) and four written questions with point-matched rubrics; the chapter remains incomplete for Part 3. TCP congestion-control notes distinguish classic Reno from deployed alternatives and follow current IETF guidance. Chapter lesson registration, bank counts, and rubric totals are tested.
