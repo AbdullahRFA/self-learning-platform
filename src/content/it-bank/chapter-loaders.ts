@@ -18,4 +18,5 @@ export const chapterLoaders: Partial<Record<ChapterSlug, ChapterLoader>> = {
     import("./06-database-management-system"),
   "07-data-communication-and-networking": () =>
     import("./07-data-communication-and-networking"),
+  "09-operating-system": () => import("./09-operating-system"),
 };

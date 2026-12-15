@@ -22,7 +22,7 @@
 - [x] 20 — [Chapter 07: Data communication and networking, part 1](../tasks/20-chapter-07-data-communication-and-networking-part-1.md)
 - [x] 21 — [Chapter 07: Data communication and networking, part 2](../tasks/21-chapter-07-data-communication-and-networking-part-2.md)
 - [x] 22 — [Chapter 07: Data communication and networking, part 3](../tasks/22-chapter-07-data-communication-and-networking-part-3.md)
-- [ ] 23 — [Chapter 09: Operating system](../tasks/23-chapter-09-operating-system.md)
+- [x] 23 — [Chapter 09: Operating system](../tasks/23-chapter-09-operating-system.md)
 - [ ] 24 — [MCQ exam engine](../tasks/24-mcq-exam-engine.md)
 - [ ] 25 — [Written exam](../tasks/25-written-exam.md)
 - [ ] 26 — [Analytics and history](../tasks/26-analytics-and-history.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 22 — Chapter 07: Data communication and networking, part 3 (complete)
-**Next task:** 23 — Chapter 09: Operating system
+**Current task:** 23 — Chapter 09: Operating system (complete)
+**Next task:** 24 — MCQ exam engine
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -102,3 +102,5 @@ Task 20 adds Chapter 07 lessons for topics 7.1–7.7, each with concept comparis
 Task 21 adds Chapter 07 lessons for topics 7.8–7.13: switching, topology, network scope and architectures, network hardware, OSI/TCP-IP models, and congestion control. Each lesson uses the shared four-section layout with step diagrams, worked examples, comparisons, and practice cards. The combined bank now has 65 MCQs (five per available lesson) and four written questions with point-matched rubrics; the chapter remains incomplete for Part 3. TCP congestion-control notes distinguish classic Reno from deployed alternatives and follow current IETF guidance. Chapter lesson registration, bank counts, and rubric totals are tested.
 
 Task 22 completes Chapter 07 with lessons 7.14–7.19, including an interactive IPv4 subnet calculator with binary output and tested subnet, CRC, and Hamming logic. The complete chapter has 19 registered lessons, 95 MCQs (five per sub-topic), and six written questions including four 5-mark and two 10-mark questions. Ports and protocol behavior were checked against IANA and IETF references. `npm run verify` passes on the Task 22 branch and on `main` after the merge.
+
+Task 23 adds all eight Chapter 09 lessons with exam comparisons, worked calculations, practice cards, and keyboard-stepped visual explanations. The complete chapter has 40 MCQs (five per sub-topic) and six written questions with point-matched rubrics. Unit-tested helpers cover FCFS/SJF/SRTF/priority/Round Robin schedules, Banker’s safety, FIFO/OPT/LRU page replacement, paging address translation, and all six disk scheduling policies. `npm run verify` passes on the Task 23 branch.
