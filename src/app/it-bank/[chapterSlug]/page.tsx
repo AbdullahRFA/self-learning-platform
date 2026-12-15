@@ -46,9 +46,9 @@ export default async function ChapterPage({ params }: ChapterPageProps) {
         <h2 className="text-lg font-semibold" id="chapter-actions">Chapter tools</h2>
         <div className="mt-4 flex flex-wrap gap-3">
           <ChapterCompletion chapterSlug={chapter.slug} />
-          <button aria-label="MCQ exam coming soon" className="min-h-11 cursor-not-allowed rounded-xl bg-surface-muted px-4 py-2 text-sm font-semibold text-muted" disabled>
-            MCQ exam · Coming soon
-          </button>
+          <Link aria-label="Start MCQ exam" className="inline-flex min-h-11 items-center rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-offset-4" href={`/it-bank/${chapter.slug}/mcq-exam`}>
+            MCQ exam
+          </Link>
           <button aria-label="Written exam coming soon" className="min-h-11 cursor-not-allowed rounded-xl bg-surface-muted px-4 py-2 text-sm font-semibold text-muted" disabled>
             Written exam · Coming soon
           </button>
