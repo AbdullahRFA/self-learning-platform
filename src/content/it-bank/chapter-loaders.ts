@@ -6,6 +6,15 @@ import type { ChapterSlug } from "./syllabus-registry";
 
 export interface ChapterContent {
   lessons: Readonly<Record<string, ComponentType>>;
+  mcqs?: readonly {
+    id: string;
+    subtopicSlug: string;
+    question: string;
+    options: readonly string[];
+    correctIndex: number;
+    explanation: string;
+    difficulty: string;
+  }[];
 }
 
 export type ChapterLoader = () => Promise<ChapterContent>;
