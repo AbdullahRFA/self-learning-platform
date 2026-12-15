@@ -33,4 +33,20 @@ export const written = [
       { criterion: "Apply twice-maximum-frequency sampling rule", points: 2 },
     ],
   },
+  {
+    id: "07-wr-03",
+    subtopicSlug: "7-9-topology",
+    marks: 5,
+    question: "A campus requires a full mesh among 7 core sites. Calculate the number of links and state one benefit and one cost of this topology.",
+    modelAnswer: "Links = n(n−1)/2 = 7×6/2 = 21. Multiple direct paths provide high fault tolerance; the 21 links require substantial cabling and port cost.",
+    rubric: [{ criterion: "State the full-mesh formula", points: 1 }, { criterion: "Calculate 21 links", points: 2 }, { criterion: "Identify a valid resilience benefit", points: 1 }, { criterion: "Identify cost or complexity trade-off", points: 1 }],
+  },
+  {
+    id: "07-wr-04",
+    subtopicSlug: "7-12-network-models",
+    marks: 5,
+    question: "Describe encapsulation from an application through Ethernet and name the PDU at the Transport, Network, Data Link, and Physical layers.",
+    modelAnswer: "The application creates data. Transport adds its header to form a TCP segment (or UDP datagram); Network adds an IP header to form a packet; Data Link adds a frame header/trailer to form a frame; Physical transmits bits. The receiver removes these headers in reverse order.",
+    rubric: [{ criterion: "Correct top-down encapsulation order", points: 1 }, { criterion: "Transport PDU", points: 1 }, { criterion: "Network and Data Link PDUs", points: 2 }, { criterion: "Physical bits and reverse decapsulation", points: 1 }],
+  },
 ];
