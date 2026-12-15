@@ -33,6 +33,7 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [seconds, setSeconds] = useState(0);
+  const [submissionId, setSubmissionId] = useState("");
   const [review, setReview] = useState<ReviewItem[] | null>(null);
   const [result, setResult] = useState<{ score: number; correct: number; wrong: number; skipped: number; attemptNumber: number } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -56,7 +57,7 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
 
   useEffect(() => {
     if (!active || review) return;
-    sessionStorage.setItem(storageKey, JSON.stringify({ answers, items, seconds, timed, negative }));
+    sessionStorage.setItem(storageKey, JSON.stringify({ answers, items, seconds, timed, negative, submissionId }));
   }, [active, answers, items, review, seconds, storageKey]);
 
   useEffect(() => {
@@ -72,6 +73,7 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
 
   function startExam() {
     autoSubmitted.current = false;
+    setSubmissionId(crypto.randomUUID());
     const shuffled = [...questions].sort(() => Math.random() - 0.5).slice(0, count).map((question) => ({ ...question, options: [...question.options].sort(() => Math.random() - 0.5) }));
     const saved = sessionStorage.getItem(storageKey);
     if (saved) {
@@ -86,6 +88,7 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
           if ("seconds" in parsed && typeof parsed.seconds === "number") setSeconds(parsed.seconds);
           if ("timed" in parsed && typeof parsed.timed === "boolean") setTimed(parsed.timed);
           if ("negative" in parsed && typeof parsed.negative === "boolean") setNegative(parsed.negative);
+          if ("submissionId" in parsed && typeof parsed.submissionId === "string") setSubmissionId(parsed.submissionId);
         } else setItems(shuffled);
       } catch { setItems(shuffled); }
     } else setItems(shuffled);
@@ -97,7 +100,7 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
     if (!automatic && !window.confirm("Submit this exam now? You can review your answers after submission.")) return;
     setBusy(true);
     setError("");
-    const response = await submitMcqAttempt({ chapterSlug, questionIds: items.map((item) => item.id), answers, shownOptions, negativeMark: negative ? 0.25 : 0, timeLimitSeconds: timed ? 1800 : null, timeTakenSeconds: seconds });
+    const response = await submitMcqAttempt({ chapterSlug, submissionId, questionIds: items.map((item) => item.id), answers, shownOptions, negativeMark: negative ? 0.25 : 0, timeLimitSeconds: timed ? 1800 : null, timeTakenSeconds: seconds });
     setBusy(false);
     if ("error" in response) { setError(response.error); return; }
     const reviewItems = response.review as ReviewItem[];
@@ -127,7 +130,7 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
           <p className="text-sm text-accent">Correct: {item.options[item.correctIndex]}</p>
           <p className="mt-2 text-sm text-muted">{item.explanation}</p>
         </li>)}</ol>
-        <button className="mt-6 min-h-11 rounded-xl bg-accent px-4 py-2 font-semibold text-white" onClick={() => { setActive(false); setReview(null); setResult(null); setAnswers({}); setSeconds(0); setItems([]); }}>Retake exam</button>
+        <button className="mt-6 min-h-11 rounded-xl bg-accent px-4 py-2 font-semibold text-white" onClick={() => { setActive(false); setReview(null); setResult(null); setAnswers({}); setSeconds(0); setItems([]); setSubmissionId(""); }}>Retake exam</button>
       </> : active ? <>
         <div className="flex flex-wrap justify-between gap-3"><h2 className="text-xl font-bold">Question {current + 1} of {items.length}</h2><p aria-live="polite" className="font-semibold">{timed ? `${Math.floor(Math.max(0, 1800 - seconds) / 60)}:${String(Math.max(0, 1800 - seconds) % 60).padStart(2, "0")} remaining` : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")} elapsed`}</p></div>
         <p className="mt-6 text-lg font-medium">{activeQuestion?.question}</p>
