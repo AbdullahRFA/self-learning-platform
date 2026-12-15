@@ -25,7 +25,7 @@
 - [x] 23 — [Chapter 09: Operating system](../tasks/23-chapter-09-operating-system.md)
 - [x] 24 — [MCQ exam engine](../tasks/24-mcq-exam-engine.md)
 - [x] 25 — [Written exam](../tasks/25-written-exam.md)
-- [ ] 26 — [Analytics and history](../tasks/26-analytics-and-history.md)
+- [x] 26 — [Analytics and history](../tasks/26-analytics-and-history.md)
 - [ ] 27 — [Profile settings](../tasks/27-profile-settings.md)
 - [ ] 28 — [Mistake notebook](../tasks/28-mistake-notebook.md)
 - [ ] 29 — [Chapter 01: Computer fundamentals, part 1](../tasks/29-chapter-01-computer-fundamentals-part-1.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 24 — MCQ exam engine (complete)
-**Next task:** 25 — Written exam
+**Current task:** 26 — Analytics and activity history (complete)
+**Next task:** 27 — Profile settings
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -108,3 +108,5 @@ Task 23 adds all eight Chapter 09 lessons with exam comparisons, worked calculat
 Task 24 adds the authenticated chapter MCQ exam route with configurable question count, timed or untimed mode, optional -0.25 negative marking, question and option shuffling, answer navigation, session-only progress recovery, submit confirmation and timer-based auto-submit. Client exam data omits answer keys and explanations; the authenticated Server Action loads the source bank, scores the attempt, stores the shown option order and review snapshot, records activity, and checks a per-attempt submission ID before retrying. Results include score, answered-question accuracy, time taken, explanations, and chapter attempt history. Dashboard recent activity now includes MCQ attempts. Scoring tests cover negative scores, all skipped, and zero-question attempts. `npm run verify` passes on the Task 24 branch.
 
 Task 25 adds the authenticated written exam route with text, code, and KaTeX math editing, rubric self-grading, and unlimited retakes. Files upload directly from the browser through a sessionless Supabase client using a server-issued signed URL; the server validates size, allowed MIME and extension, file signature, owner/question path, and uploaded object metadata before saving. Model answers and rubrics are returned only after `written_attempts` is saved. Attempt history and detail pages issue short-lived file access through an authenticated route, and written attempts appear in dashboard recent activity. Validation tests cover the 5 MB boundary, wrong types/signatures, and cross-user/path tampering. `npm run verify` passes on the Task 25 branch.
+
+Task 26 adds `/analytics` with a timestamp-sorted, paginated activity history for practice, chapter completion, MCQ exams, and written exams. Server-side aggregation calculates overall answered-question accuracy, average MCQ exam time, exam score retakes, and mastery from each chapter's latest three exam-mode attempts; mistake-review attempts are excluded from all performance metrics. Page-only Recharts code draws the score trend, with text/table equivalents for scores and mastery. Tests cover hand-calculated values, empty accounts, mastery thresholds, skipped questions, and mistake-review exclusion. `npm run verify` passes on the Task 26 branch.
