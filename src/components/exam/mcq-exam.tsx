@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { AnswerMap } from "@/features/mcq/scoring";
 import { submitMcqAttempt } from "@/features/mcq/actions";
@@ -37,7 +37,22 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
   const [result, setResult] = useState<{ score: number; correct: number; wrong: number; skipped: number; attemptNumber: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const submitRef = useRef<(automatic?: boolean) => Promise<void>>(async () => undefined);
+  const autoSubmitted = useRef(false);
   const storageKey = `mcq-progress:${chapterSlug}`;
+
+  useEffect(() => {
+    if (!active || review) return;
+    const interval = window.setInterval(() => setSeconds((value) => value + 1), 1000);
+    return () => window.clearInterval(interval);
+  }, [active, review]);
+
+  useEffect(() => {
+    if (active && timed && seconds >= 1800 && !autoSubmitted.current) {
+      autoSubmitted.current = true;
+      void submitRef.current(true);
+    }
+  }, [seconds, active, timed]);
 
   useEffect(() => {
     if (!active || review) return;
@@ -56,6 +71,7 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
   const activeQuestion = items[current];
 
   function startExam() {
+    autoSubmitted.current = false;
     const shuffled = [...questions].sort(() => Math.random() - 0.5).slice(0, count).map((question) => ({ ...question, options: [...question.options].sort(() => Math.random() - 0.5) }));
     const saved = sessionStorage.getItem(storageKey);
     if (saved) {
@@ -89,9 +105,17 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
     setResult({ score: response.score, correct: response.correct, wrong: response.wrong, skipped: response.skipped, attemptNumber: response.attemptNumber });
     sessionStorage.removeItem(storageKey);
   }
+  submitRef.current = submit;
   if (!questions.length) return <p className="mt-8 rounded-xl border border-border bg-surface p-5 text-muted">Coming soon — this chapter’s MCQ exam is being prepared.</p>;
 
-  return <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_17rem]">
+  return <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_17rem]" onClickCapture={(event) => {
+    if (!active || review || !(event.target instanceof Element)) return;
+    const anchor = event.target.closest("a[href]");
+    if (!(anchor instanceof HTMLAnchorElement) || anchor.target || anchor.origin !== window.location.origin) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (window.confirm("Leave this exam? Your answers are saved for this session.")) window.location.assign(anchor.href);
+  }}>
     <section className="rounded-2xl border border-border bg-surface p-5 sm:p-7">
       {review && result ? <>
         <h2 className="text-2xl font-bold">Attempt {result.attemptNumber} result</h2>
