@@ -13,16 +13,22 @@ const slugs = [
   "7-5-analog-transmission",
   "7-6-bandwidth-utilization",
   "7-7-transmission-media",
+  "7-8-switching",
+  "7-9-topology",
+  "7-10-computer-network",
+  "7-11-components-of-a-computer-network",
+  "7-12-network-models",
+  "7-13-congestion-control",
 ];
 
-describe("Chapter 07 part 1 content registry", () => {
+describe("Chapter 07 part 1 and 2 content registry", () => {
   it("keeps this partial chapter incomplete", () => {
     expect(contentComplete).toBe(false);
   });
 
-  it("registers the seven requested lessons and five MCQs per lesson", () => {
+  it("registers the thirteen available lessons and five MCQs per lesson", () => {
     expect(Object.keys(lessons)).toEqual(slugs);
-    expect(mcqs).toHaveLength(35);
+    expect(mcqs).toHaveLength(65);
     for (const slug of slugs) {
       expect(
         mcqs.filter((question) => question.subtopicSlug === slug),
@@ -31,7 +37,7 @@ describe("Chapter 07 part 1 content registry", () => {
   });
 
   it("has one keyed answer among four options for every MCQ", () => {
-    expect(new Set(mcqs.map((question) => question.id)).size).toBe(35);
+    expect(new Set(mcqs.map((question) => question.id)).size).toBe(65);
     for (const question of mcqs) {
       expect(question.options).toHaveLength(4);
       expect(question.correctIndex).toBeGreaterThanOrEqual(0);
@@ -41,7 +47,7 @@ describe("Chapter 07 part 1 content registry", () => {
   });
 
   it("matches written rubric totals to the mark values", () => {
-    expect(written).toHaveLength(2);
+    expect(written).toHaveLength(4);
     for (const question of written) {
       expect(
         question.rubric.reduce((sum, criterion) => sum + criterion.points, 0),
