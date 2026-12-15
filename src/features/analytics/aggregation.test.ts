@@ -32,4 +32,45 @@ describe("aggregateAnalytics", () => {
     expect(summary.scoreTrend).toEqual([]);
     expect(summary.mastery.every((item) => item.status === "Not attempted")).toBe(true);
   });
+
+  it("uses the required mastery boundaries and ignores skipped answers in accuracy", () => {
+    const makeAttempt = (chapterSlug: string, correctCount: number, wrongCount: number, skippedCount: number, createdAt: string) => ({
+      chapterSlug,
+      correctCount,
+      wrongCount,
+      skippedCount,
+      score: correctCount,
+      maxScore: correctCount + wrongCount + skippedCount,
+      timeTakenSeconds: 60,
+      totalQuestions: correctCount + wrongCount + skippedCount,
+      createdAt,
+      mode: "exam",
+    });
+    const summary = aggregateAnalytics(chapters, [
+      makeAttempt("chapter-a", 1, 1, 2, "2026-02-01T00:00:00Z"),
+      makeAttempt("chapter-b", 1, 2, 0, "2026-02-02T00:00:00Z"),
+    ], []);
+
+    expect(summary.mastery.map((chapter) => chapter.status)).toEqual(["Average", "Weak"]);
+    expect(summary.mastery[0]?.accuracy).toBe(50);
+    expect(summary.accuracy).toBeCloseTo(2 / 5 * 100);
+  });
+
+  it("marks an all-skipped exam as a zero-accuracy weak chapter", () => {
+    const summary = aggregateAnalytics(chapters, [{
+      chapterSlug: "chapter-a",
+      correctCount: 0,
+      wrongCount: 0,
+      skippedCount: 3,
+      score: 0,
+      maxScore: 3,
+      timeTakenSeconds: 30,
+      totalQuestions: 3,
+      createdAt: "2026-03-01T00:00:00Z",
+      mode: "exam",
+    }], []);
+
+    expect(summary.accuracy).toBe(0);
+    expect(summary.mastery[0]).toMatchObject({ status: "Weak", accuracy: 0, attempts: 1 });
+  });
 });

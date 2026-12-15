@@ -55,8 +55,8 @@ export function aggregateAnalytics(
     }];
   });
 
-  const attemptedCount = practices.reduce((sum, row) => sum + row.questionsAttempted, 0) +
-    examAttempts.reduce((sum, row) => sum + row.correctCount + row.wrongCount + row.skippedCount, 0);
+  const answeredCount = practices.reduce((sum, row) => sum + row.questionsAttempted, 0) +
+    examAttempts.reduce((sum, row) => sum + row.correctCount + row.wrongCount, 0);
   const correctCount = practices.reduce((sum, row) => sum + row.questionsCorrect, 0) +
     examAttempts.reduce((sum, row) => sum + row.correctCount, 0);
   const mcqCount = examAttempts.reduce((sum, row) => sum + row.totalQuestions, 0);
@@ -64,9 +64,9 @@ export function aggregateAnalytics(
 
   const mastery = chapters.map((chapter) => {
     const latest = [...(attemptsByChapter.get(chapter.slug) ?? [])].slice(-3);
-    const total = latest.reduce((sum, row) => sum + row.totalQuestions, 0);
+    const total = latest.reduce((sum, row) => sum + row.correctCount + row.wrongCount, 0);
     const correct = latest.reduce((sum, row) => sum + row.correctCount, 0);
-    const accuracy = total > 0 ? (correct / total) * 100 : null;
+    const accuracy = latest.length === 0 ? null : total > 0 ? (correct / total) * 100 : 0;
     return {
       chapterSlug: chapter.slug,
       chapterTitle: chapter.title,
@@ -78,7 +78,9 @@ export function aggregateAnalytics(
 
   return {
     scoreTrend,
-    accuracy: attemptedCount > 0 ? (correctCount / attemptedCount) * 100 : null,
+    accuracy: answeredCount > 0 || practices.length > 0 || examAttempts.length > 0
+      ? (answeredCount > 0 ? (correctCount / answeredCount) * 100 : 0)
+      : null,
     averageSecondsPerMcq: mcqCount > 0 ? seconds / mcqCount : null,
     mastery,
   };
