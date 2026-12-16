@@ -7,6 +7,7 @@ import { getChapter } from "@/content/it-bank/syllabus-registry";
 import { requireAuthenticatedUser } from "@/lib/supabase/dal";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { scoreMcqAttempt } from "./scoring";
+import { deriveOpenMistakes, type MistakeAttempt } from "@/features/mistakes/derive";
 
 const submitSchema = z.object({
   chapterSlug: z.string().min(1).max(80),
@@ -15,6 +16,7 @@ const submitSchema = z.object({
   answers: z.record(z.string(), z.number().int().min(0).max(20).nullable()),
   shownOptions: z.record(z.string(), z.array(z.string().max(500)).min(2).max(20)),
   negativeMark: z.union([z.literal(0), z.literal(0.25)]),
+  mode: z.enum(["exam", "mistake_review"]).default("exam"),
   timeLimitSeconds: z.number().int().min(60).max(14400).nullable(),
   timeTakenSeconds: z.number().int().min(0).max(14400),
 });
@@ -25,9 +27,10 @@ export async function submitMcqAttempt(input: unknown) {
 
   const { id: userId } = await requireAuthenticatedUser();
   const supabase = await createSupabaseServerClient();
+  if (parsed.data.mode === "mistake_review" && parsed.data.negativeMark !== 0) return { error: "Mistake review does not use negative marking." } as const;
   const { data: existing, error: lookupError } = await supabase.from("mcq_attempts")
     .select("id, attempt_number, score, correct_count, wrong_count, skipped_count, answers_snapshot")
-    .eq("user_id", userId).eq("track_id", "it-bank").eq("chapter_slug", parsed.data.chapterSlug)
+    .eq("user_id", userId).eq("track_id", "it-bank").eq("chapter_slug", parsed.data.chapterSlug).eq("mode", parsed.data.mode)
     .contains("answers_snapshot", [{ submissionId: parsed.data.submissionId }]).maybeSingle();
   if (lookupError) return { error: "Your previous submission could not be checked." } as const;
   if (existing) {
@@ -43,6 +46,25 @@ export async function submitMcqAttempt(input: unknown) {
   const selected = parsed.data.questionIds.map((id) => bank.get(id));
   if (selected.some((item) => !item)) return { error: "Exam questions could not be verified." } as const;
   const verified = selected.filter((item): item is NonNullable<typeof item> => item !== undefined);
+
+  if (parsed.data.mode === "mistake_review") {
+    const { data: previousAttempts, error: attemptsError } = await supabase.from("mcq_attempts")
+      .select("created_at, answers_snapshot")
+      .eq("user_id", userId).eq("track_id", "it-bank").eq("chapter_slug", chapter.slug)
+      .order("created_at", { ascending: true });
+    if (attemptsError) return { error: "Your open mistakes could not be verified." } as const;
+    const history: MistakeAttempt[] = (previousAttempts ?? []).map((row) => ({
+      createdAt: row.created_at,
+      answers: Array.isArray(row.answers_snapshot) ? row.answers_snapshot.flatMap((entry) => {
+        if (typeof entry !== "object" || entry === null || !("id" in entry) || typeof entry.id !== "string" ||
+          !("selectedIndex" in entry) || !(entry.selectedIndex === null || typeof entry.selectedIndex === "number") ||
+          !("correctIndex" in entry) || typeof entry.correctIndex !== "number") return [];
+        return [{ id: entry.id, selectedIndex: entry.selectedIndex, correctIndex: entry.correctIndex }];
+      }) : [],
+    }));
+    const openIds = deriveOpenMistakes(history);
+    if (verified.some((item) => !openIds.has(item.id))) return { error: "This review includes a question that is no longer an open mistake." } as const;
+  }
 
   const scoringQuestions = verified.map((item) => {
     const shown = parsed.data.shownOptions[item.id];
@@ -75,7 +97,7 @@ export async function submitMcqAttempt(input: unknown) {
     user_id: userId,
     track_id: "it-bank",
     chapter_slug: chapter.slug,
-    mode: "exam",
+    mode: parsed.data.mode,
     total_questions: selected.length,
     correct_count: result.correctCount,
     wrong_count: result.wrongCount,
