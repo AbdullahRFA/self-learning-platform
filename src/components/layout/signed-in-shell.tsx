@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ThemeToggle } from "./theme-toggle";
 import { SearchLauncher } from "@/components/search/search-launcher";
+import { ProfileAvatarLink } from "./profile-avatar-link";
 
 const navigation = [
   { href: "/dashboard", label: "Dashboard", icon: "⌂" },
@@ -58,6 +59,7 @@ export function SignedInShell({ children }: { children: ReactNode }) {
           <div className="ml-auto flex items-center gap-2">
             <SearchLauncher />
             <ThemeToggle />
+            <ProfileAvatarLink />
           </div>
         </header>
         <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
