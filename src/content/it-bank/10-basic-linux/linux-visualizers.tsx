@@ -82,7 +82,7 @@ export function PermissionBitsVisualizer() {
 
 const terminalExamples = [
   { command: "pwd", output: "/home/learner", note: "Displays the current working directory." },
-  { command: "ls -la", output: "drwxr-xr-x  4 learner staff 128 project\n-rw-r--r--  1 learner staff  42 notes.txt", note: "Illustrative listing only; dot entries and long details are included." },
+  { command: "ls -la", output: "drwxr-xr-x  5 learner staff 160 .\ndrwxr-xr-x  8 learner staff 256 ..\n-rw-r--r--  1 learner staff  42 .profile\ndrwxr-xr-x  4 learner staff 128 project\n-rw-r--r--  1 learner staff  42 notes.txt", note: "Illustrative listing only; dot entries and long details are included." },
   { command: "chmod 755 script.sh", output: "mode becomes rwxr-xr-x", note: "Illustrates a mode change; this simulator changes no file." },
   { command: "grep -i error app.log", output: "ERROR: service unavailable", note: "Illustrative matching line; the command is not run." },
 ] as const;

@@ -46,7 +46,7 @@ export default function LinuxLesson() {
               ]}
             />
             <p><strong>Root and standard users.</strong> Root (user ID 0) can administer the system and bypass many discretionary file-permission checks. A standard user has limited access and normally uses a controlled privilege tool such as <code>sudo</code> for an authorized administrative command. Root access is powerful, not a separate filesystem location.</p>
-            <ExamTip>Do not confuse <code>/</code> (the filesystem root) with <code>/root</code> (root user's home directory), or a shell with the kernel.</ExamTip>
+            <ExamTip>Do not confuse <code>/</code> (the filesystem root) with <code>/root</code> (root user&apos;s home directory), or a shell with the kernel.</ExamTip>
           </>
         ),
         visualize: (

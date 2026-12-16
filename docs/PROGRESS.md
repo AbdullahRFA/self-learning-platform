@@ -33,7 +33,7 @@
 - [x] 31 — [Chapter 02: Computer organization and architecture](../tasks/31-chapter-02-computer-organization-and-architecture.md)
 - [x] 32 — [Chapter 04: Object-oriented programming](../tasks/32-chapter-04-object-oriented-programming.md)
 - [x] 33 — [Chapter 08: Telecommunication](../tasks/33-chapter-08-telecommunication.md)
-- [ ] 34 — [Chapter 10: Basic Linux](../tasks/34-chapter-10-basic-linux.md)
+- [x] 34 — [Chapter 10: Basic Linux](../tasks/34-chapter-10-basic-linux.md)
 - [ ] 35 — [Chapter 11: Digital logic design, part 1](../tasks/35-chapter-11-digital-logic-design-part-1.md)
 - [ ] 36 — [Chapter 11: Digital logic design, part 2](../tasks/36-chapter-11-digital-logic-design-part-2.md)
 - [ ] 37 — [Chapter 12: Microprocessor and assembly language](../tasks/37-chapter-12-microprocessor-and-assembly-language.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 33 — Chapter 08: Telecommunication (complete)
-**Next task:** 34 — Chapter 10: Basic Linux
+**Current task:** 34 — Chapter 10: Basic Linux (complete)
+**Next task:** 35 — Chapter 11: Digital logic design, part 1
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -124,3 +124,5 @@ Task 31 adds all five Chapter 02 lessons with architecture and effective-address
 Task 32 adds all seven Chapter 04 lessons on OOP features, C++ pointers and output/programming problems, and Java architecture, language concepts, output traps, and standard programs. The lessons include keyboard-stepped class dispatch, pointer/reference, object-lifetime, Java runtime, initialization, and synchronization diagrams; 35 MCQs (five per sub-topic); and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. All seven C++17 and Java 17 examples compile and run with the displayed outputs. Chapter registration, rendering, question coverage, and rubric totals are tested. `npm run verify` passes (lint, typecheck, 98 tests, content check, and production build).
 
 Task 33 adds both Chapter 08 lessons with subscriber-to-core and backbone traffic-path visualizers, worked calculations and practice cards. The content covers cellular architecture and mobility, generations 1G–5G, optical transport, Bangladesh's SMW4/SMW5 landing context, cautious SMW6 participation wording, ISP tiers and BDIX. The completed chapter has 26 MCQs (13 per sub-topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Registration, page rendering, visualizer controls, answer schema, and rubric totals are tested. Official ITU, BTRC and Bangladesh government/industry sources were checked for current network and Bangladesh context. `npm run verify` passes (lint, typecheck, 102 tests, content check, and production build).
+
+Task 34 adds all three Chapter 10 lessons covering Linux architecture and FHS paths, file/process/network commands, permissions, pipes/redirection, and Bash terminal shortcuts. The chapter has interactive FHS directory exploration, permission-to-octal conversion, a non-executing simulated terminal, and keyboard-stepped diagrams. It includes 33 MCQs (10, 16 and 7 by sub-topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Command behavior and options were checked against Linux manual pages; permission arithmetic, lesson rendering, visualizer controls, answer coverage and rubric totals are tested. `npm run verify` passes.

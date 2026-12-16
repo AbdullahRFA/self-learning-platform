@@ -16,7 +16,7 @@ export default function KeyboardShortcutsLesson() {
         concept: (
           <>
             <Definition term="Bash terminal shortcut">
-              A key combination interpreted by the terminal driver, Bash, or Bash's Readline line editor. Its effect depends on whether a foreground program is running or the shell is accepting input.
+              A key combination interpreted by the terminal driver, Bash, or Bash&apos;s Readline line editor. Its effect depends on whether a foreground program is running or the shell is accepting input.
             </Definition>
             <ComparisonTable
               caption="Common interactive Bash shortcuts"
@@ -33,6 +33,7 @@ export default function KeyboardShortcutsLesson() {
             />
             <p><strong>Signal vs. line editing.</strong> Ctrl + C and Ctrl + Z commonly map to terminal interrupt and suspend characters, which cause SIGINT and SIGTSTP to be sent to the foreground process group. Ctrl + D is an EOF character, not a signal. Ctrl + L, Ctrl + R, Ctrl + A and Ctrl + E are normally Readline editing actions in an interactive Bash session. Terminal or Readline configuration can change these bindings.</p>
             <ExamTip>Ctrl + C requests interruption; Ctrl + Z suspends. Neither is the same as Ctrl + D, which indicates end-of-input.</ExamTip>
+            <p className="text-sm text-muted">These are the default interactive Bash/Readline bindings; see the <a className="text-accent underline" href="https://www.gnu.org/software/bash/manual/html_node/Command-Line-Editing.html">Bash Reference Manual: Command Line Editing</a>. A user configuration can change bindings.</p>
           </>
         ),
         visualize: (
@@ -41,7 +42,7 @@ export default function KeyboardShortcutsLesson() {
             steps={[
               { description: "Ctrl + A moves the cursor to the beginning of the current command line.", content: <p className="font-mono">|grep error app.log</p> },
               { description: "Ctrl + E moves the cursor to the end of the current command line.", content: <p className="font-mono">grep error app.log|</p> },
-              { description: "Ctrl + R starts reverse incremental search through command history.", content: <p className="font-mono">(reverse-i-search)`grep': grep -i error app.log</p> },
+              { description: "Ctrl + R starts reverse incremental search through command history.", content: <p className="font-mono">(reverse-i-search)`grep&apos;: grep -i error app.log</p> },
               { description: "Ctrl + C sends SIGINT to the current foreground job; Ctrl + Z sends SIGTSTP.", content: <p>running command → interrupt (SIGINT) or suspend (SIGTSTP)</p> },
               { description: "Ctrl + D sends EOF to the current input reader; an empty Bash prompt normally exits.", content: <p>empty prompt + EOF → shell exits</p> },
             ]}
