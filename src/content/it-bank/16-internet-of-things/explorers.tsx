@@ -12,7 +12,7 @@ const layers = [
 export function IoTLayerExplorer() {
   const [active, setActive] = useState(0);
   return <div className="space-y-4 rounded-xl border border-border p-4">
-    <p>Layered IoT architecture: physical process → perception → network/gateway → edge/fog → application.</p>
+    <p role="img" aria-label="Physical process feeds perception, network and gateway, edge and fog, then application">Diagram: physical process → perception → network/gateway → edge/fog → application.</p>
     <ol className="space-y-2">{layers.map(([title, detail], index) => <li aria-current={active === index ? "step" : undefined} className={`rounded-lg border border-border p-3 ${active === index ? "font-semibold text-accent" : ""}`} key={title}><span>{index + 1}. {title}</span><span className="block text-sm text-muted">{detail}</span></li>)}</ol>
     <div className="flex flex-wrap gap-2"><button className="min-h-11 rounded-lg border border-border px-4" disabled={active === 0} onClick={() => setActive(active - 1)} type="button">Previous layer</button><button className="min-h-11 rounded-lg bg-accent px-4 text-white" disabled={active === layers.length - 1} onClick={() => setActive(active + 1)} type="button">Next layer</button></div>
     <p aria-live="polite">Layer {active + 1} of {layers.length}: {layers[active]?.[0]} — {layers[active]?.[1]}</p>
