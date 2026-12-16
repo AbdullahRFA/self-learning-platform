@@ -1,4 +1,5 @@
 import { ProfileForm } from "@/components/profile/profile-form";
+import { AvatarUploader } from "@/components/profile/avatar-uploader";
 import { requireAuthenticatedUser } from "@/lib/supabase/dal";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { targetExams } from "@/features/profile/validation";
@@ -25,6 +26,7 @@ export default async function ProfilePage() {
         <p className="min-h-11 rounded-xl border border-border bg-surface-muted px-3 py-2.5 text-muted">{data?.email ?? "Email unavailable"}</p>
       </div>
       <ProfileForm fullName={data?.full_name ?? ""} targetExam={targetExam} />
+      <AvatarUploader />
     </section>
   );
 }
