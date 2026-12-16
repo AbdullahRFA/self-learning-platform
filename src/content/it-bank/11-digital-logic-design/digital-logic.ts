@@ -69,3 +69,38 @@ export function groupKMapMinterms(
   }
   return groups.sort((left, right) => right.length - left.length);
 }
+
+export function fullAdder(a: number, b: number, carryIn: number) {
+  if (![a, b, carryIn].every((bit) => bit === 0 || bit === 1))
+    throw new Error("Adder inputs must be bits.");
+  const total = a + b + carryIn;
+  return { sum: total % 2, carry: Math.floor(total / 2) };
+}
+
+export function nextFlipFlopState(
+  kind: "D" | "T" | "JK",
+  q: number,
+  first: number,
+  second: number,
+): number {
+  if (![q, first, second].every((bit) => bit === 0 || bit === 1))
+    throw new Error("Flip-flop values must be bits.");
+  if (kind === "D") return first;
+  if (kind === "T") return q ^ first;
+  if (first === 0 && second === 0) return q;
+  if (first === 0 && second === 1) return 0;
+  if (first === 1 && second === 0) return 1;
+  return 1 - q;
+}
+
+export function shiftBits(bits: readonly number[], serialInput: number): number[] {
+  if (bits.length === 0 || ![...bits, serialInput].every((bit) => bit === 0 || bit === 1))
+    throw new Error("Provide a non-empty register of bits.");
+  return [serialInput, ...bits.slice(0, -1)];
+}
+
+export function requiredFlipFlops(modulus: number): number {
+  if (!Number.isInteger(modulus) || modulus < 1)
+    throw new Error("Modulus must be a positive integer.");
+  return Math.ceil(Math.log2(modulus));
+}
