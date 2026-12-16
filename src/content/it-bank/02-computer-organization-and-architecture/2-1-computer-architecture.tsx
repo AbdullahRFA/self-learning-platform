@@ -1,6 +1,8 @@
 import { TopicLesson } from "../03-c-programming/topic-lesson";
+import { indexedAddress } from "./architecture-logic";
 
 export default function ComputerArchitectureLesson() {
+  const indexedEa = indexedAddress(120, 36);
   return (
     <TopicLesson
       title="Computer Architecture"
@@ -9,6 +11,7 @@ export default function ComputerArchitectureLesson() {
         <>
           <p><strong>Memory organization.</strong> Von Neumann architecture stores instructions and data in one address space and uses shared paths; competing instruction fetches and data transfers create the Von Neumann bottleneck. Harvard architecture uses separate instruction and data memories and paths, allowing simultaneous access. Many processors use a <strong>Modified Harvard</strong> design: separate instruction and data caches close to the CPU, backed by a unified main memory.</p>
           <p><strong>ISA philosophies.</strong> The instruction set architecture (ISA) is the contract between software and processor. CISC traditionally offers varied, sometimes variable-length instructions and many addressing modes; RISC typically uses a simpler regular instruction set, fixed or few instruction lengths, many general-purpose registers, and load/store operations. These are tendencies, not absolute rules: modern processors often translate complex instructions into simpler internal operations.</p>
+          <div className="overflow-x-auto"><table className="min-w-[32rem] border-collapse text-sm"><caption className="mb-2 text-left font-medium">Common CISC and RISC design tendencies</caption><thead><tr><th className="border border-border p-2 text-left" scope="col">Feature</th><th className="border border-border p-2 text-left" scope="col">CISC tendency</th><th className="border border-border p-2 text-left" scope="col">RISC tendency</th></tr></thead><tbody>{[["Instruction length", "Often variable", "Often fixed or few regular lengths"], ["Addressing modes", "Many, including complex modes", "Fewer, simpler modes; load/store"], ["Registers", "Historically fewer general-purpose registers", "Typically more general-purpose registers"], ["Pipelining", "Complex decode can complicate stages", "Regular decode often supports efficient pipelines"]].map(([feature, cisc, risc]) => <tr key={feature}><th className="border border-border p-2 text-left" scope="row">{feature}</th><td className="border border-border p-2">{cisc}</td><td className="border border-border p-2">{risc}</td></tr>)}</tbody></table></div>
           <p><strong>Flynn taxonomy.</strong> SISD means one instruction stream on one data stream; SIMD applies one instruction to multiple data elements; MISD applies multiple instruction streams to the same data stream (rare in general-purpose systems); MIMD runs different instruction streams on different data, as in multicore and multiprocessor systems.</p>
           <p><strong>Addressing modes.</strong> Immediate supplies the operand in the instruction; direct names its memory address; indirect names a location containing the effective address (EA); register names a CPU register; register indirect uses a register as the memory address; indexed adds an index register to a base/displacement; relative adds a signed displacement to the PC value specified by the ISA (often the next-instruction PC).</p>
           <p><strong>EA examples:</strong> for <code>LOAD 120</code>, direct EA = 120; if M[120] = 900, indirect EA = 900. For indexed base 400 plus index 24, EA = 424. For relative next-PC 1000 and displacement −16, EA = 984.</p>
@@ -30,8 +33,8 @@ export default function ComputerArchitectureLesson() {
         { description: "Relative", content: <p>Next instruction PC = 1000; signed displacement = −16; target EA = 1000 − 16 = 984.</p> },
       ]}
       problem="A 16-bit instruction uses indexed addressing with displacement 120 and index register X = 36. Find the effective address. Then classify a system that applies one instruction to eight data elements."
-      steps={["Indexed EA = displacement + index register = 120 + 36.", "EA = 156 (assuming byte addressing and no additional scaling/base term).", "One instruction stream over multiple data elements is SIMD."]}
-      answer="Effective address = 156; the parallel class is SIMD."
+      steps={["Indexed EA = displacement + index register = 120 + 36.", `EA = ${indexedEa} (assuming byte addressing and no additional scaling/base term).`, "One instruction stream over multiple data elements is SIMD."]}
+      answer={`Effective address = ${indexedEa}; the parallel class is SIMD.`}
       code="Direct: EA = address_field\nIndirect: EA = M[address_field]\nRegister indirect: EA = R[index]\nIndexed: EA = base/displacement + index\nRelative: EA = specified_PC + sign_extended_displacement"
       codeLanguage="text"
       cards={[

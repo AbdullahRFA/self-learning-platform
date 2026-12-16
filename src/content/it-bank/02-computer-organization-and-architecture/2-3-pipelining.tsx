@@ -1,6 +1,9 @@
 import { TopicLesson } from "../03-c-programming/topic-lesson";
+import { pipelineClockPeriod, pipelineMetrics } from "./architecture-logic";
 
 export default function PipeliningLesson() {
+  const metrics = pipelineMetrics(5, 20);
+  const clockPeriod = pipelineClockPeriod([6, 8, 7, 5, 4], 1);
   return (
     <TopicLesson
       title="Instruction Pipelining"
@@ -23,16 +26,15 @@ export default function PipeliningLesson() {
       ]}
       diagramTitle="Five-stage pipeline timing"
       diagram={[
-        { description: "Cycle 1: pipeline starts", content: <p>Cycle 1: I1 in IF. The remaining stages are empty while the pipeline fills.</p> },
-        { description: "Cycle 2: overlap begins", content: <p>Cycle 2: I1 in ID; I2 in IF. Two instructions occupy different stages at once.</p> },
-        { description: "Cycle 3: three stages active", content: <p>Cycle 3: I1 in EX; I2 in ID; I3 in IF.</p> },
-        { description: "Cycle 4: four stages active", content: <p>Cycle 4: I1 in MEM; I2 in EX; I3 in ID; I4 in IF.</p> },
-        { description: "Cycle 5: steady flow", content: <p>Cycle 5: I1 in WB; I2 in MEM; I3 in EX; I4 in ID; I5 in IF. Without stalls, one instruction completes each cycle after fill.</p> },
+        { description: "Five-stage timing grid", content: <div className="overflow-x-auto"><table className="min-w-[38rem] border-collapse text-center text-sm"><caption className="mb-2 text-left">Independent instructions: one stage advances each cycle</caption><thead><tr>{["Instruction", "C1", "C2", "C3", "C4", "C5", "C6", "C7"].map((cell) => <th className="border border-border p-2" key={cell}>{cell}</th>)}</tr></thead><tbody>{[["I1", "IF", "ID", "EX", "MEM", "WB", "", ""], ["I2", "", "IF", "ID", "EX", "MEM", "WB", ""], ["I3", "", "", "IF", "ID", "EX", "MEM", "WB"]].map((row) => <tr key={row[0]}>{row.map((cell, index) => <td className="border border-border p-2" key={`${row[0]}-${index}`}>{cell}</td>)}</tr>)}</tbody></table></div> },
+        { description: "Load-use dependency inserts a bubble", content: <div className="overflow-x-auto"><p className="mb-2">I1 loads R1; I2 immediately uses R1. This example assumes data is available after MEM and can be forwarded to EX.</p><table className="min-w-[38rem] border-collapse text-center text-sm"><thead><tr>{["Instruction", "C1", "C2", "C3", "C4", "C5", "C6", "C7"].map((cell) => <th className="border border-border p-2" key={cell}>{cell}</th>)}</tr></thead><tbody>{[["LOAD", "IF", "ID", "EX", "MEM", "WB", "", ""], ["USE", "", "IF", "ID", "ID / stall", "EX", "MEM", "WB"]].map((row) => <tr key={row[0]}>{row.map((cell, index) => <td className="border border-border p-2" key={`${row[0]}-${index}`}>{cell}</td>)}</tr>)}</tbody></table></div> },
+        { description: "Forwarding bypasses register write-back", content: <p>When I1 computes a result in EX at cycle 3 and I2 needs it in EX at cycle 4, a forwarding path can send the value from a later pipeline register directly to I2. The register file need not be written and reread first. A load-use value arrives later, so this example still needs one bubble.</p> },
+        { description: "Fill, steady flow, and drain", content: <p>The first result appears after the k-stage fill. With no stalls, one instruction completes each following cycle; after the last fetch, the remaining instructions drain through MEM and WB.</p> },
       ]}
       problem="A five-stage pipeline executes 20 instructions. Assume equal stage durations, no hazards or stalls, one instruction launched per cycle, and a non-pipelined instruction takes five stage times. Find pipeline cycles, ideal cycle-count speedup, and efficiency. Separately, if the slowest combinational stage delay is 8 ns and latch overhead is 1 ns, find the minimum clock period and elapsed-time speedup, assuming the serial baseline uses 8 ns per stage."
-      steps={["Pipeline cycles = k+n−1 = 5+20−1 = 24 cycles; non-pipelined cycles = kn = 100.", "Ideal cycle-count speedup = 100/24 ≈ 4.17. Efficiency = S/k = 4.17/5 ≈ 0.833, or 83.3% (also 20/24).", "Clock period = max stage delay + latch overhead = 8+1 = 9 ns, assuming the 1 ns accounts for all required latch timing overhead and no separate skew term is given.", "Elapsed time: serial = 5×20×8 = 800 ns; pipeline = 24×9 = 216 ns. Time-based speedup = 800/216 ≈ 3.70. Ideal steady-state throughput = 1/(9 ns) ≈ 111.1 million instructions/s."]}
-      answer="24 pipeline cycles; ideal cycle-count speedup ≈ 4.17; efficiency ≈ 83.3%; Tclk = 9 ns; elapsed-time speedup with latch overhead ≈ 3.70."
-      code="Tpipe = (k + n − 1) × Tclk\nTnonpipe = k × n × Tstage\nS = Tnonpipe / Tpipe = kn / (k+n−1)  [equal stage times, no stalls]\nE = S/k = n/(k+n−1)\nTclk ≥ max(stage combinational delay) + latch overhead"
+      steps={[`Pipeline cycles = k+n−1 = ${5}+${20}−1 = ${metrics.pipelineCycles} cycles; non-pipelined cycles = kn = ${metrics.serialCycles}.`, `Ideal cycle-count speedup = ${metrics.serialCycles}/${metrics.pipelineCycles} ≈ ${metrics.speedup.toFixed(2)}. Efficiency = S/k = ${metrics.efficiency.toFixed(3)}, or ${(metrics.efficiency * 100).toFixed(1)}%.`, `Clock period = max stage delay + latch overhead = 8+1 = ${clockPeriod} ns, assuming the 1 ns accounts for all required latch timing overhead and no separate skew term is given.`, `Elapsed time: serial = 5×20×8 = 800 ns; pipeline = ${metrics.pipelineCycles}×${clockPeriod} = ${metrics.pipelineCycles * clockPeriod} ns. Time-based speedup = 800/${metrics.pipelineCycles * clockPeriod} ≈ ${(800 / (metrics.pipelineCycles * clockPeriod)).toFixed(2)}. Ideal steady-state throughput = 1/(${clockPeriod} ns) ≈ ${(1000 / clockPeriod).toFixed(1)} million instructions/s.`]}
+      answer={`${metrics.pipelineCycles} pipeline cycles; ideal cycle-count speedup ≈ ${metrics.speedup.toFixed(2)}; efficiency ≈ ${(metrics.efficiency * 100).toFixed(1)}%; Tclk = ${clockPeriod} ns; elapsed-time speedup with latch overhead ≈ ${(800 / (metrics.pipelineCycles * clockPeriod)).toFixed(2)}.`}
+      code="Tpipe = (k + n − 1) × Tclk\nTnonpipe = k × n × Tstage\nIdeal S = kn / (k+n−1) when Tclk = Tstage and there are no stalls\nActual time-based S = Tnonpipe / Tpipe\nE = ideal S/k = n/(k+n−1)\nTclk ≥ max(stage combinational delay) + latch overhead"
       codeLanguage="text"
       cards={[
         { front: "What are the five classic stages?", back: "IF, ID, EX, MEM, WB: fetch, decode/register read, execute, memory access, write back." },
