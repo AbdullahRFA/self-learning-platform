@@ -1,0 +1,13 @@
+import Website from "./15-1-website";
+import Html from "./15-2-html";
+import Css from "./15-3-css";
+import JavaScript from "./15-4-javascript";
+import JQuery from "./15-5-jquery";
+import AjaxJson from "./15-6-ajax-and-json";
+import AspNet from "./15-7-asp-net";
+import Php from "./15-8-php";
+import { mcqs } from "./mcq-bank";
+import { written } from "./written-bank";
+export const contentComplete = true;
+export const lessons = { "15-1-website": Website, "15-2-html": Html, "15-3-css": Css, "15-4-javascript": JavaScript, "15-5-jquery": JQuery, "15-6-ajax-and-json": AjaxJson, "15-7-asp-net": AspNet, "15-8-php": Php };
+export { mcqs, written };
