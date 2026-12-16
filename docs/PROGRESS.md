@@ -37,8 +37,8 @@
 - [x] 35 — [Chapter 11: Digital logic design, part 1](../tasks/35-chapter-11-digital-logic-design-part-1.md)
 - [x] 36 — [Chapter 11: Digital logic design, part 2](../tasks/36-chapter-11-digital-logic-design-part-2.md)
 - [x] 37 — [Chapter 12: Microprocessor and assembly language](../tasks/37-chapter-12-microprocessor-and-assembly-language.md)
-- [ ] 38 — [Chapter 13: Software engineering](../tasks/38-chapter-13-software-engineering.md)
-- [ ] 39 — [Chapter 14: Discrete mathematics](../tasks/39-chapter-14-discrete-mathematics.md)
+- [x] 38 — [Chapter 13: Software engineering](../tasks/38-chapter-13-software-engineering.md)
+- [x] 39 — [Chapter 14: Discrete mathematics](../tasks/39-chapter-14-discrete-mathematics.md)
 - [ ] 40 — [Chapter 15: Web technology](../tasks/40-chapter-15-web-technology.md)
 - [ ] 41 — [Chapter 16: Internet of Things](../tasks/41-chapter-16-internet-of-things.md)
 - [ ] 42 — [Chapter 17: Cyber security](../tasks/42-chapter-17-cyber-security.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 37 — Chapter 12: Microprocessor and assembly language (complete)
-**Next task:** 38 — Chapter 13: Software engineering
+**Current task:** 39 — Chapter 14: Discrete mathematics (complete)
+**Next task:** 40 — Chapter 15: Web technology
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -134,3 +134,5 @@ Task 36 completes Chapter 11 with lessons 11.6–11.10: arithmetic circuits and 
 Task 37 adds all four Chapter 12 lessons on microprocessor fundamentals, processor classifications, 8085/8086 architecture, and 8086 assembly. Lessons include a segmented-address calculator, BIU/EU and instruction-flow diagrams, and a step-through register/flag trace. The complete chapter has 25 MCQs (at least five per sub-topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Address arithmetic and ADD/INC flag traces are unit-tested; lessons, MCQ uniqueness and coverage, and written rubric totals are tested. Instruction and flag behavior was checked against Intel's 8086 Family User's Manual; interrupt priority and vectors were checked against the 8085A manual. `npm run verify` passes (lint, typecheck, 121 tests, content check, and production build).
 
 Task 38 adds all six Chapter 13 lessons covering software engineering characteristics, SDLC models and Agile roles, requirement engineering and SRS/use cases, testing levels and techniques, UML and GoF patterns, and high-yield comparisons. The completed chapter has 30 MCQs (five per sub-topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Accessible step visualizers, worked examples and practice checks are present in every lesson. Unit tests verify cyclomatic complexity and boundary-value calculations; chapter tests cover lesson registration/rendering, bank coverage and rubric totals. `npm run verify` passes (lint, typecheck, 127 tests, content check, and production build).
+
+Task 39 adds both Chapter 14 lessons on sets and propositional logic, with an interactive set-operation explorer and a keyboard-accessible truth-table generator. The set lesson covers operations, relations, functions, combinatorics and probability; logic covers connectives, equivalences, inference and quantifiers. The chapter has 25 MCQs (at least five per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Unit tests verify every connective and parser error handling; chapter tests cover registration, lesson rendering, bank counts and rubric totals. `npm run verify` passes (lint, typecheck, 133 tests, content check, and production build).

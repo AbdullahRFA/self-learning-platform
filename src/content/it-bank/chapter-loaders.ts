@@ -46,4 +46,5 @@ export const chapterLoaders: Partial<Record<ChapterSlug, ChapterLoader>> = {
   "11-digital-logic-design": () => import("./11-digital-logic-design"),
   "12-microprocessor-and-assembly-language": () =>
     import("./12-microprocessor-and-assembly-language"),
+  "14-discrete-mathematics": () => import("./14-discrete-mathematics"),
 };
