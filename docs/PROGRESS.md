@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 32 — Chapter 04: Object-oriented programming (complete)
-**Next task:** 33 — Chapter 08: Telecommunication
+**Current task:** 33 — Chapter 08: Telecommunication (complete)
+**Next task:** 34 — Chapter 10: Basic Linux
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -122,3 +122,5 @@ Task 30 completes Chapter 01 with lessons 1.6–1.10 covering malware, file syst
 Task 31 adds all five Chapter 02 lessons with architecture and effective-address exploration, register roles and PSW flags, five-stage pipelining and timing math, dependency/hazard analysis, and interrupt/I/O handling. The completed chapter has 25 MCQs (five per sub-topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Calculation tests cover effective addresses, ideal pipeline cycles/speedup/efficiency, and clock period; lesson tests cover all four sections and keyboard-operated visualizer controls. `npm run verify` passes (lint, typecheck, 94 tests, content check, and production build).
 
 Task 32 adds all seven Chapter 04 lessons on OOP features, C++ pointers and output/programming problems, and Java architecture, language concepts, output traps, and standard programs. The lessons include keyboard-stepped class dispatch, pointer/reference, object-lifetime, Java runtime, initialization, and synchronization diagrams; 35 MCQs (five per sub-topic); and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. All seven C++17 and Java 17 examples compile and run with the displayed outputs. Chapter registration, rendering, question coverage, and rubric totals are tested. `npm run verify` passes (lint, typecheck, 98 tests, content check, and production build).
+
+Task 33 adds both Chapter 08 lessons with subscriber-to-core and backbone traffic-path visualizers, worked calculations and practice cards. The content covers cellular architecture and mobility, generations 1G–5G, optical transport, Bangladesh's SMW4/SMW5 landing context, cautious SMW6 participation wording, ISP tiers and BDIX. The completed chapter has 26 MCQs (13 per sub-topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Registration, page rendering, visualizer controls, answer schema, and rubric totals are tested. Official ITU, BTRC and Bangladesh government/industry sources were checked for current network and Bangladesh context. `npm run verify` passes (lint, typecheck, 102 tests, content check, and production build).

@@ -1,0 +1,40 @@
+const topics = ["8-1-telecommunication", "8-2-internal-backbone"] as const;
+
+const questions = [
+  ["Which PSTN switching approach traditionally reserves a call path for its duration?", ["Packet switching", "Circuit switching", "Message queuing", "Datagram forwarding"], 1, "Traditional telephone calls use circuit switching to establish a dedicated path."],
+  ["Which cellular element directly provides the radio link to a mobile station?", ["HLR", "MSC", "BTS", "VLR"], 2, "The BTS contains radio equipment that communicates over the air interface."],
+  ["Which element manages radio resources across several BTSs in a classic GSM architecture?", ["BSC", "HLR", "PSTN", "VLR"], 0, "A BSC controls multiple BTSs and their radio resources."],
+  ["Where is a subscriber's home service profile primarily maintained?", ["BTS", "HLR", "BSC", "Cell site"], 1, "The HLR is the central home record for subscriber identity, profile and services."],
+  ["What is the VLR's main role?", ["Store temporary location and service data for visiting subscribers", "Transmit optical wavelengths", "Assign IP addresses to all Internet hosts", "Control a handset's SIM manufacturing"], 0, "The VLR keeps temporary subscriber data for users currently in its area."],
+  ["Frequency reuse improves capacity primarily by", ["Using the same channel in sufficiently separated cells", "Assigning every cell the same transmitter power", "Eliminating all interference", "Removing the need for base stations"], 0, "Separated reuse allows spectrum to serve multiple geographic areas while limiting interference."],
+  ["Cell splitting is most directly used to", ["Increase capacity in a congested area with smaller cells", "Turn digital data into analog voice", "Replace a mobile core with an IXP", "Widen a channel without adding sites"], 0, "Smaller cells enable more frequent spatial reuse, at the cost of more sites and handovers."],
+  ["A hard handoff is described as", ["Break-before-make", "Make-before-break", "Store-and-forward", "Frequency-division only"], 0, "The old radio link is released before the new one is established."],
+  ["Which statement best describes soft handoff?", ["The mobile briefly maintains links to old and new cells", "It is available only on wired PSTN calls", "It always requires a frequency change", "It disconnects the call before target-cell setup"], 0, "Soft handoff uses a brief overlap, characteristic of CDMA systems."],
+  ["In FDMA, users are separated primarily by", ["Distinct frequency channels", "Distinct time slots only", "Distinct cable jackets", "Distinct IP subnets"], 0, "FDMA assigns users separate frequency bands or channels."],
+  ["GSM's classic multiple-access method is based on", ["TDMA on frequency carriers", "OFDMA only", "Analog FDMA only", "Wavelength division"], 0, "GSM combines frequency carriers with time slots in a TDMA frame."],
+  ["GPRS is best described as", ["Packet data added to GSM", "An analog 1G system", "A 5G millimeter-wave band", "An optical transport hierarchy"], 0, "GPRS introduced packet-switched data service to GSM networks."],
+  ["Which pairing is correct?", ["UMTS—3G; LTE—4G", "UMTS—1G; LTE—2G", "UMTS—5G; LTE—3G", "UMTS—SDH; LTE—DWDM"], 0, "UMTS is a 3G family technology; LTE is the principal 4G radio technology."],
+  ["LTE downlink radio access uses", ["OFDMA", "FDMA analog voice", "DWDM", "Circuit switching only"], 0, "LTE uses OFDMA on the downlink; its uplink uses SC-FDMA."],
+  ["A key role of Massive MIMO in 5G NR is", ["Spatial beamforming and multiple spatial streams", "Creating subscriber home records", "Replacing all fiber transport", "Ensuring every deployment uses mmWave"], 0, "Large antenna arrays support beamforming and spatial multiplexing."],
+  ["Which statement about 5G mmWave is most accurate?", ["It can provide wide bandwidth but tends to have shorter, blockage-sensitive coverage", "It is required for every 5G deployment", "It refers to a submarine cable type", "It is the only 5G spectrum range"], 0, "High mmWave bands provide broad bandwidth but propagate over shorter distances and are more easily blocked."],
+  ["A DWDM system increases fiber capacity by", ["Sending multiple wavelengths through one fiber", "Reserving one fiber for each IP packet", "Using one time slot per subscriber", "Switching calls through an MSC"], 0, "DWDM multiplexes many optical wavelength channels onto the same fiber."],
+  ["SONET and SDH are primarily", ["Synchronous optical transport hierarchies", "Mobile radio generations", "Internet exchange points", "Submarine cable consortium names"], 0, "SONET/SDH define synchronous framing and transport multiplexing."],
+  ["A submarine cable landing station", ["Terminates the undersea cable and connects it to terrestrial networks", "Is the BSC for a coastal city", "Exchanges only local ISP traffic", "Provides a mobile SIM profile"], 0, "Landing stations house terminal equipment connecting submarine systems to land networks."],
+  ["Which is the verified Bangladesh landing pairing for SEA-ME-WE 4 and 5?", ["SMW4—Cox's Bazar; SMW5—Kuakata", "SMW4—Dhaka; SMW5—Sylhet", "SMW4—Kuakata; SMW5—Cox's Bazar", "Both—Chattogram city center"], 0, "SMW4 lands at Cox's Bazar and SMW5 at Kuakata."],
+  ["Why should Bangladesh's SMW6 participation not automatically be described as operational service?", ["Consortium participation and commercial activation are different milestones", "SMW6 is an IXP", "All submarine cables use PSTN switching", "Bangladesh has no fiber networks"], 0, "Membership or planned landing does not by itself establish that the cable is carrying commercial traffic."],
+  ["A Tier 1 provider is commonly distinguished by its ability to", ["Reach the global Internet through settlement-free peering", "Buy all Internet access from a Tier 3 provider", "Serve only one building", "Operate only an IXP switch"], 0, "Tier 1 networks commonly claim global reach through settlement-free peering with other Tier 1 networks."],
+  ["A Tier 2 ISP commonly", ["Peers and also purchases transit", "Has no upstream connections", "Is always an end-user home router", "Must be an international cable owner"], 0, "Tier 2 networks use peering where available and buy transit for routes not reached through peers."],
+  ["An IXP primarily provides", ["A shared fabric for independent networks to exchange traffic", "A national subscriber database", "A radio channel allocation", "Undersea optical amplification"], 0, "An IXP enables networks to interconnect and exchange traffic through peering."],
+  ["BDIX is best classified as", ["A Bangladesh Internet Exchange Point", "A 5G radio standard", "A submarine cable", "A mobile switching center"], 0, "BDIX is an Internet exchange in Bangladesh."],
+  ["A fiber pair carries 24 wavelengths at 50 Gbit/s each. Ignoring overhead, aggregate rate is", ["1.2 Tbit/s", "120 Gbit/s", "12 Tbit/s", "74 Gbit/s"], 0, "24 × 50 Gbit/s = 1,200 Gbit/s = 1.2 Tbit/s."],
+] as const;
+
+export const mcqs = questions.map(([question, options, correctIndex, explanation], index) => ({
+  id: `08-mcq-${String(index + 1).padStart(3, "0")}`,
+  subtopicSlug: topics[Math.floor(index / 13)]!,
+  question,
+  options: [...options],
+  correctIndex,
+  explanation,
+  difficulty: index % 4 === 0 ? "hard" as const : index % 3 === 0 ? "medium" as const : "easy" as const,
+}));
