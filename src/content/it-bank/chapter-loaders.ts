@@ -32,6 +32,8 @@ export const chapterLoaders: Partial<Record<ChapterSlug, ChapterLoader>> = {
   "02-computer-organization-and-architecture": () =>
     import("./02-computer-organization-and-architecture"),
   "03-c-programming": () => import("./03-c-programming"),
+  "04-object-oriented-programming": () =>
+    import("./04-object-oriented-programming"),
   "05-data-structure-and-algorithm": () =>
     import("./05-data-structure-and-algorithm"),
   "06-database-management-system": () =>
