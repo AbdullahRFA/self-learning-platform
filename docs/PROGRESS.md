@@ -36,7 +36,7 @@
 - [x] 34 — [Chapter 10: Basic Linux](../tasks/34-chapter-10-basic-linux.md)
 - [x] 35 — [Chapter 11: Digital logic design, part 1](../tasks/35-chapter-11-digital-logic-design-part-1.md)
 - [x] 36 — [Chapter 11: Digital logic design, part 2](../tasks/36-chapter-11-digital-logic-design-part-2.md)
-- [ ] 37 — [Chapter 12: Microprocessor and assembly language](../tasks/37-chapter-12-microprocessor-and-assembly-language.md)
+- [x] 37 — [Chapter 12: Microprocessor and assembly language](../tasks/37-chapter-12-microprocessor-and-assembly-language.md)
 - [ ] 38 — [Chapter 13: Software engineering](../tasks/38-chapter-13-software-engineering.md)
 - [ ] 39 — [Chapter 14: Discrete mathematics](../tasks/39-chapter-14-discrete-mathematics.md)
 - [ ] 40 — [Chapter 15: Web technology](../tasks/40-chapter-15-web-technology.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 36 — Chapter 11: Digital logic design, part 2 (complete)
-**Next task:** 37 — Chapter 12: Microprocessor and assembly language
+**Current task:** 37 — Chapter 12: Microprocessor and assembly language (complete)
+**Next task:** 38 — Chapter 13: Software engineering
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -130,3 +130,5 @@ Task 34 adds all three Chapter 10 lessons covering Linux architecture and FHS pa
 Task 35 adds Chapter 11 lessons for sub-topics 11.1–11.5, with a base conversion playground, Gray-code converter, Boolean truth-table playground, interactive K-map minterm grouping, and logic-gate playground. Coverage includes radix fractions and signed representations; BCD, Excess-3, Gray, ASCII and Unicode encodings; Boolean laws and canonical forms; K-map sizes, wraparound, overlaps and don't-cares; and NAND/NOR universality. The incomplete chapter bank has 25 MCQs (five per lesson) and two written questions with point-matched rubrics. Unit tests cover radix conversions, Gray conversion, Boolean simplification and K-map grouping; content tests cover lesson sections, question counts and rubric totals. `npm run verify` passes on the Task 35 branch.
 
 Task 36 completes Chapter 11 with lessons 11.6–11.10: arithmetic circuits and carry design; multiplexers/demultiplexers and MUX function mapping; latch/flip-flop operation, equations and excitation; encoders/decoders and priority; and shift registers/counters. Keyboard-operable controls demonstrate adders, MUX/DEMUX selection, clocked state updates, decoder/priority encoding and register shifts. The complete chapter has 50 MCQs (five per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Unit tests cover arithmetic, flip-flop transitions, register shifting and MOD-N sizing. `npm run verify` results are recorded with this task's merge.
+
+Task 37 adds all four Chapter 12 lessons on microprocessor fundamentals, processor classifications, 8085/8086 architecture, and 8086 assembly. Lessons include a segmented-address calculator, BIU/EU and instruction-flow diagrams, and a step-through register/flag trace. The complete chapter has 25 MCQs (at least five per sub-topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Address arithmetic and ADD/INC flag traces are unit-tested; lessons, MCQ uniqueness and coverage, and written rubric totals are tested. Instruction and flag behavior was checked against Intel's 8086 Family User's Manual; interrupt priority and vectors were checked against the 8085A manual. `npm run verify` passes (lint, typecheck, 121 tests, content check, and production build).
