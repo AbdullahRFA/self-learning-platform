@@ -4,6 +4,11 @@ const topics = [
   "1-3-computer-memory",
   "1-4-computer-hardware-component",
   "1-5-computer-software",
+  "1-6-computer-virus",
+  "1-7-file-system",
+  "1-8-computer-bus",
+  "1-9-computer-keyboard-shortcut-keys",
+  "1-10-microsoft-excel",
 ] as const;
 
 const questions = [
@@ -182,6 +187,31 @@ const questions = [
     1,
     "GPL licences grant freedoms with copyleft obligations for covered redistribution; details depend on version and context.",
   ],
+  ["Which software category manages hardware resources and provides common services to applications?", ["Operating system", "Spreadsheet", "Boot-sector virus", "Macro recorder"], 0, "An operating system manages resources such as processes and memory and provides services to applications."],
+  ["Which malware type can replicate across networks without attaching to a host file?", ["Virus", "Worm", "Trojan horse", "Logic bomb"], 1, "A worm can self-replicate across systems without a host file."],
+  ["Malware that disguises itself as a legitimate application is a", ["Trojan horse", "Boot-sector virus", "Rootkit", "Adware"], 0, "A Trojan horse conceals malicious behavior behind an apparently legitimate program."],
+  ["A virus that changes its code pattern to evade signatures is", ["Macro", "Polymorphic", "Boot-sector", "File-allocation"], 1, "Polymorphic malware changes its detectable pattern while retaining its behavior."],
+  ["What does quarantine do in antivirus software?", ["Deletes every backup", "Isolates a suspicious item", "Repairs all vulnerabilities", "Encrypts the hard drive"], 1, "Quarantine prevents an item from interacting normally while it is investigated."],
+  ["Which practice reduces exposure to known software vulnerabilities?", ["Patch management", "Polling", "File indexing", "Defragmenting RAM"], 0, "Applying tested security updates addresses known vulnerabilities."],
+  ["Which file system stores file metadata in a Master File Table?", ["FAT16", "exFAT", "NTFS", "ext3"], 2, "NTFS organizes volume metadata through the Master File Table (MFT)."],
+  ["Which allocation method stores each file in adjacent blocks?", ["Linked", "Indexed", "Contiguous", "Acyclic"], 2, "Contiguous allocation places the file's blocks next to one another."],
+  ["Which is a common disadvantage of linked allocation?", ["External fragmentation is mandatory", "Random access requires following links", "File growth is impossible", "It requires an MFT"], 1, "To reach a later block, linked allocation may need to follow prior pointers."],
+  ["An inode is associated most directly with", ["Linux file-system metadata and block references", "USB bus arbitration", "Excel macros", "Boot-sector antivirus"], 0, "An inode stores file metadata and references to file data blocks in Unix-like file systems."],
+  ["Which directory structure allows sharing while preventing cycles?", ["Single-level", "Two-level", "Tree only", "Acyclic graph"], 3, "An acyclic-graph directory permits shared references without directory cycles."],
+  ["Which system-bus path carries the address of a selected memory location?", ["Data bus", "Address bus", "Control bus", "Expansion slot"], 1, "The address bus conveys the address from a bus master toward the selected target."],
+  ["A byte-addressed system has 16 address lines. Its theoretical address space is", ["16 bytes", "256 bytes", "32 KiB", "64 KiB"], 3, "2^16 distinct byte addresses equal 65,536 bytes, or 64 KiB."],
+  ["Which signal set commonly includes read/write and interrupt signals?", ["Address bus", "Data bus", "Control bus", "Cache line"], 2, "Read/write and interrupt signals are control signals."],
+  ["In daisy-chain arbitration, priority is commonly affected by", ["Device position in the grant chain", "File size", "Address bus width alone", "USB connector color"], 0, "A grant passes from device to device, so position in the chain can determine priority."],
+  ["Which statement about ISA is correct?", ["It is a legacy parallel expansion bus", "It is a modern PCIe lane", "It is a file system", "It is a malware scanner"], 0, "ISA is an older parallel expansion bus standard."],
+  ["In Windows, which shortcut opens File Explorer?", ["Win+E", "Win+R", "Win+L", "Alt+Tab"], 0, "Windows key plus E opens File Explorer."],
+  ["In Windows, Ctrl+Shift+Esc opens", ["Run", "Task Manager", "Desktop", "Recycle Bin"], 1, "Ctrl+Shift+Esc opens Task Manager directly."],
+  ["In Word for Windows, Ctrl+] typically", ["Increases selected font size by one point", "Opens Replace", "Applies Normal style", "Closes the document"], 0, "Word uses Ctrl+] to increase selected text font size by one point."],
+  ["In Chrome on Windows/Linux, Ctrl+Shift+T", ["Opens a private window", "Reopens a recently closed tab", "Deletes browsing data", "Opens Task Manager"], 1, "Chrome reopens previously closed tabs with Ctrl+Shift+T."],
+  ["Shift+Delete in File Explorer generally", ["Moves an item to Recycle Bin", "Deletes an item without sending it to Recycle Bin", "Creates a shortcut", "Opens file properties"], 1, "Shift+Delete bypasses the Recycle Bin for ordinary local deletion."],
+  ["When copied one row down, the reference $A$1", ["Becomes $A$2", "Becomes A$1", "Remains $A$1", "Becomes B2"], 2, "An absolute reference locks both the column and row."],
+  ["Which formula requests an exact VLOOKUP match?", ["=VLOOKUP(E2,A2:C20,3,TRUE)", "=VLOOKUP(E2,A2:C20,3,FALSE)", "=HLOOKUP(E2,A2:C20,3,FALSE)", "=INDEX(E2,A2:C20,3)"], 1, "The fourth VLOOKUP argument FALSE requests an exact match."],
+  ["For monthly payments on a five-year loan, the PMT period count is", ["5", "12", "60", "500"], 2, "Five years with twelve monthly payments per year gives 5×12 = 60 periods."],
+  ["Excel's NPV function ordinarily treats its first listed cash flow as occurring", ["At time zero", "At the end of period one", "At the start of period two", "At an unspecified date"], 1, "Excel NPV discounts listed values as future periodic cash flows, starting at period one; time-zero cash flow is added separately."],
 ] as const;
 
 export const mcqs = questions.map(
