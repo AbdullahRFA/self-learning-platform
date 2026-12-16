@@ -1,0 +1,57 @@
+export const written = [
+  {
+    id: "10-wr-01",
+    subtopicSlug: "10-1-linux",
+    marks: 5 as const,
+    question: "Explain the roles of the Linux kernel and a shell. Name four FHS paths and state their conventional purposes.",
+    modelAnswer: "The kernel manages processes, memory, files and access to hardware. A shell such as Bash or Zsh interprets commands and launches programs; it is not the kernel. Examples: /etc holds host-specific configuration; /var holds variable data such as logs; /home holds standard users' home directories; /dev contains device files; /proc exposes process and kernel data; /tmp is for temporary files.",
+    rubric: [
+      { criterion: "Kernel role", points: 1 },
+      { criterion: "Shell role and distinction", points: 1 },
+      { criterion: "Four accurate FHS path purposes", points: 3 },
+    ],
+  },
+  {
+    id: "10-wr-02",
+    subtopicSlug: "10-2-some-important-linux-commands",
+    marks: 5 as const,
+    question: "Convert 755 to symbolic permissions, explain `chmod u+x` when the starting mode is 644, and distinguish `>` from `>>`.",
+    modelAnswer: "755 is rwxr-xr-x: owner has read/write/execute (4+2+1), while group and others each have read/execute (4+1). Starting at 644 (rw-r--r--), `chmod u+x` adds execute for the owner, producing 744 (rwxr--r--). `>` redirects output by creating or truncating its destination; `>>` appends output while preserving existing contents.",
+    rubric: [
+      { criterion: "Correct 755 conversion and arithmetic", points: 2 },
+      { criterion: "Correct 644 plus u+x result", points: 1 },
+      { criterion: "Distinguishes truncate/create and append", points: 2 },
+    ],
+  },
+  {
+    id: "10-wr-03",
+    subtopicSlug: "10-2-some-important-linux-commands",
+    marks: 10 as const,
+    question: "Describe the purpose of `ps aux`, `kill -9`, `df -h`, `du -sh`, `free -m`, `ssh`, `scp`, `curl`, `wget` and `systemctl`. Give one important caution or limitation for any two commands.",
+    modelAnswer: "`ps aux` lists processes in a detailed BSD-style format on procps Linux. `kill -9 PID` sends SIGKILL, which cannot be caught and prevents normal cleanup. `df -h` reports filesystem space in readable units; `du -sh PATH` summarizes a path's disk usage; `free -m` reports memory and swap in mebibyte-style units. `ssh` provides encrypted remote login/command execution, and `scp` copies files over SSH. `curl` transfers URL data and normally writes response data to standard output; `wget` retrieves content and normally saves it to a file. `systemctl` queries or controls systemd units. Cautions: use SIGKILL only when a graceful signal is unsuitable; `systemctl` applies to systemd systems; network commands require a reachable host and appropriate authorization.",
+    rubric: [
+      { criterion: "Accurate process commands", points: 2 },
+      { criterion: "Distinguishes df, du and free", points: 2 },
+      { criterion: "Distinguishes ssh and scp", points: 1 },
+      { criterion: "Distinguishes curl and wget", points: 2 },
+      { criterion: "Explains systemctl and systemd scope", points: 1 },
+      { criterion: "Two relevant cautions/limitations", points: 2 },
+    ],
+  },
+  {
+    id: "10-wr-04",
+    subtopicSlug: "10-3-key-board-shortcuts",
+    marks: 10 as const,
+    question: "Explain the usual effects of Ctrl+C, Ctrl+Z, Ctrl+D, Ctrl+L, Ctrl+R, Ctrl+A and Ctrl+E in an interactive Bash terminal. Distinguish signal-generating shortcuts from line-editing shortcuts.",
+    modelAnswer: "Ctrl+C normally generates SIGINT for the foreground process group. Ctrl+Z normally generates SIGTSTP to suspend its foreground job. Ctrl+D sends the terminal EOF character; at an empty interactive Bash prompt it normally causes the shell to exit. Ctrl+L clears or redraws the display. Ctrl+R searches backward through command history. Ctrl+A moves to the beginning of the current input line and Ctrl+E to the end. Ctrl+C and Ctrl+Z conventionally generate signals; Ctrl+D conveys EOF; Ctrl+L, Ctrl+R, Ctrl+A and Ctrl+E are normally Readline actions. Bindings can be changed by terminal or Readline configuration.",
+    rubric: [
+      { criterion: "Ctrl+C and SIGINT", points: 1 },
+      { criterion: "Ctrl+Z and SIGTSTP", points: 1 },
+      { criterion: "Ctrl+D as EOF and empty-prompt behavior", points: 2 },
+      { criterion: "Ctrl+L display action", points: 1 },
+      { criterion: "Ctrl+R reverse history search", points: 1 },
+      { criterion: "Ctrl+A and Ctrl+E cursor positions", points: 2 },
+      { criterion: "Distinguishes signal, EOF and Readline actions", points: 2 },
+    ],
+  },
+];
