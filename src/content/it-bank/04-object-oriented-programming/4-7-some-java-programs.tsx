@@ -1,0 +1,19 @@
+import { TopicLesson } from "../03-c-programming/topic-lesson";
+
+export default function JavaProgramsLesson() {
+  return <TopicLesson title="Some Java Programs" definition="Standard Java solutions express errors, concurrency, collections, and contracts using library and language abstractions." concept={<>
+    <p>A custom checked exception extends <code>Exception</code>; a custom unchecked exception extends <code>RuntimeException</code>. Define meaningful constructors and throw it when a domain rule fails. For shared counters, synchronize compound read-modify-write operations or use atomic classes; visibility alone does not make increments atomic.</p>
+    <p>Use <code>ArrayList</code> for indexed, resizable ordered elements; <code>HashMap</code> maps unique keys to values; <code>HashSet</code> stores unique elements. Hash-based collections rely on consistent <code>equals</code>/<code>hashCode</code>. Interfaces define contracts and permit a class to implement multiple interfaces.</p>
+  </>} headers={["Need", "Java tool", "Key property"]} rows={[["Custom failure","Exception subclass","Checked or unchecked by parent type"],["Safe counter","synchronized / AtomicInteger","Protect compound update"],["Unique elements","HashSet","Equality and hash contract"],["Key-value lookup","HashMap","Keys are unique"]]} diagramTitle="Synchronized counter" diagram={[{description:"Enter critical section",content:<p>Thread obtains the object&apos;s monitor before entering synchronized increment.</p>},{description:"Update atomically",content:<p>Read, add one, and write occur while holding the monitor, so another synchronized increment cannot interleave.</p>},{description:"Release and visibility",content:<p>Monitor release allows a later acquisition to observe the completed update.</p>}]} problem="Two threads each call a synchronized increment 1,000 times on one shared counter. What final value is expected after both threads join?" steps={["Each increment holds the same object&apos;s monitor for the full read-modify-write.","The updates therefore do not overlap destructively.","After both threads finish, 1,000+1,000 increments have completed."]} answer="2,000, assuming both threads complete normally and no other code modifies the counter." code={`import java.util.*;
+public class Main {
+  static class InvalidAmountException extends Exception { InvalidAmountException(String message){ super(message); } }
+  interface Printable { default String label(){ return "balance"; } }
+  static class Counter implements Printable { private int value; synchronized void increment(){ value++; } synchronized int get(){ return value; } }
+  static void validate(int amount) throws InvalidAmountException { if(amount<=0) throw new InvalidAmountException("amount must be positive"); }
+  public static void main(String[] args) throws InterruptedException, InvalidAmountException {
+    validate(1); List<String> names=new ArrayList<>(); names.add("A"); Set<String> unique=new HashSet<>(names); Map<String,Integer> points=new HashMap<>(); points.put("A", 2);
+    Counter c=new Counter(); Runnable task=()->{ for(int i=0;i<1000;i++) c.increment(); }; Thread a=new Thread(task), b=new Thread(task); a.start(); b.start(); a.join(); b.join();
+    System.out.println(unique.size()+" "+points.get("A")+" "+c.label()+" "+c.get());
+  }
+} // Java 17: 1 2 balance 2000`} codeLanguage="java" cards={[{front:"How do HashSet and HashMap use equality?",back:"They use hashCode to find a bucket and equals to distinguish matching keys/elements; equal objects must have equal hash codes."},{front:"Why synchronize counter++?",back:"Increment is a compound read-modify-write operation and can lose updates if threads interleave."},{front:"How do you implement multiple contracts?",back:"A Java class can implement multiple interfaces."}]} tip="In producer-consumer programs, prefer BlockingQueue; for a small counter, keep the entire update within one synchronization mechanism." />;
+}
