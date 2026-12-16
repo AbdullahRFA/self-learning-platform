@@ -41,6 +41,10 @@ describe("Telecommunication chapter content", () => {
       expect(markup, slug).toContain("Worked Examples");
       expect(markup, slug).toContain("Practice");
       expect(markup, slug).toContain("Loading visualizer");
+      if (slug === "8-2-internal-backbone") {
+        expect(markup).toContain("planned for early 2027");
+        expect(markup).toContain("BSCPLC FY2024–25 annual report");
+      }
     }
   });
 

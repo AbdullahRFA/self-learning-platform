@@ -32,7 +32,7 @@
 - [x] 30 — [Chapter 01: Computer fundamentals, part 2](../tasks/30-chapter-01-computer-fundamentals-part-2.md)
 - [x] 31 — [Chapter 02: Computer organization and architecture](../tasks/31-chapter-02-computer-organization-and-architecture.md)
 - [x] 32 — [Chapter 04: Object-oriented programming](../tasks/32-chapter-04-object-oriented-programming.md)
-- [ ] 33 — [Chapter 08: Telecommunication](../tasks/33-chapter-08-telecommunication.md)
+- [x] 33 — [Chapter 08: Telecommunication](../tasks/33-chapter-08-telecommunication.md)
 - [ ] 34 — [Chapter 10: Basic Linux](../tasks/34-chapter-10-basic-linux.md)
 - [ ] 35 — [Chapter 11: Digital logic design, part 1](../tasks/35-chapter-11-digital-logic-design-part-1.md)
 - [ ] 36 — [Chapter 11: Digital logic design, part 2](../tasks/36-chapter-11-digital-logic-design-part-2.md)
