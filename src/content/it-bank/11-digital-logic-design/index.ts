@@ -7,6 +7,7 @@ import BinaryAdderLesson from "./11-6-binary-adder";
 import MultiplexerLesson from "./11-7-multiplexer";
 import FlipFlopsLesson from "./11-8-flip-flops";
 import EncoderDecoderLesson from "./11-9-encoder-and-decoder";
+import RegisterCounterLesson from "./11-10-register-and-counter";
 import { mcqs } from "./mcq-bank";
 import { written } from "./written-bank";
 
@@ -21,5 +22,6 @@ export const lessons = {
   "11-7-multiplexer": MultiplexerLesson,
   "11-8-flip-flops": FlipFlopsLesson,
   "11-9-encoder-and-decoder": EncoderDecoderLesson,
+  "11-10-register-and-counter": RegisterCounterLesson,
 };
 export { mcqs, written };
