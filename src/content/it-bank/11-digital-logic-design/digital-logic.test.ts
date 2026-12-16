@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { fullAdder, nextFlipFlopState, requiredFlipFlops, shiftBits } from "./digital-logic";
 import {
   binaryToGray,
   convertRadix,
@@ -27,5 +28,29 @@ describe("digital logic helpers", () => {
     expect(groupKMapMinterms([0, 2], [8, 10])[0]).toEqual(
       expect.arrayContaining([0, 2, 8, 10]),
     );
+  });
+
+  it("computes full-adder outputs for every input combination", () => {
+    expect(fullAdder(0, 0, 0)).toEqual({ sum: 0, carry: 0 });
+    expect(fullAdder(0, 0, 1)).toEqual({ sum: 1, carry: 0 });
+    expect(fullAdder(0, 1, 1)).toEqual({ sum: 0, carry: 1 });
+    expect(fullAdder(1, 1, 1)).toEqual({ sum: 1, carry: 1 });
+    expect(() => fullAdder(2, 0, 0)).toThrow();
+  });
+
+  it("models D, T, and JK state transitions", () => {
+    expect(nextFlipFlopState("D", 0, 1, 0)).toBe(1);
+    expect(nextFlipFlopState("T", 1, 1, 0)).toBe(0);
+    expect(nextFlipFlopState("JK", 0, 0, 0)).toBe(0);
+    expect(nextFlipFlopState("JK", 1, 0, 1)).toBe(0);
+    expect(nextFlipFlopState("JK", 0, 1, 0)).toBe(1);
+    expect(nextFlipFlopState("JK", 0, 1, 1)).toBe(1);
+  });
+
+  it("shifts register bits and sizes MOD-N counters", () => {
+    expect(shiftBits([1, 0, 1, 1], 0)).toEqual([0, 1, 0, 1]);
+    expect(requiredFlipFlops(12)).toBe(4);
+    expect(requiredFlipFlops(16)).toBe(4);
+    expect(() => requiredFlipFlops(0)).toThrow();
   });
 });

@@ -34,8 +34,8 @@
 - [x] 32 — [Chapter 04: Object-oriented programming](../tasks/32-chapter-04-object-oriented-programming.md)
 - [x] 33 — [Chapter 08: Telecommunication](../tasks/33-chapter-08-telecommunication.md)
 - [x] 34 — [Chapter 10: Basic Linux](../tasks/34-chapter-10-basic-linux.md)
-- [ ] 35 — [Chapter 11: Digital logic design, part 1](../tasks/35-chapter-11-digital-logic-design-part-1.md)
-- [ ] 36 — [Chapter 11: Digital logic design, part 2](../tasks/36-chapter-11-digital-logic-design-part-2.md)
+- [x] 35 — [Chapter 11: Digital logic design, part 1](../tasks/35-chapter-11-digital-logic-design-part-1.md)
+- [x] 36 — [Chapter 11: Digital logic design, part 2](../tasks/36-chapter-11-digital-logic-design-part-2.md)
 - [ ] 37 — [Chapter 12: Microprocessor and assembly language](../tasks/37-chapter-12-microprocessor-and-assembly-language.md)
 - [ ] 38 — [Chapter 13: Software engineering](../tasks/38-chapter-13-software-engineering.md)
 - [ ] 39 — [Chapter 14: Discrete mathematics](../tasks/39-chapter-14-discrete-mathematics.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 34 — Chapter 10: Basic Linux (complete)
-**Next task:** 35 — Chapter 11: Digital logic design, part 1
+**Current task:** 36 — Chapter 11: Digital logic design, part 2 (complete)
+**Next task:** 37 — Chapter 12: Microprocessor and assembly language
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -128,3 +128,5 @@ Task 33 adds both Chapter 08 lessons with subscriber-to-core and backbone traffi
 Task 34 adds all three Chapter 10 lessons covering Linux architecture and FHS paths, file/process/network commands, permissions, pipes/redirection, and Bash terminal shortcuts. The chapter has interactive FHS directory exploration, permission-to-octal conversion, a non-executing simulated terminal, and keyboard-stepped diagrams. It includes 33 MCQs (10, 16 and 7 by sub-topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Command behavior and options were checked against Linux manual pages; permission arithmetic, lesson rendering, visualizer controls, answer coverage and rubric totals are tested. `npm run verify` passes.
 
 Task 35 adds Chapter 11 lessons for sub-topics 11.1–11.5, with a base conversion playground, Gray-code converter, Boolean truth-table playground, interactive K-map minterm grouping, and logic-gate playground. Coverage includes radix fractions and signed representations; BCD, Excess-3, Gray, ASCII and Unicode encodings; Boolean laws and canonical forms; K-map sizes, wraparound, overlaps and don't-cares; and NAND/NOR universality. The incomplete chapter bank has 25 MCQs (five per lesson) and two written questions with point-matched rubrics. Unit tests cover radix conversions, Gray conversion, Boolean simplification and K-map grouping; content tests cover lesson sections, question counts and rubric totals. `npm run verify` passes on the Task 35 branch.
+
+Task 36 completes Chapter 11 with lessons 11.6–11.10: arithmetic circuits and carry design; multiplexers/demultiplexers and MUX function mapping; latch/flip-flop operation, equations and excitation; encoders/decoders and priority; and shift registers/counters. Keyboard-operable controls demonstrate adders, MUX/DEMUX selection, clocked state updates, decoder/priority encoding and register shifts. The complete chapter has 50 MCQs (five per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Unit tests cover arithmetic, flip-flop transitions, register shifting and MOD-N sizing. `npm run verify` results are recorded with this task's merge.
