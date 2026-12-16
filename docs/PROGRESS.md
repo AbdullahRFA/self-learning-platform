@@ -40,8 +40,8 @@
 - [x] 38 — [Chapter 13: Software engineering](../tasks/38-chapter-13-software-engineering.md)
 - [x] 39 — [Chapter 14: Discrete mathematics](../tasks/39-chapter-14-discrete-mathematics.md)
 - [x] 40 — [Chapter 15: Web technology](../tasks/40-chapter-15-web-technology.md)
-- [ ] 41 — [Chapter 16: Internet of Things](../tasks/41-chapter-16-internet-of-things.md)
-- [ ] 42 — [Chapter 17: Cyber security](../tasks/42-chapter-17-cyber-security.md)
+- [x] 41 — [Chapter 16: Internet of Things](../tasks/41-chapter-16-internet-of-things.md)
+- [x] 42 — [Chapter 17: Cyber security](../tasks/42-chapter-17-cyber-security.md)
 - [ ] 43 — [Chapter 18: Cloud computing](../tasks/43-chapter-18-cloud-computing.md)
 - [ ] 44 — [Chapter 19: Information security](../tasks/44-chapter-19-information-security.md)
 - [ ] 45 — [Chapter 20: Big data](../tasks/45-chapter-20-big-data.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 41 — Chapter 16: Internet of Things (complete)
-**Next task:** 42 — Chapter 17: Cyber security
+**Current task:** 42 — Chapter 17: Cyber security (complete)
+**Next task:** 43 — Chapter 18: Cloud computing
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -140,3 +140,5 @@ Task 39 adds both Chapter 14 lessons on sets and propositional logic, with an in
 Task 40 adds all eight Chapter 15 lessons covering web architecture and state, HTML5, CSS layout and the box model, JavaScript, legacy jQuery, AJAX/JSON/REST, classic ASP.NET and PHP. Interactive diagrams cover request-response, box dimensions, DOM event phases and AJAX steps. The chapter has 40 MCQs (five per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Chapter registration, lesson rendering, MCQ answer shape and written rubric totals are tested. `npm run verify` passes (lint, typecheck, 136 tests, content check and production build).
 
 Task 41 adds both Chapter 16 lessons on IoT architecture and communication protocols, plus IoT security, interoperability, scale, power and privacy challenges. Keyboard-operated visualizers show the layered architecture and sensor-to-cloud flow. The chapter has 30 MCQs (15 per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Tests cover lesson rendering, diagrams, visualizer controls, bank counts and rubric totals. `npm run verify` passes (lint, typecheck, 139 tests, content check and production build). Manual step: spot-check a few lessons and answers.
+
+Task 42 adds all six Chapter 17 lessons on security principles, attacks, threat actors, digital signatures, encryption and cryptographic algorithms. Each has concept, visualizer, worked-example and practice sections. The chapter has 36 MCQs (six per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. RSA arithmetic, bank coverage, lesson rendering and visualizer controls are checked. Algorithm notes identify DES and MD5 as broken, and 3DES and SHA-1 as legacy/deprecated; current NIST transition guidance was consulted. `npm run verify` passes (lint, typecheck, 143 tests, content check and production build). Manual step: spot-check a few lessons and answers.
