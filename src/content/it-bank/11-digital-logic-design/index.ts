@@ -1,0 +1,17 @@
+import NumberSystemLesson from "./11-1-number-system";
+import BinaryCodesLesson from "./11-2-binary-codes";
+import BooleanAlgebraLesson from "./11-3-boolean-algebra";
+import KarnaughMapLesson from "./11-4-karnaugh-map";
+import LogicGatesLesson from "./11-5-logic-gates";
+import { mcqs } from "./mcq-bank";
+import { written } from "./written-bank";
+
+export const contentComplete = false;
+export const lessons = {
+  "11-1-number-system": NumberSystemLesson,
+  "11-2-binary-codes": BinaryCodesLesson,
+  "11-3-boolean-algebra": BooleanAlgebraLesson,
+  "11-4-karnaugh-map": KarnaughMapLesson,
+  "11-5-logic-gates": LogicGatesLesson,
+};
+export { mcqs, written };
