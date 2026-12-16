@@ -4,6 +4,11 @@ const topics = [
   "11-3-boolean-algebra",
   "11-4-karnaugh-map",
   "11-5-logic-gates",
+  "11-6-binary-adder",
+  "11-7-multiplexer",
+  "11-8-flip-flops",
+  "11-9-encoder-and-decoder",
+  "11-10-register-and-counter",
 ] as const;
 
 const questions = [
@@ -177,6 +182,31 @@ const questions = [
     0,
     "XNOR is 1 when its inputs match.",
   ],
+  ["A full adder receives A=1, B=0, Cin=1. What are Sum and Cout?", ["Sum=0, Cout=1", "Sum=1, Cout=0", "Sum=1, Cout=1", "Sum=0, Cout=0"], 0, "The total is 1+0+1=2, binary 10: Sum 0 and carry 1."],
+  ["For a half subtractor with A=0 and B=1, what is (Difference, Borrow)?", ["(1,1)", "(0,1)", "(1,0)", "(0,0)"], 0, "Difference is 0 XOR 1 = 1; borrow is NOT 0 AND 1 = 1."],
+  ["Which statement describes a ripple-carry adder?", ["Each stage's carry feeds the next stage", "All carries are generated independently without logic", "It stores the carry in a register", "It uses no full adders"], 0, "A ripple adder propagates carry from lower to higher bit positions."],
+  ["What is the main speed advantage of carry look-ahead?", ["It computes carry terms in parallel", "It removes the sum outputs", "It uses a slower clock", "It needs one input bit only"], 0, "Generate/propagate equations reduce serial carry waiting."],
+  ["For a full adder, when is Cout=1?", ["At least two of A, B, Cin are 1", "Only when all three are 1", "When an odd number are 1", "Only when A=B"], 0, "The carry is the majority function of the three input bits."],
+  ["How many select lines does a 4:1 MUX need?", ["2", "1", "3", "4"], 0, "2²=4, so two select bits identify one input."],
+  ["A 4:1 MUX uses S₁S₀=11. Which input reaches the output?", ["I3", "I1", "I2", "I0"], 0, "Binary select code 11 is decimal 3."],
+  ["How many outputs can a 1:8 DEMUX route its input among?", ["8", "1", "3", "16"], 0, "A 1:8 DEMUX has eight destination outputs and three select lines."],
+  ["For F(A,B)=Σm(0,3), with AB as 4:1 MUX selects, what are I0–I3?", ["1,0,0,1", "0,1,1,0", "1,1,0,0", "0,0,1,1"], 0, "Minterms 0 and 3 are the output-one rows, corresponding to inputs I0 and I3."],
+  ["How many data inputs does a MUX with 3 select lines have?", ["8", "6", "3", "9"], 0, "The number of data inputs is 2ⁿ; 2³=8."],
+  ["Which device is level-sensitive?", ["Latch", "Edge-triggered flip-flop", "Binary counter", "Decoder"], 0, "A latch responds throughout an active enable level."],
+  ["What is the next state of a T flip-flop when T=1 and Q=1?", ["0", "1", "Invalid", "High impedance"], 0, "T=1 toggles Q, so 1 becomes 0."],
+  ["Which SR input combination is conventionally invalid for an active-high NOR SR latch?", ["S=1, R=1", "S=0, R=0", "S=1, R=0", "S=0, R=1"], 0, "Simultaneously setting and resetting forces both latch outputs low, violating complementarity."],
+  ["When can race-around occur in a level-triggered JK flip-flop?", ["J=K=1 with a sufficiently long active clock pulse", "J=K=0", "Only when the clock is absent", "When J=0 and K=1"], 0, "Repeated toggling is possible while the level remains active and feedback propagates."],
+  ["What does a D flip-flop do at its active clock edge?", ["Copies D to Q", "Always toggles Q", "Resets Q unconditionally", "Sets Q and Q-bar both high"], 0, "Its characteristic equation is Q⁺=D."],
+  ["A decoder has 4 input bits. How many output lines can it have?", ["16", "8", "4", "32"], 0, "A decoder with n inputs has up to 2ⁿ outputs; 2⁴=16."],
+  ["A basic binary encoder normally assumes what about its input lines?", ["Only one input is active at a time", "All inputs are active", "No input is ever active", "Inputs arrive as a clock sequence"], 0, "Multiple active requests require priority handling to avoid ambiguity."],
+  ["Which circuit resolves simultaneous active requests by selecting a designated highest one?", ["Priority encoder", "Plain decoder", "Half adder", "Demultiplexer"], 0, "A priority encoder assigns precedence among active inputs."],
+  ["For BCD digit 5, which seven-segment set is commonly illuminated (a–g convention)?", ["a, c, d, f, g", "a, b, c, d, e, f", "b, c", "a, e, f, g only"], 0, "The standard numeral 5 uses segments a, f, g, c, and d."],
+  ["How many select bits are required to select among 8 decoder input codes?", ["3", "8", "4", "2"], 0, "Three bits encode eight distinct codes."],
+  ["Which shift register converts serial input into parallel outputs?", ["SIPO", "SISO", "PISO", "PIPO"], 0, "Serial-in parallel-out collects serial bits for simultaneous readout."],
+  ["Which counter clocks all flip-flops from the same clock signal?", ["Synchronous counter", "Ripple counter", "Ring counter only", "Asynchronous counter"], 0, "A synchronous counter applies the common clock to all stages."],
+  ["What is the minimum flip-flop count for a MOD-12 counter?", ["4", "3", "12", "6"], 0, "2³=8 is too small; 2⁴=16 covers 12 states."],
+  ["An n-stage Johnson counter can have how many states in its standard sequence?", ["2n", "n", "2ⁿ", "n²"], 0, "The twisted-ring feedback sequence has 2n states."],
+  ["Which register mode loads a full word in parallel and shifts it out serially?", ["PISO", "SISO", "SIPO", "PIPO"], 0, "Parallel-in serial-out accepts a word together and transmits it one bit at a time."],
 ] as const;
 
 export const mcqs = questions.map(
