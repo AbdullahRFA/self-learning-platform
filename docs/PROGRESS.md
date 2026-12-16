@@ -42,7 +42,7 @@
 - [x] 40 — [Chapter 15: Web technology](../tasks/40-chapter-15-web-technology.md)
 - [x] 41 — [Chapter 16: Internet of Things](../tasks/41-chapter-16-internet-of-things.md)
 - [x] 42 — [Chapter 17: Cyber security](../tasks/42-chapter-17-cyber-security.md)
-- [ ] 43 — [Chapter 18: Cloud computing](../tasks/43-chapter-18-cloud-computing.md)
+- [x] 43 — [Chapter 18: Cloud computing](../tasks/43-chapter-18-cloud-computing.md)
 - [ ] 44 — [Chapter 19: Information security](../tasks/44-chapter-19-information-security.md)
 - [ ] 45 — [Chapter 20: Big data](../tasks/45-chapter-20-big-data.md)
 - [ ] 46 — [Chapter 21: Data center](../tasks/46-chapter-21-data-center.md)
@@ -142,3 +142,5 @@ Task 40 adds all eight Chapter 15 lessons covering web architecture and state, H
 Task 41 adds both Chapter 16 lessons on IoT architecture and communication protocols, plus IoT security, interoperability, scale, power and privacy challenges. Keyboard-operated visualizers show the layered architecture and sensor-to-cloud flow. The chapter has 30 MCQs (15 per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Tests cover lesson rendering, diagrams, visualizer controls, bank counts and rubric totals. `npm run verify` passes (lint, typecheck, 139 tests, content check and production build). Manual step: spot-check a few lessons and answers.
 
 Task 42 adds all six Chapter 17 lessons on security principles, attacks, threat actors, digital signatures, encryption and cryptographic algorithms. Each has concept, visualizer, worked-example and practice sections. The chapter has 36 MCQs (six per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. RSA arithmetic, bank coverage, lesson rendering and visualizer controls are checked. Algorithm notes identify DES and MD5 as broken, and 3DES and SHA-1 as legacy/deprecated; current NIST transition guidance was consulted. `npm run verify` passes (lint, typecheck, 143 tests, content check and production build). Manual step: spot-check a few lessons and answers.
+
+Task 43 adds all three Chapter 18 lessons on NIST cloud characteristics and models, hypervisors and containers, and core AWS services. The completed chapter has 30 MCQs (10 per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Lessons include responsibility-stack, hypervisor and AWS workload diagrams with keyboard-operated step visualizers, model-selection examples and practice checks. Tests cover registration, lesson sections, option uniqueness, answer bounds, written rubric totals and visualizer controls. AWS service descriptions and shared-responsibility guidance were checked against AWS documentation. `npm run verify` passes (lint, typecheck, 147 tests, content check and production build). Manual step: spot-check a few lessons and answers.
