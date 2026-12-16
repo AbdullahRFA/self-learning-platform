@@ -30,7 +30,7 @@
 - [x] 28 — [Mistake notebook](../tasks/28-mistake-notebook.md)
 - [x] 29 — [Chapter 01: Computer fundamentals, part 1](../tasks/29-chapter-01-computer-fundamentals-part-1.md)
 - [x] 30 — [Chapter 01: Computer fundamentals, part 2](../tasks/30-chapter-01-computer-fundamentals-part-2.md)
-- [ ] 31 — [Chapter 02: Computer organization and architecture](../tasks/31-chapter-02-computer-organization-and-architecture.md)
+- [x] 31 — [Chapter 02: Computer organization and architecture](../tasks/31-chapter-02-computer-organization-and-architecture.md)
 - [ ] 32 — [Chapter 04: Object-oriented programming](../tasks/32-chapter-04-object-oriented-programming.md)
 - [ ] 33 — [Chapter 08: Telecommunication](../tasks/33-chapter-08-telecommunication.md)
 - [ ] 34 — [Chapter 10: Basic Linux](../tasks/34-chapter-10-basic-linux.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 30 — Chapter 01: Computer fundamentals, part 2 (complete)
-**Next task:** 31 — Chapter 02: Computer organization and architecture
+**Current task:** 31 — Chapter 02: Computer organization and architecture (complete)
+**Next task:** 32 — Chapter 04: Object-oriented programming
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -118,3 +118,5 @@ Task 28 adds an attempt-derived mistake notebook. The latest answered MCQ respon
 Task 29 adds the first five Computer Fundamentals lessons (1.1–1.5), with four-section explanations, comparison tables, keyboard-stepped visualizers, worked examples and practice cards. Coverage includes computer generations and types; CPU components, instruction cycle and metrics; memory hierarchy, mapping, storage and calculations; motherboard, I/O devices and interfaces; and system software, translators and licensing. The chapter remains incomplete for Part 2. Its bank has 25 MCQs (five per lesson) and two written questions with point-matched rubrics. Chapter registration, question counts, rubric totals and visualizer controls are tested; `npm run check:content` passes.
 
 Task 30 completes Chapter 01 with lessons 1.6–1.10 covering malware, file systems and allocation, system buses and arbitration, Windows/Word/browser shortcuts, and Excel references, functions, analysis tools, and errors. Lessons use the shared four-section format with keyboard-operated step diagrams, exam worked examples, comparison tables, and practice cards. The full chapter now registers all ten lessons, has 50 MCQs (five per sub-topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Microsoft Support and Chrome Help references were checked for shortcut and Excel reference behavior. `npm run verify` passes (lint, typecheck, 87 tests, content check, and production build).
+
+Task 31 adds all five Chapter 02 lessons with architecture and effective-address exploration, register roles and PSW flags, five-stage pipelining and timing math, dependency/hazard analysis, and interrupt/I/O handling. The completed chapter has 25 MCQs (five per sub-topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Calculation tests cover effective addresses, ideal pipeline cycles/speedup/efficiency, and clock period; lesson tests cover all four sections and keyboard-operated visualizer controls. `npm run verify` passes (lint, typecheck, 94 tests, content check, and production build).
