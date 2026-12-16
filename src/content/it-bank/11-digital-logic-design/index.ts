@@ -11,7 +11,7 @@ import RegisterCounterLesson from "./11-10-register-and-counter";
 import { mcqs } from "./mcq-bank";
 import { written } from "./written-bank";
 
-export const contentComplete = false;
+export const contentComplete = true;
 export const lessons = {
   "11-1-number-system": NumberSystemLesson,
   "11-2-binary-codes": BinaryCodesLesson,
