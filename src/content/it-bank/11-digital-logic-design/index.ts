@@ -5,6 +5,7 @@ import KarnaughMapLesson from "./11-4-karnaugh-map";
 import LogicGatesLesson from "./11-5-logic-gates";
 import BinaryAdderLesson from "./11-6-binary-adder";
 import MultiplexerLesson from "./11-7-multiplexer";
+import FlipFlopsLesson from "./11-8-flip-flops";
 import { mcqs } from "./mcq-bank";
 import { written } from "./written-bank";
 
@@ -17,5 +18,6 @@ export const lessons = {
   "11-5-logic-gates": LogicGatesLesson,
   "11-6-binary-adder": BinaryAdderLesson,
   "11-7-multiplexer": MultiplexerLesson,
+  "11-8-flip-flops": FlipFlopsLesson,
 };
 export { mcqs, written };
