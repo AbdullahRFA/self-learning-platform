@@ -36,7 +36,7 @@ export default async function AnalyticsPage({ searchParams }: PageProps<"/analyt
             <h2 id="activity-heading" className="text-xl font-bold">Activity history</h2>
             <p className="mt-1 text-sm text-muted">Practice, chapter completions, MCQ exams, and written exams, newest first.</p>
           </div>
-          <p className="text-sm text-muted">Page {currentPage} of {pageCount}</p>
+          <div className="flex flex-wrap items-center gap-3"><Link className="min-h-11 rounded-xl border border-border px-4 py-2 text-sm font-semibold text-accent hover:bg-surface-muted focus-visible:outline-offset-2" href="/analytics/mistakes">Mistake notebook</Link><p className="text-sm text-muted">Page {currentPage} of {pageCount}</p></div>
         </div>
         {visibleActivity.length ? (
           <ol className="mt-4 divide-y divide-border">

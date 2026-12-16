@@ -19,11 +19,12 @@ interface ReviewItem extends PublicMcq {
   explanation: string;
 }
 
-export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
+export function McqExam({ chapterSlug, chapterTitle, questions, history, mode = "exam" }: {
   chapterSlug: string;
   chapterTitle: string;
   questions: readonly PublicMcq[];
   history: readonly { id: string; attempt_number: number; score: number; max_score: number; created_at: string }[];
+  mode?: "exam" | "mistake_review";
 }) {
   const [count, setCount] = useState(Math.min(20, questions.length));
   const [timed, setTimed] = useState(false);
@@ -106,7 +107,7 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
     setBusy(true);
     setError("");
     try {
-      const response = await submitMcqAttempt({ chapterSlug, submissionId, questionIds: items.map((item) => item.id), answers, shownOptions, negativeMark: negative ? 0.25 : 0, timeLimitSeconds: timed ? 1800 : null, timeTakenSeconds: seconds });
+      const response = await submitMcqAttempt({ chapterSlug, submissionId, questionIds: items.map((item) => item.id), answers, shownOptions, negativeMark: mode === "mistake_review" ? 0 : negative ? 0.25 : 0, mode, timeLimitSeconds: mode === "mistake_review" || !timed ? null : 1800, timeTakenSeconds: seconds });
       if ("error" in response) { setError(response.error); return; }
       const reviewItems = response.review as ReviewItem[];
       setReview(reviewItems);
@@ -150,11 +151,13 @@ export function McqExam({ chapterSlug, chapterTitle, questions, history }: {
         <p className="mt-3 text-sm text-muted">{answered} of {items.length} answered. Skipped questions score zero.</p>
         {error ? <p className="mt-3 text-sm text-red-600" role="alert">{error}</p> : null}
       </> : <>
-        <h2 className="text-xl font-bold">Exam setup</h2><p className="mt-2 text-sm text-muted">{questions.length} available questions · questions and options shuffle on each attempt.</p>
-        <label className="mt-5 block text-sm font-medium">Question count<select className="mt-2 min-h-11 w-full rounded-xl border border-border bg-background px-3" onChange={(event) => setCount(Number(event.target.value))} value={count}>{[10, 20, 30, questions.length].filter((value, index, values) => value <= questions.length && values.indexOf(value) === index).map((value) => <option key={value} value={value}>{value} questions</option>)}</select></label>
-        <label className="mt-4 flex min-h-11 items-center gap-3"><input checked={timed} onChange={(event) => setTimed(event.target.checked)} type="checkbox" />Timed exam (30 minutes)</label>
-        <label className="mt-2 flex min-h-11 items-center gap-3"><input checked={negative} onChange={(event) => setNegative(event.target.checked)} type="checkbox" />Negative marking (−0.25 per wrong answer)</label>
-        <button className="mt-5 min-h-11 rounded-xl bg-accent px-5 py-2 font-semibold text-white" onClick={startExam}>Start exam</button>
+        <h2 className="text-xl font-bold">{mode === "mistake_review" ? "Practice My Mistakes" : "Exam setup"}</h2><p className="mt-2 text-sm text-muted">{questions.length} {mode === "mistake_review" ? "open mistakes · no negative marking" : "available questions · questions and options shuffle on each attempt."}</p>
+        {mode === "exam" ? <>
+          <label className="mt-5 block text-sm font-medium">Question count<select className="mt-2 min-h-11 w-full rounded-xl border border-border bg-background px-3" onChange={(event) => setCount(Number(event.target.value))} value={count}>{[10, 20, 30, questions.length].filter((value, index, values) => value <= questions.length && values.indexOf(value) === index).map((value) => <option key={value} value={value}>{value} questions</option>)}</select></label>
+          <label className="mt-4 flex min-h-11 items-center gap-3"><input checked={timed} onChange={(event) => setTimed(event.target.checked)} type="checkbox" />Timed exam (30 minutes)</label>
+          <label className="mt-2 flex min-h-11 items-center gap-3"><input checked={negative} onChange={(event) => setNegative(event.target.checked)} type="checkbox" />Negative marking (−0.25 per wrong answer)</label>
+        </> : null}
+        <button className="mt-5 min-h-11 rounded-xl bg-accent px-5 py-2 font-semibold text-white" onClick={mode === "mistake_review" ? () => { setItems([...questions].map((question) => ({ ...question, options: [...question.options].sort(() => Math.random() - 0.5) }))); setSubmissionId(crypto.randomUUID()); setActive(true); } : startExam}>{mode === "mistake_review" ? "Start mistake review" : "Start exam"}</button>
       </>}
     </section>
     <aside className="h-fit rounded-2xl border border-border bg-surface p-5"><h2 className="font-bold">Question navigator</h2>{active && !review ? <div className="mt-4 grid grid-cols-5 gap-2">{items.map((item, index) => <button aria-label={`Question ${index + 1}${answers[item.id] == null ? ", unanswered" : ", answered"}`} className={`min-h-10 rounded-lg border border-border ${current === index ? "bg-accent text-white" : answers[item.id] == null ? "bg-background" : "bg-accent/15"}`} key={item.id} onClick={() => setCurrent(index)}>{index + 1}</button>)}</div> : null}<h3 className="mt-6 font-semibold">Attempt history</h3>{attemptHistory.length ? <ul className="mt-2 space-y-2 text-sm">{attemptHistory.map((attempt) => <li key={attempt.id}>Attempt {attempt.attempt_number}: {attempt.score}/{attempt.max_score}</li>)}</ul> : <p className="mt-2 text-sm text-muted">No attempts yet.</p>}<Link className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline" href={`/it-bank/${chapterSlug}`}>Back to {chapterTitle}</Link></aside>

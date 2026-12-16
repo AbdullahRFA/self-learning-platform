@@ -27,7 +27,7 @@
 - [x] 25 — [Written exam](../tasks/25-written-exam.md)
 - [x] 26 — [Analytics and history](../tasks/26-analytics-and-history.md)
 - [x] 27 — [Profile settings](../tasks/27-profile-settings.md)
-- [ ] 28 — [Mistake notebook](../tasks/28-mistake-notebook.md)
+- [x] 28 — [Mistake notebook](../tasks/28-mistake-notebook.md)
 - [ ] 29 — [Chapter 01: Computer fundamentals, part 1](../tasks/29-chapter-01-computer-fundamentals-part-1.md)
 - [ ] 30 — [Chapter 01: Computer fundamentals, part 2](../tasks/30-chapter-01-computer-fundamentals-part-2.md)
 - [ ] 31 — [Chapter 02: Computer organization and architecture](../tasks/31-chapter-02-computer-organization-and-architecture.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 27 — Profile settings (complete)
-**Next task:** 28 — Mistake notebook
+**Current task:** 28 — Mistake notebook (complete)
+**Next task:** 29 — Chapter 01: Computer fundamentals, part 1
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -112,3 +112,5 @@ Task 25 adds the authenticated written exam route with text, code, and KaTeX mat
 Task 26 adds `/analytics` with a timestamp-sorted, paginated activity history for practice, chapter completion, MCQ exams, and written exams. Server-side aggregation calculates overall answered-question accuracy, average MCQ exam time, exam score retakes, and mastery from each chapter's latest three exam-mode attempts; mistake-review attempts are excluded from all performance metrics. Page-only Recharts code draws the score trend, with text/table equivalents for scores and mastery. Tests cover hand-calculated values, empty accounts, mastery thresholds, skipped questions, and mistake-review exclusion. `npm run verify` passes on the Task 26 branch.
 
 Task 27 adds authenticated profile editing for full name and target exam, with email displayed read-only. Avatar uploads use a server-issued signed URL into the private 2 MB image bucket; the server checks ownership, stored MIME/size, and the file signature before saving the path and removing the replaced avatar. The profile and signed-URL avatar link load in client components, keeping shared layouts and static lessons free of user queries. `npm run verify` passes on the Task 27 branch. The build prerenders lessons statically and streams the authenticated profile behind a Suspense boundary.
+
+Task 28 adds an attempt-derived mistake notebook. The latest answered MCQ response determines whether an item remains open; skipped answers do not change it, and IDs missing from the current chapter banks are ignored. The `/analytics/mistakes` page groups available mistakes by chapter and reuses the MCQ runner for targeted review with no negative marking. Review attempts are saved as `mistake_review`, which analytics charts exclude. `npm run verify` passes on the Task 28 branch.
