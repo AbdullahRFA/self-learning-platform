@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 40 — Chapter 15: Web technology (complete)
-**Next task:** 41 — Chapter 16: Internet of Things
+**Current task:** 41 — Chapter 16: Internet of Things (complete)
+**Next task:** 42 — Chapter 17: Cyber security
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -138,3 +138,5 @@ Task 38 adds all six Chapter 13 lessons covering software engineering characteri
 Task 39 adds both Chapter 14 lessons on sets and propositional logic, with an interactive set-operation explorer and a keyboard-accessible truth-table generator. The set lesson covers operations, relations, functions, combinatorics and probability; logic covers connectives, equivalences, inference and quantifiers. The chapter has 25 MCQs (at least five per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Unit tests verify every connective and parser error handling; chapter tests cover registration, lesson rendering, bank counts and rubric totals. `npm run verify` passes (lint, typecheck, 133 tests, content check, and production build).
 
 Task 40 adds all eight Chapter 15 lessons covering web architecture and state, HTML5, CSS layout and the box model, JavaScript, legacy jQuery, AJAX/JSON/REST, classic ASP.NET and PHP. Interactive diagrams cover request-response, box dimensions, DOM event phases and AJAX steps. The chapter has 40 MCQs (five per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Chapter registration, lesson rendering, MCQ answer shape and written rubric totals are tested. `npm run verify` passes (lint, typecheck, 136 tests, content check and production build).
+
+Task 41 adds both Chapter 16 lessons on IoT architecture and communication protocols, plus IoT security, interoperability, scale, power and privacy challenges. Keyboard-operated visualizers show the layered architecture and sensor-to-cloud flow. The chapter has 30 MCQs (15 per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Tests cover lesson rendering, diagrams, visualizer controls, bank counts and rubric totals. `npm run verify` passes (lint, typecheck, 139 tests, content check and production build). Manual step: spot-check a few lessons and answers.
