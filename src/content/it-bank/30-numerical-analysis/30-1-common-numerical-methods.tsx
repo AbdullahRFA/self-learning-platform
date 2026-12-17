@@ -20,20 +20,20 @@ export default function CommonNumericalMethodsLesson() {
       <Definition term="Numerical analysis">Methods that approximate roots, function values, or definite integrals when an exact symbolic result is unavailable or inconvenient.</Definition>
       <h3 className="text-lg font-semibold">Root finding</h3>
       <p>A root α satisfies f(α) = 0. Bisection and false position maintain a sign-changing bracket (continuity guarantees a root); Newton–Raphson uses a derivative and a starting estimate.</p>
-      <Formula expression="x_{n+1}=\\frac{a_n+b_n}{2}\\quad\\text{(bisection)};\\qquad x_{n+1}=a_n-\\frac{f(a_n)(b_n-a_n)}{f(b_n)-f(a_n)}\\quad\\text{(false position)}" label="Bisection midpoint and false-position secant estimate" display />
-      <Formula expression="x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}" label="Newton Raphson iteration: next estimate equals current estimate minus function value divided by derivative" display />
+      <Formula expression="x_{n+1}=\frac{a_n+b_n}{2}\quad\text{(bisection)};\qquad x_{n+1}=a_n-\frac{f(a_n)(b_n-a_n)}{f(b_n)-f(a_n)}\quad\text{(false position)}" label="Bisection midpoint and false-position secant estimate" display />
+      <Formula expression="x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}" label="Newton Raphson iteration: next estimate equals current estimate minus function value divided by derivative" display />
       <ComparisonTable caption="Root-finding method comparison" headers={["Method", "Requirement", "Strength / limitation"]} rows={[["Bisection", "Continuous f and f(a)f(b) < 0", "Guaranteed bracket contraction; usually slower"], ["False position", "Continuous f and f(a)f(b) < 0", "Secant estimate stays bracketed; one endpoint can stagnate"], ["Newton–Raphson", "Derivative and useful initial guess", "Often fast near a simple root; can diverge or meet zero derivative"]]} />
       <p>For bisection after n halvings, bracket width is (b₀ − a₀)/2ⁿ; midpoint error is at most half that width. Stop when the absolute change or bracket error is within the stated tolerance, or when |f(x)| is sufficiently small. Report the criterion and round only the final reported value (here, six decimal places).</p>
       <h3 className="mt-5 text-lg font-semibold">Interpolation</h3>
       <Definition term="Interpolation">Estimating a value within the range of known data points. Extrapolation estimates outside that range and is generally less reliable.</Definition>
-      <Formula expression="P(x)=\\sum_{i=0}^{n} y_i\\prod_{j\\ne i}\\frac{x-x_j}{x_i-x_j}" label="Lagrange interpolation polynomial" display />
-      <Formula expression="P(x)=y_0+u\\Delta y_0+\\frac{u(u-1)}{2!}\\Delta^2y_0+\\cdots,\\quad u=\\frac{x-x_0}{h}" label="Newton forward interpolation formula for equally spaced data" display />
+      <Formula expression="P(x)=\sum_{i=0}^{n} y_i\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}" label="Lagrange interpolation polynomial" display />
+      <Formula expression="P(x)=y_0+u\Delta y_0+\frac{u(u-1)}{2!}\Delta^2y_0+\cdots,\quad u=\frac{x-x_0}{h}" label="Newton forward interpolation formula for equally spaced data" display />
       <p>Newton backward uses the last entry yₙ and backward differences: P(x) = yₙ + u∇yₙ + u(u+1)∇²yₙ/2! + …, where u = (x − xₙ)/h. Forward is convenient near the beginning of an equally spaced table; backward near its end. Lagrange works for distinct, not necessarily equally spaced x values.</p>
       <h3 className="mt-5 text-lg font-semibold">Numerical integration</h3>
       <p>For equally spaced ordinates with h = (b − a)/n:</p>
-      <Formula expression="T=\\frac{h}{2}[y_0+2\\sum_{i=1}^{n-1}y_i+y_n]" label="Composite trapezoidal rule" display />
-      <Formula expression="S_{1/3}=\\frac{h}{3}[y_0+y_n+4\\sum_{i\\ odd}y_i+2\\sum_{i\\ even,\\ 0&lt;i&lt;n}y_i]" label="Composite Simpson one third rule; n must be even" display />
-      <Formula expression="S_{3/8}=\\frac{3h}{8}[y_0+y_n+3\\sum_{i\\not\equiv0\\pmod3}y_i+2\\sum_{i\\equiv0\\pmod3,\\ 0&lt;i&lt;n}y_i]" label="Composite Simpson three eighths rule; n must be divisible by three" display />
+      <Formula expression="T=\frac{h}{2}[y_0+2\sum_{i=1}^{n-1}y_i+y_n]" label="Composite trapezoidal rule" display />
+      <Formula expression="S_{1/3}=\frac{h}{3}[y_0+y_n+4\sum_{i\text{ odd}}y_i+2\sum_{i\text{ even},\ 0&lt;i&lt;n}y_i]" label="Composite Simpson one third rule; n must be even" display />
+      <Formula expression="S_{3/8}=\frac{3h}{8}[y_0+y_n+3\sum_{i\not\equiv0\pmod3}y_i+2\sum_{i\equiv0\pmod3,\ 0&lt;i&lt;n}y_i]" label="Composite Simpson three eighths rule; n must be divisible by three" display />
       <ComparisonTable caption="Integration rule requirements" headers={["Rule", "Subinterval count", "Curve assumption"]} rows={[["Trapezoidal", "Any positive n", "Straight line per panel"], ["Simpson 1/3", "Even n", "Parabola per two panels"], ["Simpson 3/8", "n divisible by 3", "Cubic fit per three panels"]]} />
       <ExamTip>Check equal spacing and the Simpson interval-count condition before substituting. Carry guard digits through the calculation; state the requested rounding at the end.</ExamTip>
     </>,
