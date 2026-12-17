@@ -62,4 +62,5 @@ export const chapterLoaders: Partial<Record<ChapterSlug, ChapterLoader>> = {
     import("./26-e-commerce-and-digital-marketing"),
   "28-miscellaneous": () => import("./28-miscellaneous"),
   "29-ict-in-banking-sector": () => import("./29-ict-in-banking-sector"),
+  "30-numerical-analysis": () => import("./30-numerical-analysis"),
 };
