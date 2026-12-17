@@ -1,0 +1,55 @@
+export const written = [
+  {
+    id: "26-wr-01",
+    subtopicSlug: "26-1-e-commerce",
+    marks: 5,
+    question: "Differentiate B2B, B2C, C2C, C2B, and B2G by the parties involved. Give one example for any two.",
+    modelAnswer: "B2B is business-to-business; B2C is business-to-consumer; C2C is consumer-to-consumer; C2B is consumer-to-business; and B2G is business-to-government. For example, a supplier selling stock to a retailer is B2B, while a shop selling a phone to a person is B2C.",
+    rubric: [
+      { criterion: "Correct B2B and B2C parties", points: 1 },
+      { criterion: "Correct C2C and C2B parties", points: 1 },
+      { criterion: "Correct B2G parties", points: 1 },
+      { criterion: "Two suitable examples", points: 2 },
+    ],
+  },
+  {
+    id: "26-wr-02",
+    subtopicSlug: "26-2-electronic-data-interchange-edi",
+    marks: 5,
+    question: "Define EDI and distinguish ANSI X12, EDIFACT, and a VAN.",
+    modelAnswer: "EDI is computer-to-computer exchange of structured standard business documents. ANSI X12 and UN/EDIFACT are EDI standards that define message structures and rules. A Value-Added Network (VAN) is a managed intermediary service that can route, store, and track messages; it is not itself a message standard.",
+    rubric: [
+      { criterion: "EDI definition", points: 2 },
+      { criterion: "ANSI X12 and EDIFACT identified as standards", points: 2 },
+      { criterion: "VAN role correctly distinguished", points: 1 },
+    ],
+  },
+  {
+    id: "26-wr-03",
+    subtopicSlug: "26-1-e-commerce",
+    marks: 10,
+    question: "Describe a card payment gateway authorization flow. Explain TLS, distinguish authorization from settlement, and state the status of SET.",
+    modelAnswer: "At checkout, a merchant sends payment data or a token through its gateway/processor. The processor routes an authorization request through the card network to the issuer. The issuer approves or declines and the response returns through the route to the merchant. TLS protects the connection and data in transit but does not guarantee merchant honesty. Authorization is an issuer decision; capture and settlement may occur later. SET (Secure Electronic Transaction) is a historical protocol and is not in common use today.",
+    rubric: [
+      { criterion: "Merchant and gateway roles", points: 2 },
+      { criterion: "Network and issuer request/response flow", points: 2 },
+      { criterion: "TLS purpose and limitation", points: 2 },
+      { criterion: "Authorization distinguished from settlement", points: 2 },
+      { criterion: "SET accurately described as historical", points: 2 },
+    ],
+  },
+  {
+    id: "26-wr-04",
+    subtopicSlug: "26-2-electronic-data-interchange-edi",
+    marks: 10,
+    question: "Explain an EDI purchase-order exchange through a VAN and compare it with paper processing. Include an EDI standard, an acknowledgement, and two limitations or conditions for success.",
+    modelAnswer: "The buyer creates a purchase order and maps its fields to an agreed standard such as ANSI X12 or UN/EDIFACT. It sends the structured message through a VAN, which may route, store, and track it. The seller receives and maps it into its application and can return an acknowledgement to confirm message receipt/status. Compared with paper, EDI can reduce printing, postal handling, and manual re-entry, improving speed and reducing transcription errors. It does not guarantee correct source data or eliminate mapping errors. Trading partners must agree on standards, identifiers, and mappings, and validate messages. An acknowledgement alone does not prove payment or shipment.",
+    rubric: [
+      { criterion: "Buyer creates and maps purchase order", points: 2 },
+      { criterion: "Correct standard and VAN roles", points: 2 },
+      { criterion: "Seller receives/maps and acknowledgement purpose", points: 2 },
+      { criterion: "Two valid benefits over paper", points: 2 },
+      { criterion: "Two limitations or success conditions", points: 2 },
+    ],
+  },
+];
