@@ -55,15 +55,15 @@
 - [x] 53 — [Chapter 28: Miscellaneous](../tasks/53-chapter-28-miscellaneous.md)
 - [x] 54 — [Chapter 29: ICT in banking sector](../tasks/54-chapter-29-ict-in-banking-sector.md)
 - [x] 55 — [Chapter 30: Numerical analysis](../tasks/55-chapter-30-numerical-analysis.md)
-- [ ] 56 — [General Bank structure](../tasks/56-general-bank-structure.md)
+- [x] 56 — [General Bank structure](../tasks/56-general-bank-structure.md)
 - [ ] 57 — [SEO, performance, and security](../tasks/57-seo-performance-security.md)
 - [ ] 58 — [Production launch](../tasks/58-production-launch.md)
 - [ ] 59 — [Optional Docker and Actions](../tasks/59-optional-docker-and-actions.md)
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 55 — Chapter 30: Numerical analysis (complete)
-**Next task:** 56 — General Bank structure
+**Current task:** 56 — General Bank structure (complete)
+**Next task:** 57 — SEO, performance, and security
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -170,3 +170,5 @@ Task 54 adds all five Chapter 29 lessons on core banking and Bangladesh payment 
 
 
 Task 55 adds the Common Numerical Methods lesson covering bracketed and Newton root finding, Lagrange and Newton interpolation, and trapezoidal and Simpson integration. Keyboard-operated visualizers show root iterations and area panels; diagrams, worked examples, stopping rules, spacing and interval constraints are included. The chapter has 25 independently keyed MCQs and four written questions with balanced 5-mark and 10-mark rubrics. Unit tests cover bisection, false position, Newton–Raphson, all interpolation methods and all integration rules, including invalid inputs. `npm run verify` passes. Manual step: spot-check a few lessons and answers.
+
+Task 56 adds a typed registry for the five planned General Bank subjects and statically generated “Coming soon” subject pages with unknown-slug 404 handling. The General Bank overview links to each subject. [GENERAL_BANK_PLAN.md](GENERAL_BANK_PLAN.md) lists the information needed before syllabus, lesson, or question content can be built; no lessons or questions were added.
