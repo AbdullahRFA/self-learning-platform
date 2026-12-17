@@ -48,7 +48,7 @@
 - [x] 46 — [Chapter 21: Data center](../tasks/46-chapter-21-data-center.md)
 - [x] 47 — [Chapter 22: Compiler design](../tasks/47-chapter-22-compiler-design.md)
 - [x] 48 — [Chapter 23: Automata theory](../tasks/48-chapter-23-automata-theory.md)
-- [ ] 49 — [Chapter 24: VLSI](../tasks/49-chapter-24-vlsi.md)
+- [x] 49 — [Chapter 24: VLSI](../tasks/49-chapter-24-vlsi.md)
 - [ ] 50 — [Chapter 25: Artificial intelligence](../tasks/50-chapter-25-artificial-intelligence.md)
 - [ ] 51 — [Chapter 26: E-commerce and digital marketing](../tasks/51-chapter-26-e-commerce-and-digital-marketing.md)
 - [ ] 52 — [Chapter 27: Circuit analysis](../tasks/52-chapter-27-circuit-analysis.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 48 — Chapter 23: Automata theory (complete)
-**Next task:** 49 — Chapter 24: VLSI
+**Current task:** 49 — Chapter 24: VLSI (complete)
+**Next task:** 50 — Chapter 25: Artificial intelligence
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -154,3 +154,5 @@ Task 46 adds all three Chapter 21 lessons on data-center tiers and infrastructur
 Task 47 adds all four Chapter 22 lessons covering language processing systems, DFA/NFA transitions and subset construction, CFG derivations and transformations, and the six compilation phases. Interactive visuals include an ε-NFA simulator for `a*b`, subset construction, DFA minimization, CFG derivation steps, and a compiler statement moving through each phase. The chapter has 28 MCQs (seven per topic) with answer-key checks, plus two 5-mark and two 10-mark written questions with balanced rubrics. Unit tests cover ε-closure, NFA traces, subset construction, minimization, lesson rendering, bank coverage, and rubrics. `npm run verify` passes (lint, typecheck, 172 tests, content check, and production build). Manual step: spot-check a few lessons and answers.
 
 Task 48 adds all three Chapter 23 lessons on the Chomsky hierarchy and pumping lemma, top-down and bottom-up parsing with FIRST/FOLLOW and LL(1), and ambiguity resolution for expressions and dangling else. Lessons include a reused DFA/NFA runner, a keyboard-stepped parser table walkthrough, parse-tree diagrams, worked parsing examples, and practice checks. The complete chapter has 27 MCQs (nine per sub-topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Tests independently check MCQ answer keys, lesson sections, rubric totals, and the FIRST/FOLLOW LL(1) table. `npm run verify` passes (lint, typecheck, 176 tests, content check, and production build). Manual step: spot-check a few lessons and answers.
+
+Task 49 adds both Chapter 24 lessons: integration scales, Moore’s Law, CMOS inverter behavior and power, the VLSI Y-Chart, and BJT structure, operating regions, gains, and MOSFET comparison. Diagrams and keyboard-stepped visualizers cover CMOS switching, Y-Chart refinement, and BJT regions; worked examples calculate device currents and compare CMOS states. The chapter has 28 independently answer-checked MCQs and four written questions (two 5-mark and two 10-mark) with matched rubrics. Tests verify lesson rendering, bank coverage, gain calculations, and rubric totals. `npm run verify` passes (lint, typecheck, 180 tests, content check, and production build). Manual step: spot-check a few lessons and answers.
