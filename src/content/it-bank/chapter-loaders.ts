@@ -52,4 +52,5 @@ export const chapterLoaders: Partial<Record<ChapterSlug, ChapterLoader>> = {
   "17-cyber-security": () => import("./17-cyber-security"),
   "18-cloud-computing": () => import("./18-cloud-computing"),
   "19-information-security": () => import("./19-information-security"),
+  "20-big-data": () => import("./20-big-data"),
 };
