@@ -51,7 +51,7 @@
 - [x] 49 — [Chapter 24: VLSI](../tasks/49-chapter-24-vlsi.md)
 - [x] 50 — [Chapter 25: Artificial intelligence](../tasks/50-chapter-25-artificial-intelligence.md)
 - [x] 51 — [Chapter 26: E-commerce and digital marketing](../tasks/51-chapter-26-e-commerce-and-digital-marketing.md)
-- [ ] 52 — [Chapter 27: Circuit analysis](../tasks/52-chapter-27-circuit-analysis.md)
+- [x] 52 — [Chapter 27: Circuit analysis](../tasks/52-chapter-27-circuit-analysis.md)
 - [ ] 53 — [Chapter 28: Miscellaneous](../tasks/53-chapter-28-miscellaneous.md)
 - [ ] 54 — [Chapter 29: ICT in banking sector](../tasks/54-chapter-29-ict-in-banking-sector.md)
 - [ ] 55 — [Chapter 30: Numerical analysis](../tasks/55-chapter-30-numerical-analysis.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 51 — Chapter 26: E-commerce and digital marketing (complete)
-**Next task:** 52 — Chapter 27: Circuit analysis
+**Current task:** 52 — Chapter 27: Circuit analysis (complete)
+**Next task:** 53 — Chapter 28: Miscellaneous
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -160,3 +160,6 @@ Task 49 adds both Chapter 24 lessons: integration scales, Moore’s Law, CMOS in
 Task 50 adds all four Chapter 25 lessons on AI search and learning, neural networks, the Turing Test, and intelligent agents. Visuals include an interactive BFS/DFS/A* grid, alpha-beta pruning walkthrough, and adjustable perceptron playground. The complete chapter has 27 independently checked MCQs (at least five per topic) and four written questions (two 5-mark and two 10-mark) with balanced rubrics. Unit tests cover search paths, precision/recall/F1, perceptron updates, lesson sections, answer keys, and rubric totals. `npm run verify` passes (lint, typecheck, 184 tests, content check, and production build). Manual step: spot-check a few lessons and answers.
 
 Task 51 adds both Chapter 26 lessons on e-commerce models, mobile commerce, gateways, TLS and historical SET, plus EDI documents, ANSI X12, EDIFACT, VANs and paper-processing comparisons. Keyboard-stepped visualizers show payment authorization and an EDI order exchange. The complete chapter has 27 independently checked MCQs and four written questions (two 5-mark and two 10-mark) with balanced rubrics. Tests cover lesson rendering and diagrams, answer keys, checkout arithmetic, EDI flow, loader registration, and rubric totals. `npm run verify` passes (lint, typecheck, 188 tests, content check, and production build). Manual step: spot-check a few lessons and answers.
+
+
+Task 52 adds all three Chapter 27 lessons covering circuit laws and theorems, BJT configurations/biasing, AC/DC, diodes, rectifiers, and Zener regulation. Lessons include a keyboard-friendly resistor/divider calculator, load-line and waveform diagrams, and worked KCL, KVL, nodal, mesh, Thevenin, Norton, superposition, transistor bias, and RMS calculations. The chapter has 45 answer-checked MCQs (15 per sub-topic) and six written questions (three 5-mark and three 10-mark) with point-matched rubrics. Calculation tests cover series/parallel resistance, voltage division, RMS, and full-wave average. `npm run verify` passes (lint, typecheck, 196 tests, content check, and production build). Manual step: spot-check a few lessons and answers.
