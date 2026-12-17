@@ -13,7 +13,7 @@ export default function CircuitLesson() {
         ["Inductor (uncoupled)", "Lₜ = ΣL", "1/Lₜ = Σ(1/L)"],
       ]} />
       <p>Voltage division in a series path: Vₖ = VₛRₖ/ΣR. Current division between two parallel branches: I₁ = IₜR₂/(R₁+R₂). These forms assume ideal elements and the stated topology.</p>
-      <Definition term="KCL and KVL">Kirchhoff's Current Law says the algebraic sum of currents at a node is zero (charge conservation). Kirchhoff's Voltage Law says the signed sum of voltages around a closed loop is zero (energy conservation).</Definition>
+      <Definition term="KCL and KVL">Kirchhoff&apos;s Current Law says the algebraic sum of currents at a node is zero (charge conservation). Kirchhoff&apos;s Voltage Law says the signed sum of voltages around a closed loop is zero (energy conservation).</Definition>
       <ComparisonTable caption="Circuit solution methods and source equivalents" headers={["Method", "Core operation", "Useful for"]} rows={[
         ["Nodal", "Apply KCL; solve node voltages", "Networks with fewer essential nodes"],
         ["Mesh", "Apply KVL; solve loop currents", "Planar networks with fewer meshes"],
@@ -30,7 +30,7 @@ export default function CircuitLesson() {
       <CircuitCalculator />
       <LazyVisualizer title="KCL, KVL, and equivalent circuit workflow" steps={[
         { description: "Choose node and loop references", content: <p>Mark ground, node-voltage polarities, branch-current directions, and loop traversal directions.</p> },
-        { description: "Write conservation equations", content: <p>At each independent node use KCL; around each independent loop use KVL. Ohm's law relates element voltage and current.</p> },
+        { description: "Write conservation equations", content: <p>At each independent node use KCL; around each independent loop use KVL. Ohm&apos;s law relates element voltage and current.</p> },
         { description: "Reduce or solve", content: <p>Use nodal or mesh simultaneous equations. For a selected load, replace the linear network by its Thevenin or Norton equivalent.</p> },
       ]} />
     </>,
