@@ -52,7 +52,7 @@
 - [x] 50 — [Chapter 25: Artificial intelligence](../tasks/50-chapter-25-artificial-intelligence.md)
 - [x] 51 — [Chapter 26: E-commerce and digital marketing](../tasks/51-chapter-26-e-commerce-and-digital-marketing.md)
 - [x] 52 — [Chapter 27: Circuit analysis](../tasks/52-chapter-27-circuit-analysis.md)
-- [ ] 53 — [Chapter 28: Miscellaneous](../tasks/53-chapter-28-miscellaneous.md)
+- [x] 53 — [Chapter 28: Miscellaneous](../tasks/53-chapter-28-miscellaneous.md)
 - [ ] 54 — [Chapter 29: ICT in banking sector](../tasks/54-chapter-29-ict-in-banking-sector.md)
 - [ ] 55 — [Chapter 30: Numerical analysis](../tasks/55-chapter-30-numerical-analysis.md)
 - [ ] 56 — [General Bank structure](../tasks/56-general-bank-structure.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 52 — Chapter 27: Circuit analysis (complete)
-**Next task:** 53 — Chapter 28: Miscellaneous
+**Current task:** 53 — Chapter 28: Miscellaneous (complete)
+**Next task:** 54 — Chapter 29: ICT in banking sector
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -163,3 +163,5 @@ Task 51 adds both Chapter 26 lessons on e-commerce models, mobile commerce, gate
 
 
 Task 52 adds all three Chapter 27 lessons covering circuit laws and theorems, BJT configurations/biasing, AC/DC, diodes, rectifiers, and Zener regulation. Lessons include a keyboard-friendly resistor/divider calculator, load-line and waveform diagrams, and worked KCL, KVL, nodal, mesh, Thevenin, Norton, superposition, transistor bias, and RMS calculations. The chapter has 45 answer-checked MCQs (15 per sub-topic) and six written questions (three 5-mark and three 10-mark) with point-matched rubrics. Calculation tests cover series/parallel resistance, voltage division, RMS, and full-wave average. `npm run verify` passes (lint, typecheck, 196 tests, content check, and production build). Manual step: spot-check a few lessons and answers.
+
+Task 53 adds both Chapter 28 lessons: the data science lifecycle and ETL, plus data mining and blockchain/Bitcoin architecture. Keyboard-stepped visuals cover lifecycle stages, hash-linked blocks, and Merkle construction. The chapter has 25 independently answer-checked MCQs (13 for Data Science and 12 for Data Mining & Blockchain) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Tests verify the Merkle root walk-through, odd-leaf pairing, precision/recall arithmetic, answer keys, lesson rendering, registration, and rubric totals. Bitcoin SHA-256d/PoW details were checked against the Bitcoin Developer Reference; PoS comparison was checked against Ethereum documentation. `npm run verify` passes (lint, typecheck, 205 tests, content check, and production build). Manual step: spot-check a few lessons and answers.
