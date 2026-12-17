@@ -65,6 +65,8 @@
 **Current task:** 56 — General Bank structure (complete)
 **Next task:** 57 — SEO, performance, and security
 
+Task 57 implementation and `npm run verify` are complete on `feature/57-seo-performance-security`. Completion is pending environment-dependent Lighthouse runs on the production site, authenticated RLS script execution, a connected `npm audit`, and browser-based accessibility/CSP checks; see [AUDIT.md](AUDIT.md). Do not mark Task 57 complete or merge until those open measurements have been reviewed.
+
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
 Task 05 adds server-side email registration, login, sign-out, email confirmation and password recovery with Zod validation and `HttpOnly` auth cookies. `npm run verify` passes locally. Before real users can register, configure custom SMTP, the Site URL and redirect allow list, and the email links in [AUTH-EMAIL-SETUP.md](AUTH-EMAIL-SETUP.md); then verify the deployed flows and cookie flags.
