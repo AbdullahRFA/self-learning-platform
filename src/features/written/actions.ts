@@ -1,5 +1,7 @@
 "use server";
 
+import { z } from "zod";
+
 import { chapterLoaders } from "@/content/it-bank/chapter-loaders";
 import { getChapter } from "@/content/it-bank/syllabus-registry";
 import { requireAuthenticatedUser } from "@/lib/supabase/dal";
@@ -199,12 +201,13 @@ export async function gradeWrittenAttempt(input: unknown) {
 
 export async function getWrittenFileUrl(path: string) {
   const user = await requireAuthenticatedUser();
-  if (!path.startsWith(`${user.id}/`) || path.split("/").length !== 3)
+  const parsed = z.string().min(1).max(500).safeParse(path);
+  if (!parsed.success || !/^[0-9a-f-]{36}\/[0-9a-f-]{36}\/\d{2}-wr-\d{2}\.(jpg|png|webp|pdf)$/.test(parsed.data) || !parsed.data.startsWith(`${user.id}/`))
     return { error: "File not found." } as const;
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.storage
     .from("written-answers")
-    .createSignedUrl(path, 120);
+    .createSignedUrl(parsed.data, 120);
   if (error || !data) return { error: "File not found." } as const;
   return { url: data.signedUrl } as const;
 }
