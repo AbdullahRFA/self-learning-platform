@@ -44,7 +44,7 @@
 - [x] 42 — [Chapter 17: Cyber security](../tasks/42-chapter-17-cyber-security.md)
 - [x] 43 — [Chapter 18: Cloud computing](../tasks/43-chapter-18-cloud-computing.md)
 - [x] 44 — [Chapter 19: Information security](../tasks/44-chapter-19-information-security.md)
-- [ ] 45 — [Chapter 20: Big data](../tasks/45-chapter-20-big-data.md)
+- [x] 45 — [Chapter 20: Big data](../tasks/45-chapter-20-big-data.md)
 - [ ] 46 — [Chapter 21: Data center](../tasks/46-chapter-21-data-center.md)
 - [ ] 47 — [Chapter 22: Compiler design](../tasks/47-chapter-22-compiler-design.md)
 - [ ] 48 — [Chapter 23: Automata theory](../tasks/48-chapter-23-automata-theory.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 44 — Chapter 19: Information security (complete)
-**Next task:** 45 — Chapter 20: Big data
+**Current task:** 45 — Chapter 20: Big data (complete)
+**Next task:** 46 — Chapter 21: Data center
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -146,3 +146,5 @@ Task 42 adds all six Chapter 17 lessons on security principles, attacks, threat 
 Task 43 adds all three Chapter 18 lessons on NIST cloud characteristics and models, hypervisors and containers, and core AWS services. The completed chapter has 30 MCQs (10 per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Lessons include responsibility-stack, hypervisor and AWS workload diagrams with keyboard-operated step visualizers, model-selection examples and practice checks. Tests cover registration, lesson sections, option uniqueness, answer bounds, written rubric totals and visualizer controls. AWS service descriptions and shared-responsibility guidance were checked against AWS documentation. `npm run verify` passes (lint, typecheck, 147 tests, content check and production build). Manual step: spot-check a few lessons and answers.
 
 Task 44 adds all five Chapter 19 lessons on InfoSec governance and recovery objectives; network attacks; malware behavior; security appliances; and classical/modern cryptography. Interactive diagrams cover the CIA triad, attack symptoms, malware flow, firewall/IDS/IPS placement, and TLS handshake. The complete chapter has 25 MCQs (five per topic) and four written questions (two 5-mark and two 10-mark) with point-matched rubrics. Chapter registration, answer shape, lesson rendering, rubric totals and keyboard visualizer controls are tested. `npm run verify` passes (lint, typecheck, 151 tests, content check and production build). Manual step: spot-check a few lessons and answers.
+
+Task 45 adds both Chapter 20 lessons on the 5 Vs, Hadoop and Spark roles, data warehouses and lakes, KDD preparation, classification, K-Means, Apriori and banking anomaly detection. Keyboard-operated visuals cover the big data pipeline and MapReduce word count, plus the KDD process. The complete chapter has 25 MCQs and four written questions (two 5-mark and two 10-mark) with matched rubrics. Unit tests verify MapReduce counts, support/confidence calculations, lesson rendering, bank shape and keyboard visualizer controls. Hadoop component roles and association-rule definitions were checked against Apache and IBM documentation. `npm run verify` passes (lint, typecheck, 156 tests, content check and production build). Manual step: spot-check a few lessons and answers.
