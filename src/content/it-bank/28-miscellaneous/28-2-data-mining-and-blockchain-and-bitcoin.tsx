@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LazyVisualizer } from "../../../components/animations/lazy-visualizer";
 import { ComparisonTable, Definition, ExamTip, LessonLayout, WorkedExample } from "../../../components/lesson/lesson-layout";
 import { SelfCheckMcq } from "../../../components/practice/self-check-mcq";
@@ -5,7 +6,7 @@ import { SelfCheckMcq } from "../../../components/practice/self-check-mcq";
 export default function BlockchainLesson() {
   return <LessonLayout sections={{
     concept: <>
-      <Definition term="Data mining">Finding useful patterns, associations, or predictive relationships in data. The KDD preparation, classification, clustering, and association-rule topics are expanded in <a href="/it-bank/20-big-data/20-1-big-data">Chapter 20</a>; data mining is distinct from blockchain, which records shared state.</Definition>
+      <Definition term="Data mining">Finding useful patterns, associations, or predictive relationships in data. The KDD preparation, classification, clustering, and association-rule topics are expanded in <Link href="/it-bank/20-big-data/20-2-data-mining">Chapter 20</Link>; data mining is distinct from blockchain, which records shared state.</Definition>
       <Definition term="Distributed ledger technology (DLT)">A ledger replicated across participating nodes and updated under agreed rules. A blockchain is one type of DLT that groups records into hash-linked blocks.</Definition>
       <p>A cryptographic hash maps input to a fixed-length digest. Bitcoin uses double SHA-256 (SHA-256d) in its block-header proof-of-work and transaction Merkle construction. A block header commits to its Merkle root and previous block hash. Changing a transaction changes its leaf and propagates to the root; changing a block invalidates later links and requires consensus work to rebuild accepted history. This makes alteration detectable and costly, not mathematically impossible.</p>
       <Definition term="Merkle tree">A binary hash tree whose leaves represent transaction identifiers and whose parent nodes hash child digests. Its root compactly commits to the ordered leaves; inclusion proofs need only a path of sibling hashes.</Definition>
@@ -14,7 +15,7 @@ export default function BlockchainLesson() {
         ["Resource / security basis", "Computational work and energy", "Locked stake and protocol penalties"],
         ["Typical consideration", "Hardware and energy demand", "Stake concentration and validator incentives"],
       ]} />
-      <p>A smart contract is program logic executed by nodes under a blockchain’s rules; execution does not by itself guarantee correct code or external data. Public chains allow broad participation and read access, while private/permissioned chains restrict roles to approved participants. Banking ICT examples and controls are covered in <a href="/it-bank/29-ict-in-banking-sector/29-1-introduction">Chapter 29</a>.</p>
+      <p>A smart contract is program logic executed by nodes under a blockchain’s rules; execution does not by itself guarantee correct code or external data. Public chains allow broad participation and read access, while private/permissioned chains restrict roles to approved participants. Bitcoin in a banking ICT context is listed in <Link href="/it-bank/29-ict-in-banking-sector/29-3-bitcoin">Chapter 29</Link>.</p>
       <p>For four transaction hashes A, B, C, D: H(A‖B) and H(C‖D) are the next level, and their hash is the root. If a level has an odd number of nodes, Bitcoin duplicates the final hash for pairing.</p>
       <ExamTip>Bitcoin uses PoW and SHA-256d; do not generalize those choices to every blockchain. Consensus verifies protocol rules, not the truth of off-chain claims.</ExamTip>
     </>,
