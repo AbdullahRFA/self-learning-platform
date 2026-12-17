@@ -46,7 +46,7 @@
 - [x] 44 — [Chapter 19: Information security](../tasks/44-chapter-19-information-security.md)
 - [x] 45 — [Chapter 20: Big data](../tasks/45-chapter-20-big-data.md)
 - [x] 46 — [Chapter 21: Data center](../tasks/46-chapter-21-data-center.md)
-- [ ] 47 — [Chapter 22: Compiler design](../tasks/47-chapter-22-compiler-design.md)
+- [x] 47 — [Chapter 22: Compiler design](../tasks/47-chapter-22-compiler-design.md)
 - [ ] 48 — [Chapter 23: Automata theory](../tasks/48-chapter-23-automata-theory.md)
 - [ ] 49 — [Chapter 24: VLSI](../tasks/49-chapter-24-vlsi.md)
 - [ ] 50 — [Chapter 25: Artificial intelligence](../tasks/50-chapter-25-artificial-intelligence.md)
@@ -62,8 +62,8 @@
 
 **Production URL:** [https://self-learning-platform-delta.vercel.app](https://self-learning-platform-delta.vercel.app)
 
-**Current task:** 46 — Chapter 21: Data center (complete)
-**Next task:** 47 — Chapter 22: Compiler design
+**Current task:** 47 — Chapter 22: Compiler design (complete)
+**Next task:** 48 — Chapter 23: Automata theory
 
 Task 04 migrations are applied to the hosted Supabase project. Database types were generated from the hosted schema, and `supabase/tests/rls.sql` passed for two simulated users with all fixture changes rolled back.
 
@@ -150,3 +150,5 @@ Task 44 adds all five Chapter 19 lessons on InfoSec governance and recovery obje
 Task 45 adds both Chapter 20 lessons on the 5 Vs, Hadoop and Spark roles, data warehouses and lakes, KDD preparation, classification, K-Means, Apriori and banking anomaly detection. Keyboard-operated visuals cover the big data pipeline and MapReduce word count, plus the KDD process. The complete chapter has 25 MCQs and four written questions (two 5-mark and two 10-mark) with matched rubrics. Unit tests verify MapReduce counts, support/confidence calculations, lesson rendering, bank shape and keyboard visualizer controls. Hadoop component roles and association-rule definitions were checked against Apache and IBM documentation. `npm run verify` passes (lint, typecheck, 156 tests, content check and production build). Manual step: spot-check a few lessons and answers.
 
 Task 46 adds all three Chapter 21 lessons on data-center tiers and infrastructure, VM operations, and PDC/DRS short questions. Lessons include keyboard-stepped data-center and VM/container diagrams, worked availability/resource/replication examples, comparison tables, and practice checks. The complete chapter has 27 MCQs (nine per topic) and four written questions (two 5-mark and two 10-mark) with balanced rubrics. Tests cover chapter registration, four-section rendering, MCQ shape and coverage, rubric totals, keyboard visualizer controls, availability downtime, and replication lag. Uptime Institute tier descriptions and BDCCL's Kaliakoir facility reference were checked against official material; quoted availability percentages are explicitly presented as representative estimates rather than guarantees. `npm run verify` passes (lint, typecheck, 163 tests, content check, and production build). The feature branch is merged into `main` and pushed. Manual step: spot-check a few lessons and answers.
+
+Task 47 adds all four Chapter 22 lessons covering language processing systems, DFA/NFA transitions and subset construction, CFG derivations and transformations, and the six compilation phases. Interactive visuals include an ε-NFA simulator for `a*b`, subset construction, DFA minimization, CFG derivation steps, and a compiler statement moving through each phase. The chapter has 28 MCQs (seven per topic) with answer-key checks, plus two 5-mark and two 10-mark written questions with balanced rubrics. Unit tests cover ε-closure, NFA traces, subset construction, minimization, lesson rendering, bank coverage, and rubrics. `npm run verify` passes (lint, typecheck, 172 tests, content check, and production build). Manual step: spot-check a few lessons and answers.
