@@ -7,9 +7,9 @@ import { written } from "./written-bank";
 
 export const contentComplete = true;
 export const lessons = {
- "25-1-artificial-intelligence": ArtificialIntelligence,
- "25-2-neural-network": NeuralNetwork,
- "25-3-turing-test": TuringTest,
- "25-4-agent-and-environment": AgentEnvironment,
+  "25-1-artificial-intelligence": ArtificialIntelligence,
+  "25-2-neural-network": NeuralNetwork,
+  "25-3-turing-test": TuringTest,
+  "25-4-agent-and-environment": AgentEnvironment,
 };
 export { mcqs, written };
