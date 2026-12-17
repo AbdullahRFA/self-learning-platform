@@ -9,9 +9,16 @@ const geistMono = localFont({ src: "./fonts/geist-mono-latin.woff2", variable: "
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: "Bank Exam Preparation",
+  title: { default: "Bank Exam Preparation", template: "%s | BankPrep" },
   description:
     "A learning platform for Bangladesh Bank and Combined Bank exam candidates.",
+  applicationName: "BankPrep",
+  openGraph: {
+    type: "website",
+    siteName: "BankPrep",
+    title: "Bank Exam Preparation",
+    description: "A learning platform for Bangladesh Bank and Combined Bank exam candidates.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
