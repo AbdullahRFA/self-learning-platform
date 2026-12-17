@@ -8,7 +8,7 @@ import {
 import { LazyVisualizer } from "../../../components/animations/lazy-visualizer";
 import { SelfCheckMcq } from "../../../components/practice/self-check-mcq";
 import { Formula } from "../../../components/lesson/formula";
-import { GridSearchPlayground } from "../../../components/animations/grid-search-playground";
+import { LazyGridSearchPlayground } from "../../../components/animations/lazy-grid-search-playground";
 
 export default function ArtificialIntelligence() {
   return (
@@ -153,7 +153,7 @@ export default function ArtificialIntelligence() {
                 </g>
               ))}
             </svg>
-            <GridSearchPlayground />
+            <LazyGridSearchPlayground />
             <LazyVisualizer
               title="Search decision trace"
               steps={[

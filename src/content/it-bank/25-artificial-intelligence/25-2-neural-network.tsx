@@ -8,7 +8,7 @@ import {
 import { LazyVisualizer } from "../../../components/animations/lazy-visualizer";
 import { SelfCheckMcq } from "../../../components/practice/self-check-mcq";
 import { Formula } from "../../../components/lesson/formula";
-import { PerceptronPlayground } from "../../../components/animations/perceptron-playground";
+import { LazyPerceptronPlayground } from "../../../components/animations/lazy-perceptron-playground";
 export default function NeuralNetwork() {
   return (
     <LessonLayout
@@ -112,7 +112,7 @@ export default function NeuralNetwork() {
                 y
               </text>
             </svg>
-            <PerceptronPlayground />
+            <LazyPerceptronPlayground />
             <LazyVisualizer
               title="Perceptron update walkthrough"
               steps={[
