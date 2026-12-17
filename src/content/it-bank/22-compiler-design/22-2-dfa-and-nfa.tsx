@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ComparisonTable, Definition, ExamTip, LessonLayout, WorkedExample } from "../../../components/lesson/lesson-layout";
 import { SelfCheckMcq } from "../../../components/practice/self-check-mcq";
 import { AutomatonSimulator } from "./automaton-simulator";
@@ -9,7 +10,7 @@ export default function DfaNfaLesson() {
       <ComparisonTable caption="DFA and NFA transition models" headers={["Property", "DFA", "NFA"]} rows={[["Transition function", "δ: Q × Σ → Q; exactly one next state for each state-symbol pair.", "δ: Q × Σ → P(Q); zero, one, or several next states."], ["ε-transition", "Not allowed.", "An extended ε-NFA may move without consuming an input symbol; δ: Q × (Σ ∪ ε) → P(Q)."], ["Acceptance", "The single state after all input is consumed must be accepting.", "At least one possible path must consume all input and end in an accepting state."], ["Expressive power", "Recognizes regular languages.", "Recognizes exactly the regular languages, like a DFA."]]} />
       <p><strong>Subset construction:</strong> make each DFA state a set of NFA states. For an ε-NFA, first take ε-closure (all states reachable using only ε moves), then for each symbol move from every state and take ε-closure again. The DFA start state is ε-closure of the start state; a DFA subset is accepting when it contains at least one NFA accepting state. Include the empty subset as a dead state when needed to make transitions total.</p>
       <p><strong>DFA minimization:</strong> remove unreachable states, initially separate accepting from non-accepting states, then repeatedly split groups when states transition to different groups on some symbol. Stop when no group splits; equivalent states can be merged.</p>
-      <p>For a deeper treatment of automata and language classes, continue to <a className="text-primary underline" href="/it-bank/23-automata-theory">Chapter 23: Automata Theory</a>.</p>
+      <p>For a deeper treatment of automata and language classes, continue to <Link className="text-primary underline" href="/it-bank/23-automata-theory">Chapter 23: Automata Theory</Link>.</p>
       <ExamTip>An NFA does not “guess incorrectly”: acceptance means at least one complete path accepts. DFA and NFA differ in representation, not in which languages they can recognize.</ExamTip>
     </>,
     visualize: <>
